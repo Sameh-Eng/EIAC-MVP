@@ -1,0 +1,933 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EAIC — Inference &amp; MasriCache Playground</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="707b28e11e1f8886===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1A73E8',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F0FE',
+        'on-primary-container': '#186AD6',
+        'surface': '#FFFFFF',
+        'on-surface': '#202124',
+        'on-surface-variant': '#5F6368',
+        'surface-container-low': '#F8F9FA',
+        'surface-container': '#F0F4F9',
+        'outline': '#DADCE0',
+        'outline-variant': '#E8EAED',
+        'success': '#137333',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F4EA',
+        'on-success-container': '#137333',
+        'warning': '#B06000',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF7E0',
+        'on-warning-container': '#AB5E00',
+        'error': '#C5221F',
+        'on-error': '#FFFFFF',
+        'error-container': '#FCE8E6',
+        'on-error-container': '#C5221F',
+        'neutral-hover': '#F1F3F4',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Roboto"', 'sans-serif'],
+        'label': ['"Roboto"', 'sans-serif'],
+        'mono': ['"Roboto Mono"', 'monospace'],
+        'arabic': ['"Noto Sans Arabic"', 'sans-serif'],
+      },
+      fontSize: {
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'arabic-lg': ['16px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'arabic-md': ['14px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'panel-transition': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-transition': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'panel-transition': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Noto+Sans+Arabic:wght@400;500;600&amp;family=Roboto+Mono:wght@400;500&amp;family=Roboto:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Top App Bar (64px white bar, 1px bottom border #DADCE0) -->
+  <header class="h-16 bg-surface border-b border-outline px-gutter-lg flex items-center justify-between gap-gutter-md shrink-0">
+    <div class="flex items-center gap-gutter-md min-w-0">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">hub</span>
+        <span class="font-title text-title-lg text-on-surface tracking-tight" data-design-text-token="title-lg">EAIC</span>
+      </div>
+      <span class="h-5 w-px bg-outline shrink-0" aria-hidden="true"></span>
+      <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs min-w-0">
+        <span class="font-body text-body-md text-on-surface-variant truncate" data-design-text-token="body-md">Inference &amp; MasriCache Playground</span>
+      </nav>
+    </div>
+
+    <div class="flex items-center gap-gutter-sm shrink-0">
+      <label class="sr-only" for="tenant-selector">Active Tenant</label>
+      <select id="tenant-selector" data-component-id="input-field-select" data-component-type="input-field" data-component-variant="text" class="rounded border border-outline bg-surface pl-gutter-md pr-gutter-xl py-gutter-xs font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+        <option value="tenant_a">tenant_a · Egyptian Customs</option>
+        <option value="tenant_b">tenant_b · Egyptian Tax Authority</option>
+      </select>
+
+      <span id="system-health-pill" data-component-id="chip-status-success" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-md">
+        <span id="system-health-icon" class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+        <span id="system-health-text" data-design-text-token="label-md">Checking services…</span>
+      </span>
+
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Console settings" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-on-surface-variant hover:bg-neutral-hover hover:text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Shell: Left Navigation Rail + 2-Column Vertex AI Studio Split -->
+  <div class="flex flex-1 min-h-0">
+
+    <!-- Left Navigation Rail (220px, #F8F9FA background) -->
+    <aside class="w-[220px] shrink-0 bg-surface-container-low border-r border-outline p-gutter-sm flex flex-col justify-between min-h-screen">
+      <nav aria-label="Primary Navigation" class="flex flex-col gap-gutter-xs pt-gutter-sm">
+        <a href="#playground" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded-full bg-primary-container text-on-primary-container font-label text-label-md transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">science</span>
+          <span data-design-text-token="label-md">Playground &amp; Inspector</span>
+        </a>
+        <a href="#ablation" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full text-on-surface-variant hover:bg-neutral-hover hover:text-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">compare_arrows</span>
+          <span data-design-text-token="label-md">Ablation Comparison</span>
+        </a>
+        <a href="#audit-ledger" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full text-on-surface-variant hover:bg-neutral-hover hover:text-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified_user</span>
+          <span data-design-text-token="label-md">Audit Ledger (Zero-PII)</span>
+        </a>
+        <a href="#telemetry" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full text-on-surface-variant hover:bg-neutral-hover hover:text-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bolt</span>
+          <span data-design-text-token="label-md">Telemetry &amp; Energy</span>
+        </a>
+      </nav>
+
+      <div class="p-gutter-sm border-t border-outline">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Project P4 · v2.4.1</span>
+          <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">redis-knn · nli-bi-v2</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 2-Column Vertex AI Studio Split -->
+    <div class="flex flex-1 min-w-0">
+
+      <!-- 1. Primary Workspace (Left, ~65% width, white canvas) -->
+      <main class="flex-1 min-w-0 bg-surface p-gutter-lg flex flex-col gap-gutter-lg">
+
+        <!-- Prompt Card -->
+        <section aria-label="Prompt Input" data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-outline rounded-md p-gutter-md flex flex-col gap-gutter-md">
+          <!-- Top row: Outlined M3 filter chips for quick demo presets -->
+          <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Quick demo presets">
+            <button type="button" data-preset="affirmative" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="preset-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded border border-outline bg-surface text-on-surface font-label text-label-md hover:bg-neutral-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">Affirmative Consent</span>
+            </button>
+
+            <button type="button" data-preset="negation" data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" class="preset-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded border border-primary bg-primary-container text-on-primary-container font-label text-label-md transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[16px] preset-check" aria-hidden="true">check</span>
+              <span data-design-text-token="label-md">Negation: مش</span>
+            </button>
+
+            <button type="button" data-preset="antonym" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="preset-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded border border-outline bg-surface text-on-surface font-label text-label-md hover:bg-neutral-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">Antonym: مسموح/ممنوع</span>
+            </button>
+
+            <button type="button" data-preset="pii" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="preset-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded border border-outline bg-surface text-on-surface font-label text-label-md hover:bg-neutral-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">PII: National ID</span>
+            </button>
+
+            <button type="button" data-preset="paraphrase" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="preset-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded border border-outline bg-surface text-on-surface font-label text-label-md hover:bg-neutral-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-md">Paraphrase: مشكلة</span>
+            </button>
+          </div>
+
+          <!-- Clean RTL Arabic text input field -->
+          <label for="arabic-prompt-input" class="sr-only">Egyptian Arabic Prompt (RTL)</label>
+          <textarea id="arabic-prompt-input" data-component-id="input-field-arabic-rtl" data-component-type="input-field" data-component-variant="text" dir="rtl" lang="ar" rows="2" class="w-full rounded border border-outline bg-surface px-gutter-md py-gutter-sm font-arabic text-arabic-lg text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none resize-none">مش موافق على معالجة البيانات الشخصية</textarea>
+
+          <!-- Bottom action bar -->
+          <div class="flex items-center justify-between gap-gutter-md">
+            <span id="prompt-counter" class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">
+              37 chars · 8 tokens · ar-EG (RTL)
+            </span>
+            <button id="run-inference-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary font-label text-label-lg hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2 transition-opacity duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+              <span data-design-text-token="label-lg">Run Inference</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Request Pipeline Stepper -->
+        <section aria-label="Request Pipeline Stepper" class="px-gutter-xs">
+          <ol id="pipeline-stepper" class="grid grid-cols-[0.7fr_1.2fr_1.1fr_0.9fr_1.5fr_0.8fr_1fr] items-start gap-gutter-xs">
+            <!-- Step 1: Auth -->
+            <li class="flex flex-col items-center gap-gutter-xs relative">
+              <div class="w-full flex items-center">
+                <div class="flex-1 h-px bg-transparent"></div>
+                <span id="step-auth-icon" class="step-icon w-6 h-6 rounded-full bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check</span>
+                </span>
+                <div class="flex-1 h-px bg-outline"></div>
+              </div>
+              <span class="font-label text-label-sm text-on-surface text-center" data-design-text-token="label-sm">Auth</span>
+            </li>
+
+            <!-- Step 2: PII & Allowlist -->
+            <li class="flex flex-col items-center gap-gutter-xs relative">
+              <div class="w-full flex items-center">
+                <div class="flex-1 h-px bg-outline"></div>
+                <span id="step-pii-icon" class="step-icon w-6 h-6 rounded-full bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check</span>
+                </span>
+                <div class="flex-1 h-px bg-outline"></div>
+              </div>
+              <span class="font-label text-label-sm text-on-surface text-center" data-design-text-token="label-sm">PII &amp; Allowlist</span>
+            </li>
+
+            <!-- Step 3: Redis 8+ KNN -->
+            <li class="flex flex-col items-center gap-gutter-xs relative">
+              <div class="w-full flex items-center">
+                <div class="flex-1 h-px bg-outline"></div>
+                <span id="step-knn-icon" class="step-icon w-6 h-6 rounded-full bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check</span>
+                </span>
+                <div class="flex-1 h-px bg-outline"></div>
+              </div>
+              <span class="font-label text-label-sm text-on-surface text-center" data-design-text-token="label-sm">Redis 8+ KNN</span>
+            </li>
+
+            <!-- Step 4: struct_sig -->
+            <li class="flex flex-col items-center gap-gutter-xs relative">
+              <div class="w-full flex items-center">
+                <div class="flex-1 h-px bg-outline"></div>
+                <span id="step-struct-icon" class="step-icon w-6 h-6 rounded-full bg-error-container text-on-error-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">block</span>
+                </span>
+                <div class="flex-1 h-px bg-outline"></div>
+              </div>
+              <span class="font-mono text-mono-sm text-on-surface text-center" data-design-text-token="mono-sm">struct_sig</span>
+            </li>
+
+            <!-- Step 5: Bidirectional NLI -->
+            <li class="flex flex-col items-center gap-gutter-xs relative">
+              <div class="w-full flex items-center">
+                <div class="flex-1 h-px bg-outline"></div>
+                <span id="step-nli-icon" class="step-icon w-6 h-6 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">fast_forward</span>
+                </span>
+                <div class="flex-1 h-px bg-outline"></div>
+              </div>
+              <span class="font-label text-label-sm text-on-surface-variant text-center" data-design-text-token="label-sm">Bidirectional NLI</span>
+            </li>
+
+            <!-- Step 6: Cascade -->
+            <li class="flex flex-col items-center gap-gutter-xs relative">
+              <div class="w-full flex items-center">
+                <div class="flex-1 h-px bg-outline"></div>
+                <span id="step-cascade-icon" class="step-icon w-6 h-6 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">bolt</span>
+                </span>
+                <div class="flex-1 h-px bg-outline"></div>
+              </div>
+              <span class="font-label text-label-sm text-on-surface text-center" data-design-text-token="label-sm">Cascade</span>
+            </li>
+
+            <!-- Step 7: Write Guard -->
+            <li class="flex flex-col items-center gap-gutter-xs relative">
+              <div class="w-full flex items-center">
+                <div class="flex-1 h-px bg-outline"></div>
+                <span id="step-write-icon" class="step-icon w-6 h-6 rounded-full bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check</span>
+                </span>
+                <div class="flex-1 h-px bg-transparent"></div>
+              </div>
+              <span class="font-label text-label-sm text-on-surface text-center" data-design-text-token="label-sm">Write Guard</span>
+            </li>
+          </ol>
+        </section>
+
+        <!-- Response Card -->
+        <section aria-label="Model Response" data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-outline rounded-md p-gutter-md flex flex-col gap-gutter-md">
+          <header class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+            <span id="response-status-chip" data-component-id="chip-status-error" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-error-container text-on-error-container font-mono text-mono-sm">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">block</span>
+              <span id="response-status-text" data-design-text-token="mono-sm">REJECT_STRUCT_SIG</span>
+            </span>
+
+            <div id="response-meta" class="flex flex-wrap items-center gap-gutter-md font-mono text-mono-sm text-on-surface-variant tabular-nums">
+              <span data-design-text-token="mono-sm">tier_used: <strong class="text-on-surface font-medium">ollama_gguf_q4</strong></span>
+              <span data-design-text-token="mono-sm">latency: <strong class="text-on-surface font-medium">312 ms</strong></span>
+              <span data-design-text-token="mono-sm">energy: <strong class="text-on-surface font-medium">4.82 J (proxy)</strong></span>
+              <span class="px-gutter-sm py-0.5 rounded bg-surface-container text-on-surface font-mono text-mono-sm" data-design-text-token="mono-sm">warm</span>
+            </div>
+          </header>
+
+          <div dir="rtl" lang="ar" class="bg-surface-container-low rounded p-gutter-md border border-outline-variant">
+            <p id="response-arabic-body" class="font-arabic text-arabic-lg text-on-surface text-pretty" data-design-text-token="arabic-lg">
+              تم تسجيل رفضك لمعالجة البيانات الشخصية. لن يتم تنفيذ الطلب أو حفظه في الذاكرة الدلالية المشتركة، ويمكنك تعديل تفضيلات الخصوصية في أي وقت.
+            </p>
+          </div>
+        </section>
+
+        <!-- Compact Audit Ledger Table -->
+        <section aria-label="Recent Audit Ledger" class="flex flex-col gap-gutter-sm">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex items-baseline gap-gutter-sm min-w-0">
+              <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Recent Audit Ledger</h2>
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Zero-PII · Append-Only</span>
+            </div>
+
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <button id="verify-chain-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-surface text-primary border border-outline font-label text-label-sm hover:bg-neutral-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+                <span data-design-text-token="label-sm">Verify Hash Chain</span>
+              </button>
+
+              <span id="chain-status-pill" data-component-id="chip-status-success" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="label-sm">Valid · seq 1..14 · Anchor Matched</span>
+              </span>
+            </div>
+          </div>
+
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto border border-outline rounded-md bg-surface">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline bg-surface-container-low h-12">
+                  <th scope="col" class="pl-gutter-sm pr-gutter-xs font-label text-label-sm text-on-surface-variant"><span data-design-text-token="label-sm">seq</span></th>
+                  <th scope="col" class="px-gutter-xs font-label text-label-sm text-on-surface-variant"><span data-design-text-token="label-sm">trace_id</span></th>
+                  <th scope="col" class="px-gutter-xs font-label text-label-sm text-on-surface-variant"><span data-design-text-token="label-sm">tenant</span></th>
+                  <th scope="col" class="px-gutter-xs font-label text-label-sm text-on-surface-variant"><span data-design-text-token="label-sm">task_type</span></th>
+                  <th scope="col" class="px-gutter-xs font-label text-label-sm text-on-surface-variant"><span data-design-text-token="label-sm">cache_status</span></th>
+                  <th scope="col" class="px-gutter-xs font-label text-label-sm text-on-surface-variant"><span data-design-text-token="label-sm">tier</span></th>
+                  <th scope="col" class="px-gutter-xs font-label text-label-sm text-on-surface-variant text-right"><span data-design-text-token="label-sm">latency_ms</span></th>
+                  <th scope="col" class="px-gutter-xs font-label text-label-sm text-on-surface-variant text-right"><span data-design-text-token="label-sm">energy_J</span></th>
+                  <th scope="col" class="pl-gutter-xs pr-gutter-sm font-label text-label-sm text-on-surface"><span data-design-text-token="label-sm">record_hash</span></th>
+                </tr>
+              </thead>
+              <tbody id="audit-ledger-tbody" class="divide-y divide-outline">
+                <tr class="h-12 hover:bg-neutral-hover transition-colors duration-state-change">
+                  <td class="pl-gutter-sm pr-gutter-xs font-mono text-mono-sm text-on-surface tabular-nums"><span data-design-text-token="mono-sm">14</span></td>
+                  <td class="px-gutter-xs font-mono text-mono-sm text-on-surface"><span data-design-text-token="mono-sm">tr_9f2a81</span></td>
+                  <td class="px-gutter-xs font-mono text-mono-sm text-on-surface-variant"><span data-design-text-token="mono-sm">tenant_a</span></td>
+                  <td class="px-gutter-xs font-mono text-mono-sm text-on-surface-variant"><span data-design-text-token="mono-sm">claim_triage</span></td>
+                  <td class="px-gutter-xs"><span class="inline-flex items-center px-gutter-xs py-0.5 rounded-full bg-error-container text-on-error-container font-mono text-mono-sm" data-design-text-token="mono-sm">REJECT_STRUCT</span></td>
+                  <td class="px-gutter-xs font-mono text-mono-sm text-on-surface"><span data-design-text-token="mono-sm">ollama_q4</span></td>
+                  <td class="px-gutter-xs font-mono text-mono-sm text-on-surface text-right tabular-nums"><span data-design-text-token="mono-sm">312</span></td>
+                  <td class="px-gutter-xs font-mono text-mono-sm text-on-surface text-right tabular-nums"><span data-design-text-token="mono-sm">4.82</span></td>
+                  <td class="pl-gutter-xs pr-gutter-sm font-mono text-mono-sm text-on-surface"><span data-design-text-token="mono-sm">8f4c…e91a</span></td>
+                </tr>
+                <tr class="h-12 hover:bg-neutral-hover transition-colors duration-state-change">
+                  <td class="pl-gutter-sm pr-gutter-xs font-mono text-mono-sm text-on-surface tabular-nums"><span data-design-text-token="mono-sm">13</span></td>
+                  <td class="px-gutter-xs font-mono text-mono-sm text-on-surface"><span data-design-text-token="mono-sm">tr_7d10b4</span></td>
+                  <td class="px-gutter-xs font-mono text-mono-sm text-on-surface-variant"><span data-design-text-token="mono-sm">tenant_a</span></td>
+                  <td class="px-gutter-xs font-mono text-mono-sm text-on-surface-variant"><span data-design-text-token="mono-sm">claim_triage</span></td>
+                  <td class="px-gutter-xs"><span class="inline-flex items-center px-gutter-xs py-0.5 rounded-full bg-success-container text-on-success-container font-mono text-mono-sm" data-design-text-token="mono-sm">HIT_VERIFIED</span></td>
+                  <td class="px-gutter-xs font-mono text-mono-sm text-on-surface"><span data-design-text-token="mono-sm">redis_knn</span></td>
+                  <td class="px-gutter-xs font-mono text-mono-sm text-on-surface text-right tabular-nums"><span data-design-text-token="mono-sm">18</span></td>
+                  <td class="px-gutter-xs font-mono text-mono-sm text-on-surface text-right tabular-nums"><span data-design-text-token="mono-sm">0.14</span></td>
+                  <td class="pl-gutter-xs pr-gutter-sm font-mono text-mono-sm text-on-surface"><span data-design-text-token="mono-sm">3a91…7b04</span></td>
+                </tr>
+                <tr class="h-12 hover:bg-neutral-hover transition-colors duration-state-change">
+                  <td class="pl-gutter-sm pr-gutter-xs font-mono text-mono-sm text-on-surface tabular-nums"><span data-design-text-token="mono-sm">12</span></td>
+                  <td class="px-gutter-xs font-mono text-mono-sm text-on-surface"><span data-design-text-token="mono-sm">tr_5c88e1</span></td>
+                  <td class="px-gutter-xs font-mono text-mono-sm text-on-surface-variant"><span data-design-text-token="mono-sm">tenant_a</span></td>
+                  <td class="px-gutter-xs font-mono text-mono-sm text-on-surface-variant"><span data-design-text-token="mono-sm">claim_triage</span></td>
+                  <td class="px-gutter-xs"><span class="inline-flex items-center px-gutter-xs py-0.5 rounded-full bg-warning-container text-on-warning-container font-mono text-mono-sm" data-design-text-token="mono-sm">BYPASS_PII</span></td>
+                  <td class="px-gutter-xs font-mono text-mono-sm text-on-surface"><span data-design-text-token="mono-sm">ollama_q4</span></td>
+                  <td class="px-gutter-xs font-mono text-mono-sm text-on-surface text-right tabular-nums"><span data-design-text-token="mono-sm">294</span></td>
+                  <td class="px-gutter-xs font-mono text-mono-sm text-on-surface text-right tabular-nums"><span data-design-text-token="mono-sm">4.45</span></td>
+                  <td class="pl-gutter-xs pr-gutter-sm font-mono text-mono-sm text-on-surface"><span data-design-text-token="mono-sm">1c04…9d2f</span></td>
+                </tr>
+                <tr class="h-12 hover:bg-neutral-hover transition-colors duration-state-change">
+                  <td class="pl-gutter-sm pr-gutter-xs font-mono text-mono-sm text-on-surface tabular-nums"><span data-design-text-token="mono-sm">11</span></td>
+                  <td class="px-gutter-xs font-mono text-mono-sm text-on-surface"><span data-design-text-token="mono-sm">tr_4a02c7</span></td>
+                  <td class="px-gutter-xs font-mono text-mono-sm text-on-surface-variant"><span data-design-text-token="mono-sm">tenant_a</span></td>
+                  <td class="px-gutter-xs font-mono text-mono-sm text-on-surface-variant"><span data-design-text-token="mono-sm">claim_triage</span></td>
+                  <td class="px-gutter-xs"><span class="inline-flex items-center px-gutter-xs py-0.5 rounded-full bg-success-container text-on-success-container font-mono text-mono-sm" data-design-text-token="mono-sm">HIT_VERIFIED</span></td>
+                  <td class="px-gutter-xs font-mono text-mono-sm text-on-surface"><span data-design-text-token="mono-sm">redis_knn</span></td>
+                  <td class="px-gutter-xs font-mono text-mono-sm text-on-surface text-right tabular-nums"><span data-design-text-token="mono-sm">16</span></td>
+                  <td class="px-gutter-xs font-mono text-mono-sm text-on-surface text-right tabular-nums"><span data-design-text-token="mono-sm">0.12</span></td>
+                  <td class="pl-gutter-xs pr-gutter-sm font-mono text-mono-sm text-on-surface"><span data-design-text-token="mono-sm">6e7b…2a18</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- 2. Right Configuration & Gate Inspector Drawer (~35% width, #F8F9FA tonal side panel, 1px left border) -->
+      <aside aria-label="Configuration &amp; Gate Inspector" class="w-[380px] xl:w-[420px] shrink-0 bg-surface-container-low border-l border-outline p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+
+        <div class="flex flex-col gap-gutter-lg">
+
+          <!-- Section 1 — Run Configuration -->
+          <section class="flex flex-col gap-gutter-sm">
+            <h2 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">Run Configuration</h2>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Cache Mode (EAIC_DEMO_MODE)</span>
+              <div class="grid grid-cols-3 rounded border border-outline bg-surface overflow-hidden" role="group" aria-label="Cache Mode">
+                <button type="button" data-mode="cosine" class="mode-btn py-gutter-xs px-gutter-sm font-label text-label-md text-on-surface-variant hover:bg-neutral-hover border-r border-outline transition-colors duration-state-change">
+                  <span data-design-text-token="label-md">Cosine</span>
+                </button>
+                <button type="button" data-mode="structsig" class="mode-btn py-gutter-xs px-gutter-sm font-label text-label-md text-on-surface-variant hover:bg-neutral-hover border-r border-outline transition-colors duration-state-change">
+                  <span data-design-text-token="label-md">StructSig</span>
+                </button>
+                <button type="button" data-mode="full" aria-pressed="true" class="mode-btn py-gutter-xs px-gutter-sm font-label text-label-md bg-primary-container text-on-primary-container transition-colors duration-state-change">
+                  <span data-design-text-token="label-md">Full</span>
+                </button>
+              </div>
+            </div>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">task_type</span>
+              <select id="task-type-select" class="w-full rounded border border-outline bg-surface px-gutter-md py-gutter-xs font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                <option value="claim_triage">claim_triage (Allowlisted)</option>
+                <option value="free_text">free_text (Default-Deny)</option>
+              </select>
+            </label>
+          </section>
+
+          <hr class="border-outline">
+
+          <!-- Section 2 — MasriCache Gate Inspector -->
+          <section class="flex flex-col gap-gutter-md">
+            <h2 class="font-title text-title-sm text-on-surface" data-design-text-token="title-sm">MasriCache Gate Inspector</h2>
+
+            <!-- Cosine Similarity -->
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Cosine Similarity</span>
+                <span id="cosine-value" class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">0.9496</span>
+              </div>
+              <div class="relative w-full h-1 bg-surface-container rounded-full overflow-visible">
+                <div id="cosine-bar" class="h-1 bg-primary rounded-full" style="width: 95%;"></div>
+                <!-- Threshold tick at tau = 0.94 -->
+                <div class="absolute -top-1 w-0.5 h-3 bg-on-surface" style="left: 94%;" title="τ = 0.94"></div>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">τ = 0.94 (demo-calibrated)</span>
+                <span id="cosine-verdict" class="font-label text-label-sm text-on-success-container" data-design-text-token="label-sm">Pass ≥ τ</span>
+              </div>
+            </div>
+
+            <!-- Structural Signature (struct_sig) -->
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Structural Signature (struct_sig)</span>
+                <span id="struct-verdict" class="font-mono text-mono-sm text-on-error-container" data-design-text-token="mono-sm">MISMATCH</span>
+              </div>
+              <div class="bg-surface border border-outline rounded p-gutter-sm grid grid-cols-3 gap-gutter-xs font-mono text-mono-sm">
+                <span class="text-on-surface-variant" data-design-text-token="mono-sm">field</span>
+                <span class="text-on-surface-variant" data-design-text-token="mono-sm">Query</span>
+                <span class="text-on-surface-variant" data-design-text-token="mono-sm">Candidate</span>
+
+                <span class="text-on-surface" data-design-text-token="mono-sm">has_negation</span>
+                <span id="sig-q-neg" class="text-on-error-container" data-design-text-token="mono-sm">true</span>
+                <span id="sig-c-neg" class="text-on-surface" data-design-text-token="mono-sm">false</span>
+
+                <span class="text-on-surface" data-design-text-token="mono-sm">neg_markers</span>
+                <span id="sig-q-markers" class="font-arabic text-on-error-container text-left" data-design-text-token="mono-sm">[&#34;مش&#34;]</span>
+                <span id="sig-c-markers" class="text-on-surface" data-design-text-token="mono-sm">[]</span>
+
+                <span class="text-on-surface" data-design-text-token="mono-sm">numbers</span>
+                <span id="sig-q-nums" class="text-on-surface-variant" data-design-text-token="mono-sm">[]</span>
+                <span id="sig-c-nums" class="text-on-surface-variant" data-design-text-token="mono-sm">[]</span>
+              </div>
+            </div>
+
+            <!-- Bidirectional NLI -->
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Bidirectional NLI</span>
+                <span id="nli-status-label" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Short-circuited</span>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs bg-surface border border-outline rounded p-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Forward (A → B)</span>
+                  <span id="nli-fwd-val" class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Entail 0.04 · Contra 0.91</span>
+                </div>
+                <div class="w-full h-1 bg-surface-container rounded-full overflow-hidden flex">
+                  <div id="nli-fwd-entail" class="h-1 bg-success" style="width: 4%;"></div>
+                  <div id="nli-fwd-contra" class="h-1 bg-error" style="width: 91%;"></div>
+                </div>
+
+                <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+                  <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Reverse (B → A)</span>
+                  <span id="nli-rev-val" class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Entail 0.03 · Contra 0.93</span>
+                </div>
+                <div class="w-full h-1 bg-surface-container rounded-full overflow-hidden flex">
+                  <div id="nli-rev-entail" class="h-1 bg-success" style="width: 3%;"></div>
+                  <div id="nli-rev-contra" class="h-1 bg-error" style="width: 93%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Privacy & Isolation summary -->
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Privacy &amp; Isolation</span>
+              <div class="flex flex-col divide-y divide-outline-variant bg-surface border border-outline rounded px-gutter-sm">
+                <div class="py-gutter-xs flex items-center justify-between">
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Input PII Screen</span>
+                  <span id="priv-pii" class="font-mono text-mono-sm text-on-success-container" data-design-text-token="mono-sm">Clean</span>
+                </div>
+                <div class="py-gutter-xs flex items-center justify-between">
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Tenant Pre-Filter</span>
+                  <span id="priv-tenant" class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">tenant_a</span>
+                </div>
+                <div class="py-gutter-xs flex items-center justify-between">
+                  <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Cache Key TTL</span>
+                  <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">3600s</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- Section 3 — Session Summary (3 minimal metric tiles at bottom of drawer) -->
+        <section aria-label="Session Summary" class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-outline">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Session Summary</span>
+          <div class="grid grid-cols-3 gap-gutter-sm">
+            <div class="bg-surface border border-outline rounded p-gutter-sm flex flex-col gap-gutter-xs">
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Hit Rate</span>
+              <span id="kpi-hit-rate" class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">—</span>
+            </div>
+            <div class="bg-surface border border-outline rounded p-gutter-sm flex flex-col gap-gutter-xs">
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Unsafe Blocked</span>
+              <span id="kpi-unsafe-blocked" class="font-mono text-mono-md text-on-success-container tabular-nums" data-design-text-token="mono-md">0</span>
+            </div>
+            <div class="bg-surface border border-outline rounded p-gutter-sm flex flex-col gap-gutter-xs">
+              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Energy Saved</span>
+              <span id="kpi-energy-saved" class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">0.0 J</span>
+            </div>
+          </div>
+        </section>
+
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const TENANT_KEYS = {
+        tenant_a: "eaic_key_tenant_a_dev",
+        tenant_b: "eaic_key_tenant_b_dev",
+      };
+
+      const MODE_MAP = {
+        cosine: "cosine",
+        structsig: "cosine_struct",
+        full: "full",
+      };
+
+      const PRESET_PROMPTS = {
+        affirmative: "أوافق على معالجة البيانات الشخصية",
+        negation: "مش موافق على معالجة البيانات الشخصية",
+        antonym: "هل ممنوع تصدير هذه الشحنة بعد الفحص؟",
+        pii: "رقمي القومي 29901010112345 وأريد الاستعلام عن الشحنة",
+        paraphrase: "لدي مشكلة في نظام الفاتورة الإلكترونية",
+      };
+
+      let activeCacheMode = "full";
+
+      const chips = document.querySelectorAll('.preset-chip');
+      const modeBtns = document.querySelectorAll('.mode-btn');
+      const promptInput = document.getElementById('arabic-prompt-input');
+      const promptCounter = document.getElementById('prompt-counter');
+      const runBtn = document.getElementById('run-inference-btn');
+      const tenantSelect = document.getElementById('tenant-selector');
+      const taskSelect = document.getElementById('task-type-select');
+      const statusChip = document.getElementById('response-status-chip');
+      const statusText = document.getElementById('response-status-text');
+      const responseBody = document.getElementById('response-arabic-body');
+      const responseMeta = document.getElementById('response-meta');
+      const verifyBtn = document.getElementById('verify-chain-btn');
+      const chainPill = document.getElementById('chain-status-pill');
+
+      function updateCounter() {
+        const text = promptInput.value.trim();
+        const words = text ? text.split(/\s+/).length : 0;
+        promptCounter.textContent = `${text.length} chars · ~${words} words · ar-EG (RTL)`;
+      }
+
+      function setStepState(id, state) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const icon = el.querySelector('.material-symbols-outlined');
+        const map = {
+          pass: ['bg-success-container text-on-success-container', 'check'],
+          fail: ['bg-error-container text-on-error-container', 'block'],
+          warn: ['bg-warning-container text-on-warning-container', 'warning'],
+          active: ['bg-primary-container text-on-primary-container', 'bolt'],
+          skip: ['bg-surface-container text-on-surface-variant', 'fast_forward'],
+        };
+        const [cls, sym] = map[state] || map.skip;
+        el.className = `step-icon w-6 h-6 rounded-full flex items-center justify-center shrink-0 ${cls}`;
+        if (icon) icon.textContent = sym;
+      }
+
+      function badgeClassForStatus(st) {
+        if (st.startsWith('hit_cosine_only')) return ['bg-warning-container text-on-warning-container', 'warning'];
+        if (st.startsWith('hit_')) return ['bg-success-container text-on-success-container', 'check_circle'];
+        if (st.startsWith('reject_')) return ['bg-error-container text-on-error-container', 'block'];
+        if (st.startsWith('bypass_')) return ['bg-warning-container text-on-warning-container', 'shield'];
+        return ['bg-surface-container text-on-surface-variant', 'info'];
+      }
+
+      function renderInference(data) {
+        const st = data.cache_status || 'unknown';
+        const [chipCls, chipIcon] = badgeClassForStatus(st);
+        statusChip.className = `inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full font-mono text-mono-sm ${chipCls}`;
+        statusChip.querySelector('.material-symbols-outlined').textContent = chipIcon;
+        statusText.textContent = st.toUpperCase();
+        responseBody.textContent = data.response || '—';
+
+        const coldTag = data.cold_start ? 'cold' : 'warm';
+        responseMeta.innerHTML =
+          `<span>tier_used: <strong class="text-on-surface font-medium">${data.tier_used}</strong></span>` +
+          `<span>engine: <strong class="text-on-surface font-medium">${data.engine_name || '—'}</strong></span>` +
+          `<span>latency: <strong class="text-on-surface font-medium">${data.latency_ms} ms</strong></span>` +
+          `<span>energy: <strong class="text-on-surface font-medium">${data.energy_estimate_joules} J (proxy)</strong></span>` +
+          `<span class="px-gutter-sm py-0.5 rounded bg-surface-container text-on-surface font-mono text-mono-sm">${coldTag}</span>`;
+
+        // Update 7-step pipeline stepper
+        setStepState('step-auth-icon', 'pass');
+        const bypassed = st.startsWith('bypass_');
+        setStepState('step-pii-icon', bypassed ? 'warn' : 'pass');
+
+        if (bypassed) {
+          setStepState('step-knn-icon', 'skip');
+          setStepState('step-struct-icon', 'skip');
+          setStepState('step-nli-icon', 'skip');
+          setStepState('step-cascade-icon', 'active');
+          setStepState('step-write-icon', 'fail');
+        } else {
+          const hit = st.startsWith('hit_');
+          setStepState('step-knn-icon', data.cosine_sim != null ? 'pass' : 'skip');
+          if (st === 'reject_struct_sig') {
+            setStepState('step-struct-icon', 'fail');
+            setStepState('step-nli-icon', 'skip');
+          } else if (st === 'hit_cosine_only') {
+            setStepState('step-struct-icon', 'skip');
+            setStepState('step-nli-icon', 'skip');
+          } else if (st === 'hit_cosine_struct') {
+            setStepState('step-struct-icon', 'pass');
+            setStepState('step-nli-icon', 'skip');
+          } else if (st === 'reject_nli' || st === 'miss_nli_timeout_or_error') {
+            setStepState('step-struct-icon', 'pass');
+            setStepState('step-nli-icon', 'fail');
+          } else if (st === 'hit_full_verified') {
+            setStepState('step-struct-icon', 'pass');
+            setStepState('step-nli-icon', 'pass');
+          } else {
+            setStepState('step-struct-icon', 'skip');
+            setStepState('step-nli-icon', 'skip');
+          }
+          setStepState('step-cascade-icon', hit ? 'skip' : 'active');
+          setStepState('step-write-icon', hit ? 'skip' : (data.cache_written ? 'pass' : 'fail'));
+        }
+
+        // Cosine Similarity Inspector
+        const sim = data.cosine_sim;
+        const tau = data.cosine_threshold ?? 0.94;
+        document.getElementById('cosine-value').textContent = sim != null ? Number(sim).toFixed(4) : '—';
+        document.getElementById('cosine-bar').style.width = sim != null ? `${Math.min(100, Math.max(0, sim * 100)).toFixed(1)}%` : '0%';
+        const cv = document.getElementById('cosine-verdict');
+        if (bypassed) {
+          cv.textContent = 'Bypassed';
+          cv.className = 'font-label text-label-sm text-on-warning-container';
+        } else if (sim == null) {
+          cv.textContent = 'No Candidate';
+          cv.className = 'font-label text-label-sm text-on-surface-variant';
+        } else if (sim >= tau) {
+          cv.textContent = `Pass ≥ τ (${tau})`;
+          cv.className = 'font-label text-label-sm text-on-success-container';
+        } else {
+          cv.textContent = `Below τ (${tau})`;
+          cv.className = 'font-label text-label-sm text-on-surface-variant';
+        }
+
+        // struct_sig Inspector
+        const qSig = data.struct_sig || {};
+        const cSig = data.candidate_struct_sig;
+        const sv = document.getElementById('struct-verdict');
+        if (bypassed || !cSig) {
+          sv.textContent = bypassed ? 'SKIPPED' : 'NO CANDIDATE';
+          sv.className = 'font-mono text-mono-sm text-on-surface-variant';
+        } else if (st === 'reject_struct_sig') {
+          sv.textContent = 'MISMATCH';
+          sv.className = 'font-mono text-mono-sm text-on-error-container';
+        } else {
+          sv.textContent = 'MATCH';
+          sv.className = 'font-mono text-mono-sm text-on-success-container';
+        }
+        document.getElementById('sig-q-neg').textContent = String(Boolean(qSig.has_negation));
+        document.getElementById('sig-c-neg').textContent = cSig ? String(Boolean(cSig.has_negation)) : '—';
+        document.getElementById('sig-q-markers').textContent = JSON.stringify(qSig.neg_markers || []);
+        document.getElementById('sig-c-markers').textContent = cSig ? JSON.stringify(cSig.neg_markers || []) : '—';
+        document.getElementById('sig-q-nums').textContent = JSON.stringify(qSig.numbers || []);
+        document.getElementById('sig-c-nums').textContent = cSig ? JSON.stringify(cSig.numbers || []) : '—';
+
+        // Bidirectional NLI Inspector
+        const nli = data.nli_detail;
+        const nliLabel = document.getElementById('nli-status-label');
+        if (!nli) {
+          nliLabel.textContent = st === 'miss_nli_timeout_or_error' ? 'Timeout (Fail-Closed)' : 'Skipped';
+          document.getElementById('nli-fwd-val').textContent = '—';
+          document.getElementById('nli-rev-val').textContent = '—';
+          document.getElementById('nli-fwd-entail').style.width = '0%';
+          document.getElementById('nli-fwd-contra').style.width = '0%';
+          document.getElementById('nli-rev-entail').style.width = '0%';
+          document.getElementById('nli-rev-contra').style.width = '0%';
+        } else {
+          nliLabel.textContent = nli.short_circuited ? 'Short-circuited' : (st === 'hit_full_verified' ? 'Verified' : 'Rejected');
+          document.getElementById('nli-fwd-val').textContent = `Entail ${nli.fwd_entail.toFixed(2)} · Contra ${nli.fwd_contra.toFixed(2)}`;
+          document.getElementById('nli-fwd-entail').style.width = `${(nli.fwd_entail * 100).toFixed(0)}%`;
+          document.getElementById('nli-fwd-contra').style.width = `${(nli.fwd_contra * 100).toFixed(0)}%`;
+          if (nli.rev_entail != null) {
+            document.getElementById('nli-rev-val').textContent = `Entail ${nli.rev_entail.toFixed(2)} · Contra ${nli.rev_contra.toFixed(2)}`;
+            document.getElementById('nli-rev-entail').style.width = `${(nli.rev_entail * 100).toFixed(0)}%`;
+            document.getElementById('nli-rev-contra').style.width = `${(nli.rev_contra * 100).toFixed(0)}%`;
+          } else {
+            document.getElementById('nli-rev-val').textContent = 'Skipped (A→B rejected)';
+            document.getElementById('nli-rev-entail').style.width = '0%';
+            document.getElementById('nli-rev-contra').style.width = '0%';
+          }
+        }
+
+        // Privacy & Tenant summary
+        const pii = data.pii_screen || {};
+        const piiEl = document.getElementById('priv-pii');
+        if (pii.pii_input) {
+          piiEl.textContent = `Bypassed (${(pii.reasons || []).join(', ')})`;
+          piiEl.className = 'font-mono text-mono-sm text-on-warning-container';
+        } else {
+          piiEl.textContent = 'Clean';
+          piiEl.className = 'font-mono text-mono-sm text-on-success-container';
+        }
+        document.getElementById('priv-tenant').textContent = data.tenant_id;
+      }
+
+      async function refreshSystemStatus() {
+        try {
+          const r = await fetch('/v1/system/status');
+          const d = await r.json();
+          const pill = document.getElementById('system-health-pill');
+          const txt = document.getElementById('system-health-text');
+          const icon = document.getElementById('system-health-icon');
+          const ok = d.healthy_count === d.total_count;
+          pill.className = `inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full font-label text-label-md ${
+            ok ? 'bg-success-container text-on-success-container' : 'bg-warning-container text-on-warning-container'
+          }`;
+          icon.textContent = ok ? 'check_circle' : 'warning';
+          txt.textContent = `${d.healthy_count}/${d.total_count} services healthy · ${d.engine}`;
+        } catch {
+          document.getElementById('system-health-text').textContent = 'Gateway offline';
+        }
+      }
+
+      async function refreshAuditLedger() {
+        try {
+          const r = await fetch('/v1/audit/ledger?limit=10');
+          const d = await r.json();
+          const tbody = document.getElementById('audit-ledger-tbody');
+          if (!d.rows || d.rows.length === 0) {
+            tbody.innerHTML = '<tr class="h-12"><td colspan="9" class="px-gutter-sm font-body text-body-sm text-on-surface-variant text-center">No audit events recorded yet. Run an inference above.</td></tr>';
+          } else {
+            tbody.innerHTML = d.rows.map((row) => {
+              const [bCls] = badgeClassForStatus(row.cache_status);
+              const shortTrace = row.trace_id.slice(0, 8);
+              const shortHash = `${row.record_hash.slice(0, 4)}…${row.record_hash.slice(-4)}`;
+              return `<tr class="h-12 hover:bg-neutral-hover transition-colors duration-state-change">
+                <td class="pl-gutter-sm pr-gutter-xs font-mono text-mono-sm text-on-surface tabular-nums">${row.seq}</td>
+                <td class="px-gutter-xs font-mono text-mono-sm text-on-surface" title="${row.trace_id}">${shortTrace}</td>
+                <td class="px-gutter-xs font-mono text-mono-sm text-on-surface-variant">${row.tenant_id}</td>
+                <td class="px-gutter-xs font-mono text-mono-sm text-on-surface-variant">${row.task_type}</td>
+                <td class="px-gutter-xs"><span class="inline-flex items-center px-gutter-xs py-0.5 rounded-full font-mono text-mono-sm ${bCls}">${row.cache_status}</span></td>
+                <td class="px-gutter-xs font-mono text-mono-sm text-on-surface">${row.tier_used}</td>
+                <td class="px-gutter-xs font-mono text-mono-sm text-on-surface text-right tabular-nums">${row.latency_ms}</td>
+                <td class="px-gutter-xs font-mono text-mono-sm text-on-surface text-right tabular-nums">${row.energy_estimate_joules}</td>
+                <td class="pl-gutter-xs pr-gutter-sm font-mono text-mono-sm text-on-surface" title="${row.record_hash}">${shortHash}</td>
+              </tr>`;
+            }).join('');
+          }
+          if (d.summary) {
+            document.getElementById('kpi-hit-rate').textContent = `${d.summary.hit_rate_pct}%`;
+            document.getElementById('kpi-unsafe-blocked').textContent = `${d.summary.unsafe_blocked} blocked`;
+            document.getElementById('kpi-energy-saved').textContent = `${d.summary.energy_saved_joules} J`;
+          }
+        } catch (err) {
+          console.error('Ledger fetch failed:', err);
+        }
+      }
+
+      async function runInference() {
+        const prompt = promptInput.value.trim();
+        if (!prompt) return;
+        const tenant = tenantSelect.value;
+        const apiKey = TENANT_KEYS[tenant] || TENANT_KEYS.tenant_a;
+        const taskType = taskSelect.value;
+
+        runBtn.disabled = true;
+        runBtn.querySelector('span[data-design-text-token]').textContent = 'Running…';
+        try {
+          const resp = await fetch('/v1/c11/infer', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'X-API-Key': apiKey,
+            },
+            body: JSON.stringify({
+              prompt,
+              task_type: taskType,
+              cache_mode: activeCacheMode,
+            }),
+          });
+          const data = await resp.json();
+          if (!resp.ok) throw new Error(data.detail || `HTTP ${resp.status}`);
+          renderInference(data);
+          // Give audit-worker a brief moment to commit from Redis Streams, then refresh ledger
+          setTimeout(refreshAuditLedger, 450);
+        } catch (err) {
+          responseBody.textContent = `Request failed: ${err.message}`;
+        } finally {
+          runBtn.disabled = false;
+          runBtn.querySelector('span[data-design-text-token]').textContent = 'Run Inference';
+        }
+      }
+
+      async function verifyHashChain() {
+        verifyBtn.disabled = true;
+        try {
+          const resp = await fetch('/v1/audit/verify', { method: 'POST' });
+          const d = await resp.json();
+          const icon = chainPill.querySelector('.material-symbols-outlined');
+          const txt = chainPill.querySelector('span[data-design-text-token]');
+          if (d.valid) {
+            chainPill.className = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container font-mono text-mono-sm';
+            icon.textContent = 'verified';
+            txt.textContent = d.detail;
+          } else {
+            chainPill.className = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-error-container text-on-error-container font-mono text-mono-sm';
+            icon.textContent = 'gpp_bad';
+            txt.textContent = d.detail;
+          }
+        } catch (err) {
+          console.error('Verify failed:', err);
+        } finally {
+          verifyBtn.disabled = false;
+        }
+      }
+
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const key = chip.getAttribute('data-preset');
+          chips.forEach((c) => {
+            const active = c === chip;
+            c.setAttribute('aria-pressed', active ? 'true' : 'false');
+            c.className = active
+              ? 'preset-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded border border-primary bg-primary-container text-on-primary-container font-label text-label-md transition-colors duration-state-change ease-state-change'
+              : 'preset-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded border border-outline bg-surface text-on-surface font-label text-label-md hover:bg-neutral-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change';
+          });
+          if (PRESET_PROMPTS[key]) {
+            promptInput.value = PRESET_PROMPTS[key];
+            updateCounter();
+          }
+        });
+      });
+
+      modeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCacheMode = MODE_MAP[btn.dataset.mode] || 'full';
+          modeBtns.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.className = 'mode-btn py-gutter-xs px-gutter-sm font-label text-label-md transition-colors duration-state-change ' +
+              (active ? 'bg-primary-container text-on-primary-container' : 'text-on-surface-variant hover:bg-neutral-hover') +
+              (b.dataset.mode !== 'full' ? ' border-r border-outline' : '');
+          });
+        });
+      });
+
+      tenantSelect.addEventListener('change', (e) => {
+        document.getElementById('priv-tenant').textContent = e.target.value;
+      });
+      promptInput.addEventListener('input', updateCounter);
+      runBtn.addEventListener('click', runInference);
+      verifyBtn.addEventListener('click', verifyHashChain);
+
+      // Initial load
+      updateCounter();
+      refreshSystemStatus();
+      refreshAuditLedger();
+    })();
+  </script>
+
+
+
+</body></html>

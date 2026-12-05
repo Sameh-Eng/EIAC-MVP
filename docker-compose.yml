@@ -1,0 +1,152 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: eaic-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-eaic}
+      POSTGRES_USER: ${POSTGRES_USER:-eaic_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-eaic_admin_dev_pw}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/01_init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-eaic_admin} -d ${POSTGRES_DB:-eaic}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Redis Open Source 8+ (Query Engine / HNSW vector index + native TTL)
+  redis-cache:
+    image: redis:8-alpine
+    container_name: eaic-redis-cache
+    command: ["redis-server", "--save", "", "--appendonly", "no", "--maxmemory", "1gb", "--maxmemory-policy", "volatile-lru"]
+    ports:
+      - "6378:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Dedicated Audit Stream Redis (AOF persistence enabled, NO eviction)
+  redis-audit:
+    image: redis:8-alpine
+    container_name: eaic-redis-audit
+    command: ["redis-server", "--appendonly", "yes", "--appendfsync", "everysec", "--maxmemory-policy", "noeviction"]
+    ports:
+      - "6380:6379"
+    volumes:
+      - redis_audit_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Single Ordered Audit Writer (maintains SHA-256 hash chain + external head_hash anchor)
+  audit-worker:
+    build:
+      context: ./services/audit_worker
+    container_name: eaic-audit-worker
+    deploy:
+      replicas: 1
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis-audit:
+        condition: service_healthy
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: ${POSTGRES_DB:-eaic}
+      POSTGRES_USER: ${AUDIT_WRITER_USER:-eaic_audit_writer}
+      POSTGRES_PASSWORD: ${AUDIT_WRITER_PASSWORD:-eaic_audit_writer_dev_pw}
+      REDIS_AUDIT_URL: ${REDIS_AUDIT_URL:-redis://redis-audit:6379/0}
+      AUDIT_STREAM_KEY: ${AUDIT_STREAM_KEY:-eaic:audit:stream}
+      AUDIT_CONSUMER_GROUP: ${AUDIT_CONSUMER_GROUP:-eaic_audit_writers}
+      HEAD_HASH_FILE: /var/lib/eaic/head_hash.json
+    volumes:
+      - audit_anchor_data:/var/lib/eaic
+    restart: unless-stopped
+
+  # Shared NLP Service (Path B: e5-small embeddings + mDeBERTa bidirectional NLI, CPU thread-capped)
+  nlp-service:
+    build:
+      context: ./services/nlp_service
+    container_name: eaic-nlp-service
+    ports:
+      - "8001:8001"
+    environment:
+      OMP_NUM_THREADS: ${OMP_NUM_THREADS:-6}
+      MKL_NUM_THREADS: ${MKL_NUM_THREADS:-6}
+      TORCH_NUM_THREADS: ${TORCH_NUM_THREADS:-6}
+      HF_HUB_OFFLINE: ${HF_HUB_OFFLINE:-0}
+      NLI_QUANTIZE_INT8: ${NLI_QUANTIZE_INT8:-1}
+      EMBEDDING_PREFIX: "${EMBEDDING_PREFIX:-query: }"
+    volumes:
+      - hf_cache:/root/.cache/huggingface
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:8001/health')\""]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
+  # Thin API Gateway & Router (C-09, C-10, C-11)
+  gateway:
+    build:
+      context: ./services/gateway
+    container_name: eaic-gateway
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis-cache:
+        condition: service_healthy
+      redis-audit:
+        condition: service_healthy
+      nlp-service:
+        condition: service_healthy
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "8000:8000"
+    environment:
+      EAIC_DEMO_MODE: ${EAIC_DEMO_MODE:-true}
+      DEFAULT_CACHE_MODE: ${DEFAULT_CACHE_MODE:-full}
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: ${POSTGRES_DB:-eaic}
+      POSTGRES_USER: ${POSTGRES_USER:-eaic_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-eaic_admin_dev_pw}
+      REDIS_CACHE_URL: ${REDIS_CACHE_URL:-redis://redis-cache:6379/0}
+      REDIS_AUDIT_URL: ${REDIS_AUDIT_URL:-redis://redis-audit:6379/0}
+      AUDIT_STREAM_KEY: ${AUDIT_STREAM_KEY:-eaic:audit:stream}
+      NLP_SERVICE_URL: http://nlp-service:8001
+      LLM_BASE_URL: ${LLM_BASE_URL:-http://host.docker.internal:11434/v1}
+      LLM_API_KEY: ${LLM_API_KEY:-ollama}
+      LLM_ENGINE_LABEL: ${LLM_ENGINE_LABEL:-ollama_gguf}
+      TIER1_MODEL: ${TIER1_MODEL:-qwen2.5:1.5b-instruct}
+      TIER2_MODEL: ${TIER2_MODEL:-llama3.1:8b}
+      TIER3_MODEL: ${TIER3_MODEL:-llama3.1:8b}
+      DEFAULT_ADAPTER_ID: ${DEFAULT_ADAPTER_ID:-none}
+      CASCADE_CONFIDENCE_GAMMA: ${CASCADE_CONFIDENCE_GAMMA:-0.80}
+      T_NLI_MS: ${T_NLI_MS:-3000}
+      T_CACHE_MS: ${T_CACHE_MS:-3500}
+      COSINE_SIM_THRESHOLD: ${COSINE_SIM_THRESHOLD:-0.94}
+      NLI_ENTAILMENT_THRESHOLD: ${NLI_ENTAILMENT_THRESHOLD:-0.80}
+      NLI_TOP_K: ${NLI_TOP_K:-1}
+      CACHE_TTL_SECONDS: ${CACHE_TTL_SECONDS:-3600}
+      EMBEDDING_DIM: ${EMBEDDING_DIM:-384}
+      EMBEDDING_PREFIX: "${EMBEDDING_PREFIX:-query: }"
+      HEAD_HASH_FILE: /var/lib/eaic/head_hash.json
+    volumes:
+      - audit_anchor_data:/var/lib/eaic:ro
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  redis_audit_data:
+  audit_anchor_data:
+  hf_cache:
