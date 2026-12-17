@@ -4,7 +4,7 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY privacy.py masricache.py cascade.py main.py ./
+COPY privacy.py energy.py masricache.py cascade.py main.py ./
 COPY static/ ./static/
 
 EXPOSE 8000

@@ -25,21 +25,24 @@ torch.set_num_threads(int(os.environ.get("TORCH_NUM_THREADS", "6")))
 E5_MODEL_NAME = os.getenv("E5_MODEL_NAME", "intfloat/multilingual-e5-small")
 NLI_MODEL_NAME = os.getenv("NLI_MODEL_NAME", "MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7")
 EMBEDDING_PREFIX = os.getenv("EMBEDDING_PREFIX", "query: ")
+EMBED_MAX_LENGTH = int(os.getenv("EMBED_MAX_LENGTH", "256"))
+NLI_MAX_LENGTH = int(os.getenv("NLI_MAX_LENGTH", "256"))
 
-app = FastAPI(title="EAIC Shared NLP Service (Path B)", version="0.1.0")
+app = FastAPI(title="EAIC Shared NLP Service (Path B)", version="0.2.0")
 
 # Loaded once at startup so requests never incur model load latency
 _e5_tok = None
 _e5_model = None
 _nli_tok = None
 _nli_model = None
+_nli_quantization = "fp32"
 _entail_idx = 0
 _contrad_idx = 2
 
 
 @app.on_event("startup")
 def load_models() -> None:
-    global _e5_tok, _e5_model, _nli_tok, _nli_model, _entail_idx, _contrad_idx
+    global _e5_tok, _e5_model, _nli_tok, _nli_model, _nli_quantization, _entail_idx, _contrad_idx
     t0 = time.perf_counter()
     _e5_tok = AutoTokenizer.from_pretrained(E5_MODEL_NAME)
     _e5_model = AutoModel.from_pretrained(E5_MODEL_NAME)
@@ -55,8 +58,10 @@ def load_models() -> None:
             _nli_model = torch.ao.quantization.quantize_dynamic(
                 _nli_model, {torch.nn.Linear}, dtype=torch.qint8
             )
+            _nli_quantization = "int8_dynamic"
             print("[nlp-service] applied CPU dynamic INT8 quantization to NLI model")
         except Exception as exc:
+            _nli_quantization = "fp32"
             print(f"[nlp-service] INT8 quantization skipped: {exc}")
 
     label2id = {k.lower(): v for k, v in _nli_model.config.label2id.items()}
@@ -95,7 +100,7 @@ def health() -> dict:
 def embed(req: EmbedRequest) -> dict:
     t0 = time.perf_counter()
     inputs = [f"{EMBEDDING_PREFIX}{t}" if req.apply_prefix else t for t in req.texts]
-    batch = _e5_tok(inputs, padding=True, truncation=True, max_length=256, return_tensors="pt")
+    batch = _e5_tok(inputs, padding=True, truncation=True, max_length=EMBED_MAX_LENGTH, return_tensors="pt")
     with torch.no_grad():
         outputs = _e5_model(**batch)
         mask = batch["attention_mask"].unsqueeze(-1).expand(outputs.last_hidden_state.size()).float()
@@ -104,6 +109,12 @@ def embed(req: EmbedRequest) -> dict:
     return {
         "embeddings": normed,
         "dim": len(normed[0]),
+        "execution_profile": {
+            "model_id": E5_MODEL_NAME,
+            "quantization": "fp32",
+            "normalized": True,
+            "max_input_tokens": EMBED_MAX_LENGTH,
+        },
         "latency_ms": round((time.perf_counter() - t0) * 1000.0, 2),
     }
 
@@ -113,8 +124,7 @@ def nli_batch(req: NliBatchRequest) -> dict:
     t0 = time.perf_counter()
     premises = [p.premise for p in req.pairs]
     hypotheses = [p.hypothesis for p in req.pairs]
-    # Short max_length=128 avoids unnecessary padding cost on short administrative queries
-    batch = _nli_tok(premises, hypotheses, padding=True, truncation=True, max_length=128, return_tensors="pt")
+    batch = _nli_tok(premises, hypotheses, padding=True, truncation=True, max_length=NLI_MAX_LENGTH, return_tensors="pt")
     with torch.no_grad():
         logits = _nli_model(**batch).logits
         probs = torch.softmax(logits, dim=-1).cpu().tolist()
@@ -130,5 +140,10 @@ def nli_batch(req: NliBatchRequest) -> dict:
     return {
         "results": results,
         "caller": req.caller,
+        "execution_profile": {
+            "model_id": NLI_MODEL_NAME,
+            "quantization": _nli_quantization,
+            "max_input_tokens": NLI_MAX_LENGTH,
+        },
         "latency_ms": round((time.perf_counter() - t0) * 1000.0, 2),
     }

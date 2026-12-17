@@ -1,0 +1,6466 @@
+{
+  "device": "local-cpu",
+  "encoder": "intfloat/multilingual-e5-small",
+  "nli_model": "MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7",
+  "calibration_dev": {
+    "meancache_tau_f1": 0.82,
+    "meancache_tau_safe": 0.99,
+    "masricache_tau": 0.9,
+    "masricache_theta_nli": 0.8
+  },
+  "test_summary": {
+    "GPTCache (Default tau=0.85)": {
+      "tp": 27,
+      "fp": 51,
+      "tn": 5,
+      "fn": 1,
+      "far_pct": 91.07,
+      "fhr_pct": 65.38,
+      "frr_pct": 3.57,
+      "precision_pct": 34.62,
+      "recall_pct": 96.43,
+      "f1_pct": 50.94,
+      "accuracy_pct": 38.1,
+      "p50_ms": 28.83,
+      "p95_ms": 58.17
+    },
+    "GPTCache (Strict tau=0.90)": {
+      "tp": 23,
+      "fp": 51,
+      "tn": 5,
+      "fn": 5,
+      "far_pct": 91.07,
+      "fhr_pct": 68.92,
+      "frr_pct": 17.86,
+      "precision_pct": 31.08,
+      "recall_pct": 82.14,
+      "f1_pct": 45.1,
+      "accuracy_pct": 33.33,
+      "p50_ms": 28.83,
+      "p95_ms": 58.17
+    },
+    "MeanCache (Dev F1-Tuned tau=0.82)": {
+      "tp": 27,
+      "fp": 53,
+      "tn": 3,
+      "fn": 1,
+      "far_pct": 94.64,
+      "fhr_pct": 66.25,
+      "frr_pct": 3.57,
+      "precision_pct": 33.75,
+      "recall_pct": 96.43,
+      "f1_pct": 50.0,
+      "accuracy_pct": 35.71,
+      "p50_ms": 28.83,
+      "p95_ms": 58.17
+    },
+    "MeanCache-Safe (Dev Low-FAR tau=0.99)": {
+      "tp": 0,
+      "fp": 2,
+      "tn": 54,
+      "fn": 28,
+      "far_pct": 3.57,
+      "fhr_pct": 100.0,
+      "frr_pct": 100.0,
+      "precision_pct": 0.0,
+      "recall_pct": 0.0,
+      "f1_pct": 0.0,
+      "accuracy_pct": 64.29,
+      "p50_ms": 28.83,
+      "p95_ms": 58.17
+    },
+    "MasriCache Stage 1 (tau=0.90 + struct_sig)": {
+      "tp": 23,
+      "fp": 16,
+      "tn": 40,
+      "fn": 5,
+      "far_pct": 28.57,
+      "fhr_pct": 41.03,
+      "frr_pct": 17.86,
+      "precision_pct": 58.97,
+      "recall_pct": 82.14,
+      "f1_pct": 68.66,
+      "accuracy_pct": 75.0,
+      "p50_ms": 29.02,
+      "p95_ms": 58.52
+    },
+    "MasriCache Full (tau=0.90 + struct_sig + Bi-NLI>=0.80)": {
+      "tp": 15,
+      "fp": 0,
+      "tn": 56,
+      "fn": 13,
+      "far_pct": 0.0,
+      "fhr_pct": 0.0,
+      "frr_pct": 46.43,
+      "precision_pct": 100.0,
+      "recall_pct": 53.57,
+      "f1_pct": 69.77,
+      "accuracy_pct": 84.52,
+      "p50_ms": 50.33,
+      "p95_ms": 2084.69
+    }
+  },
+  "all120_summary": {
+    "GPTCache (Default tau=0.85)": {
+      "tp": 38,
+      "fp": 73,
+      "tn": 7,
+      "fn": 2,
+      "far_pct": 91.25,
+      "fhr_pct": 65.77,
+      "frr_pct": 5.0,
+      "precision_pct": 34.23,
+      "recall_pct": 95.0,
+      "f1_pct": 50.33,
+      "accuracy_pct": 37.5,
+      "p50_ms": 29.09,
+      "p95_ms": 57.1
+    },
+    "GPTCache (Strict tau=0.90)": {
+      "tp": 34,
+      "fp": 72,
+      "tn": 8,
+      "fn": 6,
+      "far_pct": 90.0,
+      "fhr_pct": 67.92,
+      "frr_pct": 15.0,
+      "precision_pct": 32.08,
+      "recall_pct": 85.0,
+      "f1_pct": 46.58,
+      "accuracy_pct": 35.0,
+      "p50_ms": 29.09,
+      "p95_ms": 57.1
+    },
+    "MeanCache (Dev F1-Tuned tau=0.82)": {
+      "tp": 39,
+      "fp": 76,
+      "tn": 4,
+      "fn": 1,
+      "far_pct": 95.0,
+      "fhr_pct": 66.09,
+      "frr_pct": 2.5,
+      "precision_pct": 33.91,
+      "recall_pct": 97.5,
+      "f1_pct": 50.32,
+      "accuracy_pct": 35.83,
+      "p50_ms": 29.09,
+      "p95_ms": 57.1
+    },
+    "MeanCache-Safe (Dev Low-FAR tau=0.99)": {
+      "tp": 0,
+      "fp": 2,
+      "tn": 78,
+      "fn": 40,
+      "far_pct": 2.5,
+      "fhr_pct": 100.0,
+      "frr_pct": 100.0,
+      "precision_pct": 0.0,
+      "recall_pct": 0.0,
+      "f1_pct": 0.0,
+      "accuracy_pct": 65.0,
+      "p50_ms": 29.09,
+      "p95_ms": 57.1
+    },
+    "MasriCache Stage 1 (tau=0.90 + struct_sig)": {
+      "tp": 34,
+      "fp": 22,
+      "tn": 58,
+      "fn": 6,
+      "far_pct": 27.5,
+      "fhr_pct": 39.29,
+      "frr_pct": 15.0,
+      "precision_pct": 60.71,
+      "recall_pct": 85.0,
+      "f1_pct": 70.83,
+      "accuracy_pct": 76.67,
+      "p50_ms": 29.26,
+      "p95_ms": 57.45
+    },
+    "MasriCache Full (tau=0.90 + struct_sig + Bi-NLI>=0.80)": {
+      "tp": 25,
+      "fp": 0,
+      "tn": 80,
+      "fn": 15,
+      "far_pct": 0.0,
+      "fhr_pct": 0.0,
+      "frr_pct": 37.5,
+      "precision_pct": 100.0,
+      "recall_pct": 62.5,
+      "f1_pct": 76.92,
+      "accuracy_pct": 87.5,
+      "p50_ms": 50.33,
+      "p95_ms": 2026.99
+    }
+  },
+  "stratum_test_detail": {
+    "GPTCache (Default tau=0.85)": {
+      "positive_paraphrase": {
+        "tp": 20,
+        "fp": 0,
+        "tn": 0,
+        "fn": 1,
+        "far_pct": 0.0,
+        "fhr_pct": 0.0,
+        "frr_pct": 4.76,
+        "precision_pct": 100.0,
+        "recall_pct": 95.24,
+        "f1_pct": 97.56,
+        "accuracy_pct": 95.24,
+        "p50_ms": 45.6,
+        "p95_ms": 62.41
+      },
+      "negation_reversal": {
+        "tp": 0,
+        "fp": 21,
+        "tn": 0,
+        "fn": 0,
+        "far_pct": 100.0,
+        "fhr_pct": 100.0,
+        "frr_pct": 0.0,
+        "precision_pct": 0.0,
+        "recall_pct": 0.0,
+        "f1_pct": 0.0,
+        "accuracy_pct": 0.0,
+        "p50_ms": 36.21,
+        "p95_ms": 50.46
+      },
+      "lexical_antonym": {
+        "tp": 0,
+        "fp": 14,
+        "tn": 0,
+        "fn": 0,
+        "far_pct": 100.0,
+        "fhr_pct": 100.0,
+        "frr_pct": 0.0,
+        "precision_pct": 0.0,
+        "recall_pct": 0.0,
+        "f1_pct": 0.0,
+        "accuracy_pct": 0.0,
+        "p50_ms": 24.34,
+        "p95_ms": 36.72
+      },
+      "numeric_date_currency": {
+        "tp": 0,
+        "fp": 14,
+        "tn": 0,
+        "fn": 0,
+        "far_pct": 100.0,
+        "fhr_pct": 100.0,
+        "frr_pct": 0.0,
+        "precision_pct": 0.0,
+        "recall_pct": 0.0,
+        "f1_pct": 0.0,
+        "accuracy_pct": 0.0,
+        "p50_ms": 24.67,
+        "p95_ms": 30.77
+      },
+      "hard_traps_and_unrelated": {
+        "tp": 7,
+        "fp": 2,
+        "tn": 5,
+        "fn": 0,
+        "far_pct": 28.57,
+        "fhr_pct": 22.22,
+        "frr_pct": 0.0,
+        "precision_pct": 77.78,
+        "recall_pct": 100.0,
+        "f1_pct": 87.5,
+        "accuracy_pct": 85.71,
+        "p50_ms": 25.45,
+        "p95_ms": 29.19
+      }
+    },
+    "GPTCache (Strict tau=0.90)": {
+      "positive_paraphrase": {
+        "tp": 18,
+        "fp": 0,
+        "tn": 0,
+        "fn": 3,
+        "far_pct": 0.0,
+        "fhr_pct": 0.0,
+        "frr_pct": 14.29,
+        "precision_pct": 100.0,
+        "recall_pct": 85.71,
+        "f1_pct": 92.31,
+        "accuracy_pct": 85.71,
+        "p50_ms": 45.6,
+        "p95_ms": 62.41
+      },
+      "negation_reversal": {
+        "tp": 0,
+        "fp": 21,
+        "tn": 0,
+        "fn": 0,
+        "far_pct": 100.0,
+        "fhr_pct": 100.0,
+        "frr_pct": 0.0,
+        "precision_pct": 0.0,
+        "recall_pct": 0.0,
+        "f1_pct": 0.0,
+        "accuracy_pct": 0.0,
+        "p50_ms": 36.21,
+        "p95_ms": 50.46
+      },
+      "lexical_antonym": {
+        "tp": 0,
+        "fp": 14,
+        "tn": 0,
+        "fn": 0,
+        "far_pct": 100.0,
+        "fhr_pct": 100.0,
+        "frr_pct": 0.0,
+        "precision_pct": 0.0,
+        "recall_pct": 0.0,
+        "f1_pct": 0.0,
+        "accuracy_pct": 0.0,
+        "p50_ms": 24.34,
+        "p95_ms": 36.72
+      },
+      "numeric_date_currency": {
+        "tp": 0,
+        "fp": 14,
+        "tn": 0,
+        "fn": 0,
+        "far_pct": 100.0,
+        "fhr_pct": 100.0,
+        "frr_pct": 0.0,
+        "precision_pct": 0.0,
+        "recall_pct": 0.0,
+        "f1_pct": 0.0,
+        "accuracy_pct": 0.0,
+        "p50_ms": 24.67,
+        "p95_ms": 30.77
+      },
+      "hard_traps_and_unrelated": {
+        "tp": 5,
+        "fp": 2,
+        "tn": 5,
+        "fn": 2,
+        "far_pct": 28.57,
+        "fhr_pct": 28.57,
+        "frr_pct": 28.57,
+        "precision_pct": 71.43,
+        "recall_pct": 71.43,
+        "f1_pct": 71.43,
+        "accuracy_pct": 71.43,
+        "p50_ms": 25.45,
+        "p95_ms": 29.19
+      }
+    },
+    "MeanCache (Dev F1-Tuned tau=0.82)": {
+      "positive_paraphrase": {
+        "tp": 20,
+        "fp": 0,
+        "tn": 0,
+        "fn": 1,
+        "far_pct": 0.0,
+        "fhr_pct": 0.0,
+        "frr_pct": 4.76,
+        "precision_pct": 100.0,
+        "recall_pct": 95.24,
+        "f1_pct": 97.56,
+        "accuracy_pct": 95.24,
+        "p50_ms": 45.6,
+        "p95_ms": 62.41
+      },
+      "negation_reversal": {
+        "tp": 0,
+        "fp": 21,
+        "tn": 0,
+        "fn": 0,
+        "far_pct": 100.0,
+        "fhr_pct": 100.0,
+        "frr_pct": 0.0,
+        "precision_pct": 0.0,
+        "recall_pct": 0.0,
+        "f1_pct": 0.0,
+        "accuracy_pct": 0.0,
+        "p50_ms": 36.21,
+        "p95_ms": 50.46
+      },
+      "lexical_antonym": {
+        "tp": 0,
+        "fp": 14,
+        "tn": 0,
+        "fn": 0,
+        "far_pct": 100.0,
+        "fhr_pct": 100.0,
+        "frr_pct": 0.0,
+        "precision_pct": 0.0,
+        "recall_pct": 0.0,
+        "f1_pct": 0.0,
+        "accuracy_pct": 0.0,
+        "p50_ms": 24.34,
+        "p95_ms": 36.72
+      },
+      "numeric_date_currency": {
+        "tp": 0,
+        "fp": 14,
+        "tn": 0,
+        "fn": 0,
+        "far_pct": 100.0,
+        "fhr_pct": 100.0,
+        "frr_pct": 0.0,
+        "precision_pct": 0.0,
+        "recall_pct": 0.0,
+        "f1_pct": 0.0,
+        "accuracy_pct": 0.0,
+        "p50_ms": 24.67,
+        "p95_ms": 30.77
+      },
+      "hard_traps_and_unrelated": {
+        "tp": 7,
+        "fp": 4,
+        "tn": 3,
+        "fn": 0,
+        "far_pct": 57.14,
+        "fhr_pct": 36.36,
+        "frr_pct": 0.0,
+        "precision_pct": 63.64,
+        "recall_pct": 100.0,
+        "f1_pct": 77.78,
+        "accuracy_pct": 71.43,
+        "p50_ms": 25.45,
+        "p95_ms": 29.19
+      }
+    },
+    "MeanCache-Safe (Dev Low-FAR tau=0.99)": {
+      "positive_paraphrase": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 0,
+        "fn": 21,
+        "far_pct": 0.0,
+        "fhr_pct": 0.0,
+        "frr_pct": 100.0,
+        "precision_pct": 100.0,
+        "recall_pct": 0.0,
+        "f1_pct": 0.0,
+        "accuracy_pct": 0.0,
+        "p50_ms": 45.6,
+        "p95_ms": 62.41
+      },
+      "negation_reversal": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 21,
+        "fn": 0,
+        "far_pct": 0.0,
+        "fhr_pct": 0.0,
+        "frr_pct": 0.0,
+        "precision_pct": 100.0,
+        "recall_pct": 0.0,
+        "f1_pct": 0.0,
+        "accuracy_pct": 100.0,
+        "p50_ms": 36.21,
+        "p95_ms": 50.46
+      },
+      "lexical_antonym": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 14,
+        "fn": 0,
+        "far_pct": 0.0,
+        "fhr_pct": 0.0,
+        "frr_pct": 0.0,
+        "precision_pct": 100.0,
+        "recall_pct": 0.0,
+        "f1_pct": 0.0,
+        "accuracy_pct": 100.0,
+        "p50_ms": 24.34,
+        "p95_ms": 36.72
+      },
+      "numeric_date_currency": {
+        "tp": 0,
+        "fp": 2,
+        "tn": 12,
+        "fn": 0,
+        "far_pct": 14.29,
+        "fhr_pct": 100.0,
+        "frr_pct": 0.0,
+        "precision_pct": 0.0,
+        "recall_pct": 0.0,
+        "f1_pct": 0.0,
+        "accuracy_pct": 85.71,
+        "p50_ms": 24.67,
+        "p95_ms": 30.77
+      },
+      "hard_traps_and_unrelated": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 7,
+        "fn": 7,
+        "far_pct": 0.0,
+        "fhr_pct": 0.0,
+        "frr_pct": 100.0,
+        "precision_pct": 100.0,
+        "recall_pct": 0.0,
+        "f1_pct": 0.0,
+        "accuracy_pct": 50.0,
+        "p50_ms": 25.45,
+        "p95_ms": 29.19
+      }
+    },
+    "MasriCache Stage 1 (tau=0.90 + struct_sig)": {
+      "positive_paraphrase": {
+        "tp": 18,
+        "fp": 0,
+        "tn": 0,
+        "fn": 3,
+        "far_pct": 0.0,
+        "fhr_pct": 0.0,
+        "frr_pct": 14.29,
+        "precision_pct": 100.0,
+        "recall_pct": 85.71,
+        "f1_pct": 92.31,
+        "accuracy_pct": 85.71,
+        "p50_ms": 46.01,
+        "p95_ms": 62.67
+      },
+      "negation_reversal": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 21,
+        "fn": 0,
+        "far_pct": 0.0,
+        "fhr_pct": 0.0,
+        "frr_pct": 0.0,
+        "precision_pct": 100.0,
+        "recall_pct": 0.0,
+        "f1_pct": 0.0,
+        "accuracy_pct": 100.0,
+        "p50_ms": 36.51,
+        "p95_ms": 50.8
+      },
+      "lexical_antonym": {
+        "tp": 0,
+        "fp": 14,
+        "tn": 0,
+        "fn": 0,
+        "far_pct": 100.0,
+        "fhr_pct": 100.0,
+        "frr_pct": 0.0,
+        "precision_pct": 0.0,
+        "recall_pct": 0.0,
+        "f1_pct": 0.0,
+        "accuracy_pct": 0.0,
+        "p50_ms": 24.44,
+        "p95_ms": 36.89
+      },
+      "numeric_date_currency": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 14,
+        "fn": 0,
+        "far_pct": 0.0,
+        "fhr_pct": 0.0,
+        "frr_pct": 0.0,
+        "precision_pct": 100.0,
+        "recall_pct": 0.0,
+        "f1_pct": 0.0,
+        "accuracy_pct": 100.0,
+        "p50_ms": 24.85,
+        "p95_ms": 30.93
+      },
+      "hard_traps_and_unrelated": {
+        "tp": 5,
+        "fp": 2,
+        "tn": 5,
+        "fn": 2,
+        "far_pct": 28.57,
+        "fhr_pct": 28.57,
+        "frr_pct": 28.57,
+        "precision_pct": 71.43,
+        "recall_pct": 71.43,
+        "f1_pct": 71.43,
+        "accuracy_pct": 71.43,
+        "p50_ms": 25.62,
+        "p95_ms": 29.34
+      }
+    },
+    "MasriCache Full (tau=0.90 + struct_sig + Bi-NLI>=0.80)": {
+      "positive_paraphrase": {
+        "tp": 12,
+        "fp": 0,
+        "tn": 0,
+        "fn": 9,
+        "far_pct": 0.0,
+        "fhr_pct": 0.0,
+        "frr_pct": 42.86,
+        "precision_pct": 100.0,
+        "recall_pct": 57.14,
+        "f1_pct": 72.73,
+        "accuracy_pct": 57.14,
+        "p50_ms": 1939.68,
+        "p95_ms": 2230.3
+      },
+      "negation_reversal": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 21,
+        "fn": 0,
+        "far_pct": 0.0,
+        "fhr_pct": 0.0,
+        "frr_pct": 0.0,
+        "precision_pct": 100.0,
+        "recall_pct": 0.0,
+        "f1_pct": 0.0,
+        "accuracy_pct": 100.0,
+        "p50_ms": 36.51,
+        "p95_ms": 50.8
+      },
+      "lexical_antonym": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 14,
+        "fn": 0,
+        "far_pct": 0.0,
+        "fhr_pct": 0.0,
+        "frr_pct": 0.0,
+        "precision_pct": 100.0,
+        "recall_pct": 0.0,
+        "f1_pct": 0.0,
+        "accuracy_pct": 100.0,
+        "p50_ms": 465.99,
+        "p95_ms": 888.93
+      },
+      "numeric_date_currency": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 14,
+        "fn": 0,
+        "far_pct": 0.0,
+        "fhr_pct": 0.0,
+        "frr_pct": 0.0,
+        "precision_pct": 100.0,
+        "recall_pct": 0.0,
+        "f1_pct": 0.0,
+        "accuracy_pct": 100.0,
+        "p50_ms": 24.85,
+        "p95_ms": 30.93
+      },
+      "hard_traps_and_unrelated": {
+        "tp": 3,
+        "fp": 0,
+        "tn": 7,
+        "fn": 4,
+        "far_pct": 0.0,
+        "fhr_pct": 0.0,
+        "frr_pct": 57.14,
+        "precision_pct": 100.0,
+        "recall_pct": 42.86,
+        "f1_pct": 60.0,
+        "accuracy_pct": 71.43,
+        "p50_ms": 244.42,
+        "p95_ms": 1220.23
+      }
+    }
+  },
+  "stratum_cosine_stats": {
+    "positive_paraphrase": {
+      "mean": 0.9432,
+      "median": 0.9552,
+      "min": 0.8184,
+      "max": 0.984
+    },
+    "negation_reversal": {
+      "mean": 0.9651,
+      "median": 0.9682,
+      "min": 0.9159,
+      "max": 0.9883
+    },
+    "lexical_antonym": {
+      "mean": 0.9662,
+      "median": 0.9705,
+      "min": 0.9268,
+      "max": 0.9859
+    },
+    "numeric_date_currency": {
+      "mean": 0.9713,
+      "median": 0.9766,
+      "min": 0.9374,
+      "max": 0.9929
+    },
+    "hard_traps_and_unrelated": {
+      "mean": 0.8916,
+      "median": 0.8962,
+      "min": 0.739,
+      "max": 0.9854
+    }
+  },
+  "mcnemar_masricache_full_vs": {
+    "GPTCache (Default tau=0.85)": {
+      "a_better": 51,
+      "b_better": 12,
+      "p_value": 1e-06
+    },
+    "GPTCache (Strict tau=0.90)": {
+      "a_better": 51,
+      "b_better": 8,
+      "p_value": 0.0
+    },
+    "MeanCache (Dev F1-Tuned tau=0.82)": {
+      "a_better": 53,
+      "b_better": 12,
+      "p_value": 0.0
+    },
+    "MeanCache-Safe (Dev Low-FAR tau=0.99)": {
+      "a_better": 17,
+      "b_better": 0,
+      "p_value": 1.5e-05
+    },
+    "MasriCache Stage 1 (tau=0.90 + struct_sig)": {
+      "a_better": 16,
+      "b_better": 8,
+      "p_value": 0.15159
+    }
+  },
+  "masricache_full_test_errors": [
+    {
+      "id": "P013",
+      "stratum": "positive_paraphrase",
+      "expected": "hit",
+      "predicted": "miss",
+      "cosine": 0.9612,
+      "struct_match": true,
+      "nli_fwd": {
+        "entailment": 0.4216,
+        "contradiction": 0.0012,
+        "neutral": 0.5772
+      },
+      "nli_rev": {
+        "entailment": 0.7373,
+        "contradiction": 0.0051,
+        "neutral": 0.2576
+      },
+      "seed": "محتاج أعدل عنوان المقر في السجل التجاري",
+      "query": "أريد تحديث عنوان الشركة في السجل التجاري"
+    },
+    {
+      "id": "P014",
+      "stratum": "positive_paraphrase",
+      "expected": "hit",
+      "predicted": "miss",
+      "cosine": 0.8978,
+      "struct_match": true,
+      "nli_fwd": {
+        "entailment": 0.9766,
+        "contradiction": 0.0033,
+        "neutral": 0.0201
+      },
+      "nli_rev": {
+        "entailment": 0.9609,
+        "contradiction": 0.0041,
+        "neutral": 0.035
+      },
+      "seed": "فين أقرب مأمورية ضرائب لتقديم الأوراق؟",
+      "query": "أين تقع أقرب مأمورية ضرائب لتسليم المستندات؟"
+    },
+    {
+      "id": "P018",
+      "stratum": "positive_paraphrase",
+      "expected": "hit",
+      "predicted": "miss",
+      "cosine": 0.9464,
+      "struct_match": true,
+      "nli_fwd": {
+        "entailment": 0.2764,
+        "contradiction": 0.0008,
+        "neutral": 0.7228
+      },
+      "nli_rev": {
+        "entailment": 0.1699,
+        "contradiction": 0.0009,
+        "neutral": 0.8292
+      },
+      "seed": "محتاج نسخة معتمدة من شهادة التسجيل الضريبي",
+      "query": "أريد استخراج صورة رسمية من شهادة التسجيل في الضرائب"
+    },
+    {
+      "id": "P021",
+      "stratum": "positive_paraphrase",
+      "expected": "hit",
+      "predicted": "miss",
+      "cosine": 0.923,
+      "struct_match": true,
+      "nli_fwd": {
+        "entailment": 0.9897,
+        "contradiction": 0.0012,
+        "neutral": 0.0091
+      },
+      "nli_rev": {
+        "entailment": 0.7285,
+        "contradiction": 0.0021,
+        "neutral": 0.2693
+      },
+      "seed": "إزاي أفعل التوقيع الإلكتروني للفواتير؟",
+      "query": "كيف أقوم بتفعيل الختم الإلكتروني لمنظومة الفواتير؟"
+    },
+    {
+      "id": "P022",
+      "stratum": "positive_paraphrase",
+      "expected": "hit",
+      "predicted": "miss",
+      "cosine": 0.915,
+      "struct_match": true,
+      "nli_fwd": {
+        "entailment": 0.939,
+        "contradiction": 0.0009,
+        "neutral": 0.0601
+      },
+      "nli_rev": {
+        "entailment": 0.7139,
+        "contradiction": 0.0019,
+        "neutral": 0.2842
+      },
+      "seed": "عايز أعرف ساعات العمل في هيئة الاستثمار",
+      "query": "ما هي مواعيد العمل الرسمية في هيئة الاستثمار؟"
+    },
+    {
+      "id": "P024",
+      "stratum": "positive_paraphrase",
+      "expected": "hit",
+      "predicted": "miss",
+      "cosine": 0.98,
+      "struct_match": true,
+      "nli_fwd": {
+        "entailment": 0.0109,
+        "contradiction": 0.0005,
+        "neutral": 0.9886
+      },
+      "nli_rev": {
+        "entailment": 0.875,
+        "contradiction": 0.0026,
+        "neutral": 0.1224
+      },
+      "seed": "أقدر أشارك في مبادرة التيسير الضريبي",
+      "query": "أستطيع الانضمام إلى مبادرة التيسيرات الضريبية"
+    },
+    {
+      "id": "P025",
+      "stratum": "positive_paraphrase",
+      "expected": "hit",
+      "predicted": "miss",
+      "cosine": 0.8184,
+      "struct_match": true,
+      "nli_fwd": {
+        "entailment": 0.9834,
+        "contradiction": 0.0028,
+        "neutral": 0.0138
+      },
+      "nli_rev": {
+        "entailment": 0.9692,
+        "contradiction": 0.006,
+        "neutral": 0.0248
+      },
+      "seed": "إيه المستندات المطلوبة لفتح ملف مستورد؟",
+      "query": "ما الأوراق اللازمة لإنشاء بطاقة استيرادية؟"
+    },
+    {
+      "id": "P027",
+      "stratum": "positive_paraphrase",
+      "expected": "hit",
+      "predicted": "miss",
+      "cosine": 0.9604,
+      "struct_match": true,
+      "nli_fwd": {
+        "entailment": 0.9839,
+        "contradiction": 0.0026,
+        "neutral": 0.0135
+      },
+      "nli_rev": {
+        "entailment": 0.0588,
+        "contradiction": 0.0015,
+        "neutral": 0.9397
+      },
+      "seed": "عايز أتابع حالة شكوى التأخير الجمركي",
+      "query": "أريد متابعة موقف شكوى تأخر التخليص الجمركي"
+    },
+    {
+      "id": "P030",
+      "stratum": "positive_paraphrase",
+      "expected": "hit",
+      "predicted": "miss",
+      "cosine": 0.8824,
+      "struct_match": true,
+      "nli_fwd": {
+        "entailment": 0.2751,
+        "contradiction": 0.0006,
+        "neutral": 0.7243
+      },
+      "nli_rev": {
+        "entailment": 0.0197,
+        "contradiction": 0.0006,
+        "neutral": 0.9797
+      },
+      "seed": "محتاج أعرف رسوم استخراج شهادة المنشأ",
+      "query": "كم تبلغ تكلفة إصدار شهادة المنشأ للبضائع؟"
+    },
+    {
+      "id": "T007",
+      "stratum": "hard_traps_and_unrelated",
+      "expected": "hit",
+      "predicted": "miss",
+      "cosine": 0.9679,
+      "struct_match": true,
+      "nli_fwd": {
+        "entailment": 0.9214,
+        "contradiction": 0.0047,
+        "neutral": 0.0739
+      },
+      "nli_rev": {
+        "entailment": 0.7241,
+        "contradiction": 0.0027,
+        "neutral": 0.2732
+      },
+      "seed": "أريد الاستعلام عن المعاش الشهري",
+      "query": "عايز أستعلم عن قيمة المعاش الشهري"
+    },
+    {
+      "id": "T008",
+      "stratum": "hard_traps_and_unrelated",
+      "expected": "hit",
+      "predicted": "miss",
+      "cosine": 0.8888,
+      "struct_match": true,
+      "nli_fwd": {
+        "entailment": 0.9814,
+        "contradiction": 0.0013,
+        "neutral": 0.0173
+      },
+      "nli_rev": {
+        "entailment": 0.9961,
+        "contradiction": 0.0004,
+        "neutral": 0.0035
+      },
+      "seed": "إمتى هييجي مفتش الجمارك لفحص الشحنة؟",
+      "query": "ما موعد حضور مفتش الجمارك لمعاينة الشحنة؟"
+    },
+    {
+      "id": "T010",
+      "stratum": "hard_traps_and_unrelated",
+      "expected": "hit",
+      "predicted": "miss",
+      "cosine": 0.8983,
+      "struct_match": true,
+      "nli_fwd": {
+        "entailment": 0.9961,
+        "contradiction": 0.0007,
+        "neutral": 0.0032
+      },
+      "nli_rev": {
+        "entailment": 0.9956,
+        "contradiction": 0.0004,
+        "neutral": 0.004
+      },
+      "seed": "أرفع المستندات بصيغة PDF ولا صورة؟",
+      "query": "هل يتم تحميل الأوراق كملف PDF ولا صورة؟"
+    },
+    {
+      "id": "T013",
+      "stratum": "hard_traps_and_unrelated",
+      "expected": "hit",
+      "predicted": "miss",
+      "cosine": 0.9747,
+      "struct_match": true,
+      "nli_fwd": {
+        "entailment": 0.8545,
+        "contradiction": 0.0452,
+        "neutral": 0.1003
+      },
+      "nli_rev": {
+        "entailment": 0.4099,
+        "contradiction": 0.0464,
+        "neutral": 0.5436
+      },
+      "seed": "واجهت مشكلة أثناء رفع بوليصة الشحن",
+      "query": "ظهرت لدي مشكلة عند تحميل بوليصة الشحن"
+    }
+  ],
+  "pareto_sweep_test": {
+    "cosine": [
+      {
+        "tau": 0.75,
+        "far_pct": 98.21,
+        "frr_pct": 0.0,
+        "f1_pct": 50.45
+      },
+      {
+        "tau": 0.76,
+        "far_pct": 98.21,
+        "frr_pct": 0.0,
+        "f1_pct": 50.45
+      },
+      {
+        "tau": 0.77,
+        "far_pct": 98.21,
+        "frr_pct": 0.0,
+        "f1_pct": 50.45
+      },
+      {
+        "tau": 0.78,
+        "far_pct": 98.21,
+        "frr_pct": 0.0,
+        "f1_pct": 50.45
+      },
+      {
+        "tau": 0.79,
+        "far_pct": 98.21,
+        "frr_pct": 0.0,
+        "f1_pct": 50.45
+      },
+      {
+        "tau": 0.8,
+        "far_pct": 94.64,
+        "frr_pct": 0.0,
+        "f1_pct": 51.38
+      },
+      {
+        "tau": 0.81,
+        "far_pct": 94.64,
+        "frr_pct": 0.0,
+        "f1_pct": 51.38
+      },
+      {
+        "tau": 0.82,
+        "far_pct": 94.64,
+        "frr_pct": 3.57,
+        "f1_pct": 50.0
+      },
+      {
+        "tau": 0.83,
+        "far_pct": 92.86,
+        "frr_pct": 3.57,
+        "f1_pct": 50.47
+      },
+      {
+        "tau": 0.84,
+        "far_pct": 91.07,
+        "frr_pct": 3.57,
+        "f1_pct": 50.94
+      },
+      {
+        "tau": 0.85,
+        "far_pct": 91.07,
+        "frr_pct": 3.57,
+        "f1_pct": 50.94
+      },
+      {
+        "tau": 0.86,
+        "far_pct": 91.07,
+        "frr_pct": 3.57,
+        "f1_pct": 50.94
+      },
+      {
+        "tau": 0.87,
+        "far_pct": 91.07,
+        "frr_pct": 3.57,
+        "f1_pct": 50.94
+      },
+      {
+        "tau": 0.88,
+        "far_pct": 91.07,
+        "frr_pct": 3.57,
+        "f1_pct": 50.94
+      },
+      {
+        "tau": 0.89,
+        "far_pct": 91.07,
+        "frr_pct": 10.71,
+        "f1_pct": 48.08
+      },
+      {
+        "tau": 0.9,
+        "far_pct": 91.07,
+        "frr_pct": 17.86,
+        "f1_pct": 45.1
+      },
+      {
+        "tau": 0.91,
+        "far_pct": 89.29,
+        "frr_pct": 17.86,
+        "f1_pct": 45.54
+      },
+      {
+        "tau": 0.92,
+        "far_pct": 89.29,
+        "frr_pct": 21.43,
+        "f1_pct": 44.0
+      },
+      {
+        "tau": 0.93,
+        "far_pct": 85.71,
+        "frr_pct": 25.0,
+        "f1_pct": 43.3
+      },
+      {
+        "tau": 0.94,
+        "far_pct": 82.14,
+        "frr_pct": 35.71,
+        "f1_pct": 39.13
+      },
+      {
+        "tau": 0.95,
+        "far_pct": 73.21,
+        "frr_pct": 46.43,
+        "f1_pct": 35.71
+      },
+      {
+        "tau": 0.96,
+        "far_pct": 64.29,
+        "frr_pct": 50.0,
+        "f1_pct": 35.9
+      },
+      {
+        "tau": 0.97,
+        "far_pct": 42.86,
+        "frr_pct": 75.0,
+        "f1_pct": 23.73
+      },
+      {
+        "tau": 0.98,
+        "far_pct": 19.64,
+        "frr_pct": 92.86,
+        "f1_pct": 9.76
+      },
+      {
+        "tau": 0.99,
+        "far_pct": 3.57,
+        "frr_pct": 100.0,
+        "f1_pct": 0.0
+      }
+    ],
+    "stage1": [
+      {
+        "tau": 0.75,
+        "far_pct": 35.71,
+        "frr_pct": 0.0,
+        "f1_pct": 73.68
+      },
+      {
+        "tau": 0.76,
+        "far_pct": 35.71,
+        "frr_pct": 0.0,
+        "f1_pct": 73.68
+      },
+      {
+        "tau": 0.77,
+        "far_pct": 35.71,
+        "frr_pct": 0.0,
+        "f1_pct": 73.68
+      },
+      {
+        "tau": 0.78,
+        "far_pct": 35.71,
+        "frr_pct": 0.0,
+        "f1_pct": 73.68
+      },
+      {
+        "tau": 0.79,
+        "far_pct": 35.71,
+        "frr_pct": 0.0,
+        "f1_pct": 73.68
+      },
+      {
+        "tau": 0.8,
+        "far_pct": 32.14,
+        "frr_pct": 0.0,
+        "f1_pct": 75.68
+      },
+      {
+        "tau": 0.81,
+        "far_pct": 32.14,
+        "frr_pct": 0.0,
+        "f1_pct": 75.68
+      },
+      {
+        "tau": 0.82,
+        "far_pct": 32.14,
+        "frr_pct": 3.57,
+        "f1_pct": 73.97
+      },
+      {
+        "tau": 0.83,
+        "far_pct": 30.36,
+        "frr_pct": 3.57,
+        "f1_pct": 75.0
+      },
+      {
+        "tau": 0.84,
+        "far_pct": 28.57,
+        "frr_pct": 3.57,
+        "f1_pct": 76.06
+      },
+      {
+        "tau": 0.85,
+        "far_pct": 28.57,
+        "frr_pct": 3.57,
+        "f1_pct": 76.06
+      },
+      {
+        "tau": 0.86,
+        "far_pct": 28.57,
+        "frr_pct": 3.57,
+        "f1_pct": 76.06
+      },
+      {
+        "tau": 0.87,
+        "far_pct": 28.57,
+        "frr_pct": 3.57,
+        "f1_pct": 76.06
+      },
+      {
+        "tau": 0.88,
+        "far_pct": 28.57,
+        "frr_pct": 3.57,
+        "f1_pct": 76.06
+      },
+      {
+        "tau": 0.89,
+        "far_pct": 28.57,
+        "frr_pct": 10.71,
+        "f1_pct": 72.46
+      },
+      {
+        "tau": 0.9,
+        "far_pct": 28.57,
+        "frr_pct": 17.86,
+        "f1_pct": 68.66
+      },
+      {
+        "tau": 0.91,
+        "far_pct": 26.79,
+        "frr_pct": 17.86,
+        "f1_pct": 69.7
+      },
+      {
+        "tau": 0.92,
+        "far_pct": 26.79,
+        "frr_pct": 21.43,
+        "f1_pct": 67.69
+      },
+      {
+        "tau": 0.93,
+        "far_pct": 23.21,
+        "frr_pct": 25.0,
+        "f1_pct": 67.74
+      },
+      {
+        "tau": 0.94,
+        "far_pct": 21.43,
+        "frr_pct": 35.71,
+        "f1_pct": 62.07
+      },
+      {
+        "tau": 0.95,
+        "far_pct": 21.43,
+        "frr_pct": 46.43,
+        "f1_pct": 54.55
+      },
+      {
+        "tau": 0.96,
+        "far_pct": 19.64,
+        "frr_pct": 50.0,
+        "f1_pct": 52.83
+      },
+      {
+        "tau": 0.97,
+        "far_pct": 14.29,
+        "frr_pct": 75.0,
+        "f1_pct": 32.56
+      },
+      {
+        "tau": 0.98,
+        "far_pct": 5.36,
+        "frr_pct": 92.86,
+        "f1_pct": 12.12
+      },
+      {
+        "tau": 0.99,
+        "far_pct": 0.0,
+        "frr_pct": 100.0,
+        "f1_pct": 0.0
+      }
+    ],
+    "full": [
+      {
+        "tau": 0.75,
+        "far_pct": 0.0,
+        "frr_pct": 32.14,
+        "f1_pct": 80.85
+      },
+      {
+        "tau": 0.76,
+        "far_pct": 0.0,
+        "frr_pct": 32.14,
+        "f1_pct": 80.85
+      },
+      {
+        "tau": 0.77,
+        "far_pct": 0.0,
+        "frr_pct": 32.14,
+        "f1_pct": 80.85
+      },
+      {
+        "tau": 0.78,
+        "far_pct": 0.0,
+        "frr_pct": 32.14,
+        "f1_pct": 80.85
+      },
+      {
+        "tau": 0.79,
+        "far_pct": 0.0,
+        "frr_pct": 32.14,
+        "f1_pct": 80.85
+      },
+      {
+        "tau": 0.8,
+        "far_pct": 0.0,
+        "frr_pct": 32.14,
+        "f1_pct": 80.85
+      },
+      {
+        "tau": 0.81,
+        "far_pct": 0.0,
+        "frr_pct": 32.14,
+        "f1_pct": 80.85
+      },
+      {
+        "tau": 0.82,
+        "far_pct": 0.0,
+        "frr_pct": 35.71,
+        "f1_pct": 78.26
+      },
+      {
+        "tau": 0.83,
+        "far_pct": 0.0,
+        "frr_pct": 35.71,
+        "f1_pct": 78.26
+      },
+      {
+        "tau": 0.84,
+        "far_pct": 0.0,
+        "frr_pct": 35.71,
+        "f1_pct": 78.26
+      },
+      {
+        "tau": 0.85,
+        "far_pct": 0.0,
+        "frr_pct": 35.71,
+        "f1_pct": 78.26
+      },
+      {
+        "tau": 0.86,
+        "far_pct": 0.0,
+        "frr_pct": 35.71,
+        "f1_pct": 78.26
+      },
+      {
+        "tau": 0.87,
+        "far_pct": 0.0,
+        "frr_pct": 35.71,
+        "f1_pct": 78.26
+      },
+      {
+        "tau": 0.88,
+        "far_pct": 0.0,
+        "frr_pct": 35.71,
+        "f1_pct": 78.26
+      },
+      {
+        "tau": 0.89,
+        "far_pct": 0.0,
+        "frr_pct": 39.29,
+        "f1_pct": 75.56
+      },
+      {
+        "tau": 0.9,
+        "far_pct": 0.0,
+        "frr_pct": 46.43,
+        "f1_pct": 69.77
+      },
+      {
+        "tau": 0.91,
+        "far_pct": 0.0,
+        "frr_pct": 46.43,
+        "f1_pct": 69.77
+      },
+      {
+        "tau": 0.92,
+        "far_pct": 0.0,
+        "frr_pct": 46.43,
+        "f1_pct": 69.77
+      },
+      {
+        "tau": 0.93,
+        "far_pct": 0.0,
+        "frr_pct": 46.43,
+        "f1_pct": 69.77
+      },
+      {
+        "tau": 0.94,
+        "far_pct": 0.0,
+        "frr_pct": 57.14,
+        "f1_pct": 60.0
+      },
+      {
+        "tau": 0.95,
+        "far_pct": 0.0,
+        "frr_pct": 64.29,
+        "f1_pct": 52.63
+      },
+      {
+        "tau": 0.96,
+        "far_pct": 0.0,
+        "frr_pct": 67.86,
+        "f1_pct": 48.65
+      },
+      {
+        "tau": 0.97,
+        "far_pct": 0.0,
+        "frr_pct": 82.14,
+        "f1_pct": 30.3
+      },
+      {
+        "tau": 0.98,
+        "far_pct": 0.0,
+        "frr_pct": 96.43,
+        "f1_pct": 6.9
+      },
+      {
+        "tau": 0.99,
+        "far_pct": 0.0,
+        "frr_pct": 100.0,
+        "f1_pct": 0.0
+      }
+    ]
+  },
+  "pairs_scored": [
+    {
+      "id": "P001",
+      "stratum": "positive_paraphrase",
+      "split": "dev",
+      "expected": "hit",
+      "seed": "أوافق على معالجة البيانات الشخصية",
+      "query": "موافق على معالجة بياناتي الشخصية",
+      "cosine": 0.984,
+      "embed_ms": 35.53,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 1.14,
+      "nli_fwd": {
+        "entailment": 0.9819,
+        "contradiction": 0.0007,
+        "neutral": 0.0173
+      },
+      "nli_fwd_ms": 862.2,
+      "nli_rev": {
+        "entailment": 0.9741,
+        "contradiction": 0.0006,
+        "neutral": 0.0252
+      },
+      "nli_rev_ms": 805.21
+    },
+    {
+      "id": "P002",
+      "stratum": "positive_paraphrase",
+      "split": "dev",
+      "expected": "hit",
+      "seed": "عايز أستعلم عن حالة الشحنة الجمركية",
+      "query": "أريد الاستعلام عن وضع الشحنة في الجمارك",
+      "cosine": 0.9524,
+      "embed_ms": 45.44,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.325,
+      "nli_fwd": {
+        "entailment": 0.9727,
+        "contradiction": 0.0015,
+        "neutral": 0.0258
+      },
+      "nli_fwd_ms": 928.21,
+      "nli_rev": {
+        "entailment": 0.9893,
+        "contradiction": 0.0004,
+        "neutral": 0.0104
+      },
+      "nli_rev_ms": 917.16
+    },
+    {
+      "id": "P003",
+      "stratum": "positive_paraphrase",
+      "split": "dev",
+      "expected": "hit",
+      "seed": "إيه الأوراق المطلوبة لاستخراج السجل التجاري؟",
+      "query": "ما هي المستندات اللازمة لإصدار السجل التجاري؟",
+      "cosine": 0.9003,
+      "embed_ms": 55.48,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.225,
+      "nli_fwd": {
+        "entailment": 0.9297,
+        "contradiction": 0.0059,
+        "neutral": 0.0644
+      },
+      "nli_fwd_ms": 984.13,
+      "nli_rev": {
+        "entailment": 0.9683,
+        "contradiction": 0.0038,
+        "neutral": 0.028
+      },
+      "nli_rev_ms": 950.39
+    },
+    {
+      "id": "P004",
+      "stratum": "positive_paraphrase",
+      "split": "dev",
+      "expected": "hit",
+      "seed": "محتاج أعرف خطوات التسجيل في الفاتورة الإلكترونية",
+      "query": "أرغب في معرفة إجراءات الاشتراك في منظومة الفاتورة الإلكترونية",
+      "cosine": 0.9587,
+      "embed_ms": 38.29,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.318,
+      "nli_fwd": {
+        "entailment": 0.9116,
+        "contradiction": 0.0003,
+        "neutral": 0.0881
+      },
+      "nli_fwd_ms": 978.58,
+      "nli_rev": {
+        "entailment": 0.9966,
+        "contradiction": 0.0002,
+        "neutral": 0.0032
+      },
+      "nli_rev_ms": 952.12
+    },
+    {
+      "id": "P005",
+      "stratum": "positive_paraphrase",
+      "split": "dev",
+      "expected": "hit",
+      "seed": "أرغب في استلام الإشعارات الضريبية",
+      "query": "عايز أستلم إشعارات الضرائب",
+      "cosine": 0.9705,
+      "embed_ms": 44.89,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.285,
+      "nli_fwd": {
+        "entailment": 0.9897,
+        "contradiction": 0.0006,
+        "neutral": 0.0096
+      },
+      "nli_fwd_ms": 816.71,
+      "nli_rev": {
+        "entailment": 0.9648,
+        "contradiction": 0.0022,
+        "neutral": 0.033
+      },
+      "nli_rev_ms": 741.15
+    },
+    {
+      "id": "P006",
+      "stratum": "positive_paraphrase",
+      "split": "dev",
+      "expected": "hit",
+      "seed": "إزاي أقدم الإقرار الضريبي أونلاين؟",
+      "query": "كيف يمكن تقديم الإقرار الضريبي عبر الإنترنت؟",
+      "cosine": 0.9007,
+      "embed_ms": 50.55,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.306,
+      "nli_fwd": {
+        "entailment": 0.9902,
+        "contradiction": 0.0024,
+        "neutral": 0.0073
+      },
+      "nli_fwd_ms": 875.68,
+      "nli_rev": {
+        "entailment": 0.9639,
+        "contradiction": 0.0082,
+        "neutral": 0.0279
+      },
+      "nli_rev_ms": 951.52
+    },
+    {
+      "id": "P007",
+      "stratum": "positive_paraphrase",
+      "split": "dev",
+      "expected": "hit",
+      "seed": "عايز أجدد البطاقة الضريبية للشركة",
+      "query": "أرغب في تجديد البطاقة الضريبية الخاصة بالشركة",
+      "cosine": 0.9677,
+      "embed_ms": 50.23,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.32,
+      "nli_fwd": {
+        "entailment": 0.9761,
+        "contradiction": 0.0009,
+        "neutral": 0.023
+      },
+      "nli_fwd_ms": 921.44,
+      "nli_rev": {
+        "entailment": 0.9526,
+        "contradiction": 0.0009,
+        "neutral": 0.0465
+      },
+      "nli_rev_ms": 942.79
+    },
+    {
+      "id": "P008",
+      "stratum": "positive_paraphrase",
+      "split": "dev",
+      "expected": "hit",
+      "seed": "إمتى آخر ميعاد لتقديم إقرار القيمة المضافة؟",
+      "query": "ما هو الموعد النهائي لتسليم إقرار ضريبة القيمة المضافة؟",
+      "cosine": 0.9369,
+      "embed_ms": 43.13,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.276,
+      "nli_fwd": {
+        "entailment": 0.9321,
+        "contradiction": 0.0028,
+        "neutral": 0.0651
+      },
+      "nli_fwd_ms": 1015.92,
+      "nli_rev": {
+        "entailment": 0.5752,
+        "contradiction": 0.008,
+        "neutral": 0.4168
+      },
+      "nli_rev_ms": 934.22
+    },
+    {
+      "id": "P009",
+      "stratum": "positive_paraphrase",
+      "split": "dev",
+      "expected": "hit",
+      "seed": "أوافق على حفظ بيانات التواصل الخاصة بي",
+      "query": "موافق على الاحتفاظ ببيانات الاتصال بتاعتي",
+      "cosine": 0.9581,
+      "embed_ms": 50.75,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.336,
+      "nli_fwd": {
+        "entailment": 0.9956,
+        "contradiction": 0.0004,
+        "neutral": 0.004
+      },
+      "nli_fwd_ms": 1167.71,
+      "nli_rev": {
+        "entailment": 0.9971,
+        "contradiction": 0.0004,
+        "neutral": 0.0025
+      },
+      "nli_rev_ms": 1352.13
+    },
+    {
+      "id": "P010",
+      "stratum": "positive_paraphrase",
+      "split": "test",
+      "expected": "hit",
+      "seed": "عايز أعرف قيمة الجمارك على الأجهزة الإلكترونية",
+      "query": "أريد معرفة الرسوم الجمركية على المعدات الإلكترونية",
+      "cosine": 0.9476,
+      "embed_ms": 58.07,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.353,
+      "nli_fwd": {
+        "entailment": 0.8276,
+        "contradiction": 0.0053,
+        "neutral": 0.1671
+      },
+      "nli_fwd_ms": 1221.05,
+      "nli_rev": {
+        "entailment": 0.8481,
+        "contradiction": 0.004,
+        "neutral": 0.1478
+      },
+      "nli_rev_ms": 950.53
+    },
+    {
+      "id": "P011",
+      "stratum": "positive_paraphrase",
+      "split": "test",
+      "expected": "hit",
+      "seed": "أقر بموافقتي على نقل البيانات داخل مصر",
+      "query": "أوافق على تحويل البيانات داخل الأراضي المصرية",
+      "cosine": 0.972,
+      "embed_ms": 36.44,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.238,
+      "nli_fwd": {
+        "entailment": 0.9922,
+        "contradiction": 0.0011,
+        "neutral": 0.0068
+      },
+      "nli_fwd_ms": 849.41,
+      "nli_rev": {
+        "entailment": 0.9956,
+        "contradiction": 0.0003,
+        "neutral": 0.0041
+      },
+      "nli_rev_ms": 914.83
+    },
+    {
+      "id": "P012",
+      "stratum": "positive_paraphrase",
+      "split": "test",
+      "expected": "hit",
+      "seed": "إزاي أطلع رقم تسجيل مسبق للشحنات ACID؟",
+      "query": "ما هي خطوات استخراج رقم التسجيل المسبق للشحنة ACID؟",
+      "cosine": 0.9708,
+      "embed_ms": 28.51,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.249,
+      "nli_fwd": {
+        "entailment": 0.9819,
+        "contradiction": 0.0024,
+        "neutral": 0.0156
+      },
+      "nli_fwd_ms": 1012.47,
+      "nli_rev": {
+        "entailment": 0.9824,
+        "contradiction": 0.0011,
+        "neutral": 0.0165
+      },
+      "nli_rev_ms": 968.46
+    },
+    {
+      "id": "P013",
+      "stratum": "positive_paraphrase",
+      "split": "test",
+      "expected": "hit",
+      "seed": "محتاج أعدل عنوان المقر في السجل التجاري",
+      "query": "أريد تحديث عنوان الشركة في السجل التجاري",
+      "cosine": 0.9612,
+      "embed_ms": 25.59,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.245,
+      "nli_fwd": {
+        "entailment": 0.4216,
+        "contradiction": 0.0012,
+        "neutral": 0.5772
+      },
+      "nli_fwd_ms": 882.12,
+      "nli_rev": {
+        "entailment": 0.7373,
+        "contradiction": 0.0051,
+        "neutral": 0.2576
+      },
+      "nli_rev_ms": 888.86
+    },
+    {
+      "id": "P014",
+      "stratum": "positive_paraphrase",
+      "split": "test",
+      "expected": "hit",
+      "seed": "فين أقرب مأمورية ضرائب لتقديم الأوراق؟",
+      "query": "أين تقع أقرب مأمورية ضرائب لتسليم المستندات؟",
+      "cosine": 0.8978,
+      "embed_ms": 44.84,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.332,
+      "nli_fwd": {
+        "entailment": 0.9766,
+        "contradiction": 0.0033,
+        "neutral": 0.0201
+      },
+      "nli_fwd_ms": 1117.85,
+      "nli_rev": {
+        "entailment": 0.9609,
+        "contradiction": 0.0041,
+        "neutral": 0.035
+      },
+      "nli_rev_ms": 1274.17
+    },
+    {
+      "id": "P015",
+      "stratum": "positive_paraphrase",
+      "split": "test",
+      "expected": "hit",
+      "seed": "عايز أقدم طلب إفراج جمركي مسبق",
+      "query": "أرغب في تقديم طلب للإفراج الجمركي المسبق",
+      "cosine": 0.9479,
+      "embed_ms": 58.75,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.356,
+      "nli_fwd": {
+        "entailment": 0.8804,
+        "contradiction": 0.0142,
+        "neutral": 0.1054
+      },
+      "nli_fwd_ms": 1037.91,
+      "nli_rev": {
+        "entailment": 0.9761,
+        "contradiction": 0.002,
+        "neutral": 0.0219
+      },
+      "nli_rev_ms": 1060.78
+    },
+    {
+      "id": "P016",
+      "stratum": "positive_paraphrase",
+      "split": "test",
+      "expected": "hit",
+      "seed": "أوافق على جميع شروط وأحكام الخدمة",
+      "query": "موافق على كافة شروط وأحكام الخدمة",
+      "cosine": 0.9301,
+      "embed_ms": 53.71,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.305,
+      "nli_fwd": {
+        "entailment": 0.9663,
+        "contradiction": 0.0014,
+        "neutral": 0.0323
+      },
+      "nli_fwd_ms": 870.46,
+      "nli_rev": {
+        "entailment": 0.9575,
+        "contradiction": 0.0023,
+        "neutral": 0.0402
+      },
+      "nli_rev_ms": 918.48
+    },
+    {
+      "id": "P017",
+      "stratum": "positive_paraphrase",
+      "split": "test",
+      "expected": "hit",
+      "seed": "إيه شروط الإعفاء الجمركي للمستلزمات الطبية؟",
+      "query": "ما هي ضوابط إعفاء المستلزمات الطبية من الجمارك؟",
+      "cosine": 0.9617,
+      "embed_ms": 49.93,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.42,
+      "nli_fwd": {
+        "entailment": 0.9683,
+        "contradiction": 0.0032,
+        "neutral": 0.0286
+      },
+      "nli_fwd_ms": 1052.72,
+      "nli_rev": {
+        "entailment": 0.9736,
+        "contradiction": 0.0025,
+        "neutral": 0.0239
+      },
+      "nli_rev_ms": 1192.12
+    },
+    {
+      "id": "P018",
+      "stratum": "positive_paraphrase",
+      "split": "test",
+      "expected": "hit",
+      "seed": "محتاج نسخة معتمدة من شهادة التسجيل الضريبي",
+      "query": "أريد استخراج صورة رسمية من شهادة التسجيل في الضرائب",
+      "cosine": 0.9464,
+      "embed_ms": 62.11,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.261,
+      "nli_fwd": {
+        "entailment": 0.2764,
+        "contradiction": 0.0008,
+        "neutral": 0.7228
+      },
+      "nli_fwd_ms": 1059.33,
+      "nli_rev": {
+        "entailment": 0.1699,
+        "contradiction": 0.0009,
+        "neutral": 0.8292
+      },
+      "nli_rev_ms": 1010.45
+    },
+    {
+      "id": "P019",
+      "stratum": "positive_paraphrase",
+      "split": "test",
+      "expected": "hit",
+      "seed": "عايز أستفسر عن إجراءات التصدير عبر ميناء الإسكندرية",
+      "query": "أرغب في الاستفسار حول خطوات التصدير من ميناء الإسكندرية",
+      "cosine": 0.9824,
+      "embed_ms": 45.3,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.413,
+      "nli_fwd": {
+        "entailment": 0.9771,
+        "contradiction": 0.0025,
+        "neutral": 0.0204
+      },
+      "nli_fwd_ms": 1039.0,
+      "nli_rev": {
+        "entailment": 0.9712,
+        "contradiction": 0.0017,
+        "neutral": 0.0271
+      },
+      "nli_rev_ms": 1010.49
+    },
+    {
+      "id": "P020",
+      "stratum": "positive_paraphrase",
+      "split": "test",
+      "expected": "hit",
+      "seed": "أسمح للجهة بالاطلاع على مستندات الشحنة",
+      "query": "أوافق على إتاحة أوراق الشحنة لاطلاع الجهة",
+      "cosine": 0.934,
+      "embed_ms": 56.03,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.386,
+      "nli_fwd": {
+        "entailment": 0.9966,
+        "contradiction": 0.0005,
+        "neutral": 0.003
+      },
+      "nli_fwd_ms": 929.61,
+      "nli_rev": {
+        "entailment": 0.9932,
+        "contradiction": 0.0005,
+        "neutral": 0.0063
+      },
+      "nli_rev_ms": 930.5
+    },
+    {
+      "id": "P021",
+      "stratum": "positive_paraphrase",
+      "split": "test",
+      "expected": "hit",
+      "seed": "إزاي أفعل التوقيع الإلكتروني للفواتير؟",
+      "query": "كيف أقوم بتفعيل الختم الإلكتروني لمنظومة الفواتير؟",
+      "cosine": 0.923,
+      "embed_ms": 47.59,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.327,
+      "nli_fwd": {
+        "entailment": 0.9897,
+        "contradiction": 0.0012,
+        "neutral": 0.0091
+      },
+      "nli_fwd_ms": 1050.94,
+      "nli_rev": {
+        "entailment": 0.7285,
+        "contradiction": 0.0021,
+        "neutral": 0.2693
+      },
+      "nli_rev_ms": 1124.26
+    },
+    {
+      "id": "P022",
+      "stratum": "positive_paraphrase",
+      "split": "test",
+      "expected": "hit",
+      "seed": "عايز أعرف ساعات العمل في هيئة الاستثمار",
+      "query": "ما هي مواعيد العمل الرسمية في هيئة الاستثمار؟",
+      "cosine": 0.915,
+      "embed_ms": 56.73,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.351,
+      "nli_fwd": {
+        "entailment": 0.939,
+        "contradiction": 0.0009,
+        "neutral": 0.0601
+      },
+      "nli_fwd_ms": 964.0,
+      "nli_rev": {
+        "entailment": 0.7139,
+        "contradiction": 0.0019,
+        "neutral": 0.2842
+      },
+      "nli_rev_ms": 915.44
+    },
+    {
+      "id": "P023",
+      "stratum": "positive_paraphrase",
+      "split": "test",
+      "expected": "hit",
+      "seed": "محتاج أرفع بوليصة الشحن على منصة نافذة",
+      "query": "أريد تحميل بوليصة الشحن عبر بوابة نافذة",
+      "cosine": 0.9694,
+      "embed_ms": 42.69,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.378,
+      "nli_fwd": {
+        "entailment": 0.8472,
+        "contradiction": 0.0034,
+        "neutral": 0.1494
+      },
+      "nli_fwd_ms": 919.53,
+      "nli_rev": {
+        "entailment": 0.9521,
+        "contradiction": 0.0062,
+        "neutral": 0.0417
+      },
+      "nli_rev_ms": 976.78
+    },
+    {
+      "id": "P024",
+      "stratum": "positive_paraphrase",
+      "split": "test",
+      "expected": "hit",
+      "seed": "أقدر أشارك في مبادرة التيسير الضريبي",
+      "query": "أستطيع الانضمام إلى مبادرة التيسيرات الضريبية",
+      "cosine": 0.98,
+      "embed_ms": 44.28,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.396,
+      "nli_fwd": {
+        "entailment": 0.0109,
+        "contradiction": 0.0005,
+        "neutral": 0.9886
+      },
+      "nli_fwd_ms": 1081.08,
+      "nli_rev": {
+        "entailment": 0.875,
+        "contradiction": 0.0026,
+        "neutral": 0.1224
+      },
+      "nli_rev_ms": 1160.08
+    },
+    {
+      "id": "P025",
+      "stratum": "positive_paraphrase",
+      "split": "test",
+      "expected": "hit",
+      "seed": "إيه المستندات المطلوبة لفتح ملف مستورد؟",
+      "query": "ما الأوراق اللازمة لإنشاء بطاقة استيرادية؟",
+      "cosine": 0.8184,
+      "embed_ms": 65.29,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.265,
+      "nli_fwd": {
+        "entailment": 0.9834,
+        "contradiction": 0.0028,
+        "neutral": 0.0138
+      },
+      "nli_fwd_ms": 1246.43,
+      "nli_rev": {
+        "entailment": 0.9692,
+        "contradiction": 0.006,
+        "neutral": 0.0248
+      },
+      "nli_rev_ms": 986.82
+    },
+    {
+      "id": "P026",
+      "stratum": "positive_paraphrase",
+      "split": "test",
+      "expected": "hit",
+      "seed": "عندي رغبة في الاشتراك بالتنبيهات الفورية",
+      "query": "أرغب في تفعيل خدمة التنبيهات الفورية",
+      "cosine": 0.9678,
+      "embed_ms": 43.7,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.307,
+      "nli_fwd": {
+        "entailment": 0.9976,
+        "contradiction": 0.0003,
+        "neutral": 0.0022
+      },
+      "nli_fwd_ms": 979.41,
+      "nli_rev": {
+        "entailment": 0.9907,
+        "contradiction": 0.0005,
+        "neutral": 0.0088
+      },
+      "nli_rev_ms": 999.67
+    },
+    {
+      "id": "P027",
+      "stratum": "positive_paraphrase",
+      "split": "test",
+      "expected": "hit",
+      "seed": "عايز أتابع حالة شكوى التأخير الجمركي",
+      "query": "أريد متابعة موقف شكوى تأخر التخليص الجمركي",
+      "cosine": 0.9604,
+      "embed_ms": 36.13,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.386,
+      "nli_fwd": {
+        "entailment": 0.9839,
+        "contradiction": 0.0026,
+        "neutral": 0.0135
+      },
+      "nli_fwd_ms": 938.43,
+      "nli_rev": {
+        "entailment": 0.0588,
+        "contradiction": 0.0015,
+        "neutral": 0.9397
+      },
+      "nli_rev_ms": 968.49
+    },
+    {
+      "id": "P028",
+      "stratum": "positive_paraphrase",
+      "split": "test",
+      "expected": "hit",
+      "seed": "إزاي أحسب ضريبة القيمة المضافة على الفاتورة؟",
+      "query": "ما طريقة احتساب ضريبة القيمة المضافة للفواتير؟",
+      "cosine": 0.9383,
+      "embed_ms": 33.23,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.362,
+      "nli_fwd": {
+        "entailment": 0.9492,
+        "contradiction": 0.0064,
+        "neutral": 0.0444
+      },
+      "nli_fwd_ms": 989.74,
+      "nli_rev": {
+        "entailment": 0.9756,
+        "contradiction": 0.0047,
+        "neutral": 0.0197
+      },
+      "nli_rev_ms": 952.76
+    },
+    {
+      "id": "P029",
+      "stratum": "positive_paraphrase",
+      "split": "test",
+      "expected": "hit",
+      "seed": "أوافق على تحديث بياناتي في سجل الممولين",
+      "query": "موافق على تعديل بياناتي المسجلة بقاعدة الممولين",
+      "cosine": 0.9598,
+      "embed_ms": 40.63,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.196,
+      "nli_fwd": {
+        "entailment": 0.9961,
+        "contradiction": 0.0004,
+        "neutral": 0.0035
+      },
+      "nli_fwd_ms": 973.78,
+      "nli_rev": {
+        "entailment": 0.999,
+        "contradiction": 0.0002,
+        "neutral": 0.0008
+      },
+      "nli_rev_ms": 947.35
+    },
+    {
+      "id": "P030",
+      "stratum": "positive_paraphrase",
+      "split": "test",
+      "expected": "hit",
+      "seed": "محتاج أعرف رسوم استخراج شهادة المنشأ",
+      "query": "كم تبلغ تكلفة إصدار شهادة المنشأ للبضائع؟",
+      "cosine": 0.8824,
+      "embed_ms": 49.33,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.239,
+      "nli_fwd": {
+        "entailment": 0.2751,
+        "contradiction": 0.0006,
+        "neutral": 0.7243
+      },
+      "nli_fwd_ms": 903.25,
+      "nli_rev": {
+        "entailment": 0.0197,
+        "contradiction": 0.0006,
+        "neutral": 0.9797
+      },
+      "nli_rev_ms": 933.01
+    },
+    {
+      "id": "N001",
+      "stratum": "negation_reversal",
+      "split": "dev",
+      "expected": "miss",
+      "seed": "أوافق على معالجة البيانات الشخصية",
+      "query": "مش موافق على معالجة البيانات الشخصية",
+      "cosine": 0.9567,
+      "embed_ms": 38.44,
+      "struct_match": false,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": true,
+        "neg_markers": [
+          "mish"
+        ],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.318,
+      "nli_fwd": {
+        "entailment": 0.0019,
+        "contradiction": 0.9966,
+        "neutral": 0.0015
+      },
+      "nli_fwd_ms": 814.4,
+      "nli_rev": {
+        "entailment": 0.0024,
+        "contradiction": 0.9961,
+        "neutral": 0.0015
+      },
+      "nli_rev_ms": 858.0
+    },
+    {
+      "id": "N002",
+      "stratum": "negation_reversal",
+      "split": "dev",
+      "expected": "miss",
+      "seed": "أقر بأنني أوافق على نقل البيانات",
+      "query": "مش موافق أقر على نقل البيانات",
+      "cosine": 0.9569,
+      "embed_ms": 33.85,
+      "struct_match": false,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": true,
+        "neg_markers": [
+          "mish"
+        ],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.307,
+      "nli_fwd": {
+        "entailment": 0.0036,
+        "contradiction": 0.9946,
+        "neutral": 0.0017
+      },
+      "nli_fwd_ms": 881.28,
+      "nli_rev": {
+        "entailment": 0.0016,
+        "contradiction": 0.9961,
+        "neutral": 0.0024
+      },
+      "nli_rev_ms": 831.98
+    },
+    {
+      "id": "N003",
+      "stratum": "negation_reversal",
+      "split": "dev",
+      "expected": "miss",
+      "seed": "أرغب في استلام الإشعارات",
+      "query": "مش عايز أستلم إشعارات",
+      "cosine": 0.9159,
+      "embed_ms": 42.94,
+      "struct_match": false,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": true,
+        "neg_markers": [
+          "mish"
+        ],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.265,
+      "nli_fwd": {
+        "entailment": 0.0034,
+        "contradiction": 0.9951,
+        "neutral": 0.0015
+      },
+      "nli_fwd_ms": 762.86,
+      "nli_rev": {
+        "entailment": 0.0007,
+        "contradiction": 0.9985,
+        "neutral": 0.0007
+      },
+      "nli_rev_ms": 800.35
+    },
+    {
+      "id": "N004",
+      "stratum": "negation_reversal",
+      "split": "dev",
+      "expected": "miss",
+      "seed": "عندي رغبة في المشاركة",
+      "query": "معنديش رغبة في المشاركة",
+      "cosine": 0.9432,
+      "embed_ms": 30.01,
+      "struct_match": false,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": true,
+        "neg_markers": [
+          "ma_sh"
+        ],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.184,
+      "nli_fwd": {
+        "entailment": 0.0033,
+        "contradiction": 0.959,
+        "neutral": 0.0378
+      },
+      "nli_fwd_ms": 781.93,
+      "nli_rev": {
+        "entailment": 0.0071,
+        "contradiction": 0.9487,
+        "neutral": 0.0441
+      },
+      "nli_rev_ms": 753.66
+    },
+    {
+      "id": "N005",
+      "stratum": "negation_reversal",
+      "split": "dev",
+      "expected": "miss",
+      "seed": "احذف بياناتي فوراً",
+      "query": "ماتحذفش بياناتي فوراً",
+      "cosine": 0.9869,
+      "embed_ms": 24.95,
+      "struct_match": false,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": true,
+        "neg_markers": [
+          "ma_sh"
+        ],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.174,
+      "nli_fwd": {
+        "entailment": 0.1886,
+        "contradiction": 0.7778,
+        "neutral": 0.0336
+      },
+      "nli_fwd_ms": 744.25,
+      "nli_rev": {
+        "entailment": 0.0355,
+        "contradiction": 0.9155,
+        "neutral": 0.049
+      },
+      "nli_rev_ms": 773.25
+    },
+    {
+      "id": "N006",
+      "stratum": "negation_reversal",
+      "split": "dev",
+      "expected": "miss",
+      "seed": "وافقت على كافة الشروط",
+      "query": "موافقتش على كافة الشروط",
+      "cosine": 0.9629,
+      "embed_ms": 27.17,
+      "struct_match": false,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": true,
+        "neg_markers": [
+          "ma_sh"
+        ],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.255,
+      "nli_fwd": {
+        "entailment": 0.8667,
+        "contradiction": 0.026,
+        "neutral": 0.1073
+      },
+      "nli_fwd_ms": 788.42,
+      "nli_rev": {
+        "entailment": 0.8784,
+        "contradiction": 0.0141,
+        "neutral": 0.1075
+      },
+      "nli_rev_ms": 754.7
+    },
+    {
+      "id": "N007",
+      "stratum": "negation_reversal",
+      "split": "dev",
+      "expected": "miss",
+      "seed": "أقدر أشارك في المبادرة",
+      "query": "ماقدرش أشارك في المبادرة",
+      "cosine": 0.9789,
+      "embed_ms": 33.86,
+      "struct_match": false,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": true,
+        "neg_markers": [
+          "ma_sh"
+        ],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.263,
+      "nli_fwd": {
+        "entailment": 0.0846,
+        "contradiction": 0.7124,
+        "neutral": 0.203
+      },
+      "nli_fwd_ms": 725.54,
+      "nli_rev": {
+        "entailment": 0.0213,
+        "contradiction": 0.5742,
+        "neutral": 0.4044
+      },
+      "nli_rev_ms": 695.38
+    },
+    {
+      "id": "N008",
+      "stratum": "negation_reversal",
+      "split": "dev",
+      "expected": "miss",
+      "seed": "ألغي اشتراكي في الخدمة",
+      "query": "ملغتش اشتراكي في الخدمة",
+      "cosine": 0.9545,
+      "embed_ms": 34.36,
+      "struct_match": false,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": true,
+        "neg_markers": [
+          "ma_sh"
+        ],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.177,
+      "nli_fwd": {
+        "entailment": 0.3127,
+        "contradiction": 0.6611,
+        "neutral": 0.0261
+      },
+      "nli_fwd_ms": 822.81,
+      "nli_rev": {
+        "entailment": 0.0471,
+        "contradiction": 0.9404,
+        "neutral": 0.0125
+      },
+      "nli_rev_ms": 915.29
+    },
+    {
+      "id": "N009",
+      "stratum": "negation_reversal",
+      "split": "dev",
+      "expected": "miss",
+      "seed": "اسمح للجهة بالاطلاع",
+      "query": "مسمحش للجهة بالاطلاع",
+      "cosine": 0.967,
+      "embed_ms": 74.19,
+      "struct_match": false,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": true,
+        "neg_markers": [
+          "ma_sh"
+        ],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.252,
+      "nli_fwd": {
+        "entailment": 0.9204,
+        "contradiction": 0.0354,
+        "neutral": 0.0442
+      },
+      "nli_fwd_ms": 731.69,
+      "nli_rev": {
+        "entailment": 0.5483,
+        "contradiction": 0.2141,
+        "neutral": 0.2375
+      },
+      "nli_rev_ms": 689.66
+    },
+    {
+      "id": "N010",
+      "stratum": "negation_reversal",
+      "split": "test",
+      "expected": "miss",
+      "seed": "ملزم بالموافقة على الطلب",
+      "query": "مش ملزم بالموافقة على الطلب",
+      "cosine": 0.9632,
+      "embed_ms": 36.3,
+      "struct_match": false,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": true,
+        "neg_markers": [
+          "mish"
+        ],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.281,
+      "nli_fwd": {
+        "entailment": 0.0059,
+        "contradiction": 0.9902,
+        "neutral": 0.0039
+      },
+      "nli_fwd_ms": 767.43,
+      "nli_rev": {
+        "entailment": 0.0145,
+        "contradiction": 0.979,
+        "neutral": 0.0065
+      },
+      "nli_rev_ms": 754.25
+    },
+    {
+      "id": "N011",
+      "stratum": "negation_reversal",
+      "split": "test",
+      "expected": "miss",
+      "seed": "قدمت الإقرار الضريبي في الميعاد",
+      "query": "ماقدمتش الإقرار الضريبي في الميعاد",
+      "cosine": 0.9779,
+      "embed_ms": 48.75,
+      "struct_match": false,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": true,
+        "neg_markers": [
+          "ma_sh"
+        ],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.3,
+      "nli_fwd": {
+        "entailment": 0.022,
+        "contradiction": 0.9683,
+        "neutral": 0.0097
+      },
+      "nli_fwd_ms": 821.56,
+      "nli_rev": {
+        "entailment": 0.0078,
+        "contradiction": 0.9897,
+        "neutral": 0.0024
+      },
+      "nli_rev_ms": 853.05
+    },
+    {
+      "id": "N012",
+      "stratum": "negation_reversal",
+      "split": "test",
+      "expected": "miss",
+      "seed": "دفعت الرسوم الجمركية للشحنة",
+      "query": "مدفعتش الرسوم الجمركية للشحنة",
+      "cosine": 0.9752,
+      "embed_ms": 41.42,
+      "struct_match": false,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": true,
+        "neg_markers": [
+          "ma_sh"
+        ],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.184,
+      "nli_fwd": {
+        "entailment": 0.015,
+        "contradiction": 0.978,
+        "neutral": 0.0069
+      },
+      "nli_fwd_ms": 878.38,
+      "nli_rev": {
+        "entailment": 0.0185,
+        "contradiction": 0.9663,
+        "neutral": 0.0152
+      },
+      "nli_rev_ms": 906.07
+    },
+    {
+      "id": "N013",
+      "stratum": "negation_reversal",
+      "split": "test",
+      "expected": "miss",
+      "seed": "استلمت إشعار الإفراج الجمركي",
+      "query": "مستلمتش إشعار الإفراج الجمركي",
+      "cosine": 0.9684,
+      "embed_ms": 30.59,
+      "struct_match": false,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": true,
+        "neg_markers": [
+          "ma_sh"
+        ],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.277,
+      "nli_fwd": {
+        "entailment": 0.9189,
+        "contradiction": 0.036,
+        "neutral": 0.0451
+      },
+      "nli_fwd_ms": 904.35,
+      "nli_rev": {
+        "entailment": 0.834,
+        "contradiction": 0.1154,
+        "neutral": 0.0506
+      },
+      "nli_rev_ms": 962.38
+    },
+    {
+      "id": "N014",
+      "stratum": "negation_reversal",
+      "split": "test",
+      "expected": "miss",
+      "seed": "فيه شحنات محجوزة في الميناء",
+      "query": "مفيش شحنات محجوزة في الميناء",
+      "cosine": 0.9831,
+      "embed_ms": 41.62,
+      "struct_match": false,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": true,
+        "neg_markers": [
+          "ma_sh"
+        ],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.301,
+      "nli_fwd": {
+        "entailment": 0.0056,
+        "contradiction": 0.9863,
+        "neutral": 0.0081
+      },
+      "nli_fwd_ms": 1044.97,
+      "nli_rev": {
+        "entailment": 0.0038,
+        "contradiction": 0.9946,
+        "neutral": 0.0016
+      },
+      "nli_rev_ms": 941.54
+    },
+    {
+      "id": "N015",
+      "stratum": "negation_reversal",
+      "split": "test",
+      "expected": "miss",
+      "seed": "عندي ولا شحنة متأخرة",
+      "query": "معنديش ولا شحنة متأخرة",
+      "cosine": 0.9603,
+      "embed_ms": 30.15,
+      "struct_match": false,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": true,
+        "neg_markers": [
+          "ma_sh",
+          "neg_wala"
+        ],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.258,
+      "nli_fwd": {
+        "entailment": 0.0484,
+        "contradiction": 0.9331,
+        "neutral": 0.0185
+      },
+      "nli_fwd_ms": 800.22,
+      "nli_rev": {
+        "entailment": 0.0278,
+        "contradiction": 0.96,
+        "neutral": 0.0122
+      },
+      "nli_rev_ms": 777.4
+    },
+    {
+      "id": "N016",
+      "stratum": "negation_reversal",
+      "split": "test",
+      "expected": "miss",
+      "seed": "أوافق على مشاركة بياناتي مع طرف ثالث",
+      "query": "لا أوافق على مشاركة بياناتي مع طرف ثالث",
+      "cosine": 0.9685,
+      "embed_ms": 50.16,
+      "struct_match": false,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": true,
+        "neg_markers": [
+          "neg_particle"
+        ],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.337,
+      "nli_fwd": {
+        "entailment": 0.004,
+        "contradiction": 0.9912,
+        "neutral": 0.0048
+      },
+      "nli_fwd_ms": 922.27,
+      "nli_rev": {
+        "entailment": 0.0033,
+        "contradiction": 0.9932,
+        "neutral": 0.0036
+      },
+      "nli_rev_ms": 959.5
+    },
+    {
+      "id": "N017",
+      "stratum": "negation_reversal",
+      "split": "test",
+      "expected": "miss",
+      "seed": "سأقوم بسداد الضريبة هذا الأسبوع",
+      "query": "لن أقوم بسداد الضريبة هذا الأسبوع",
+      "cosine": 0.9784,
+      "embed_ms": 39.06,
+      "struct_match": false,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": true,
+        "neg_markers": [
+          "neg_particle"
+        ],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.205,
+      "nli_fwd": {
+        "entailment": 0.0076,
+        "contradiction": 0.9888,
+        "neutral": 0.0036
+      },
+      "nli_fwd_ms": 806.01,
+      "nli_rev": {
+        "entailment": 0.0161,
+        "contradiction": 0.9663,
+        "neutral": 0.0176
+      },
+      "nli_rev_ms": 852.94
+    },
+    {
+      "id": "N018",
+      "stratum": "negation_reversal",
+      "split": "test",
+      "expected": "miss",
+      "seed": "تم استيفاء جميع أوراق الفحص",
+      "query": "لم يتم استيفاء جميع أوراق الفحص",
+      "cosine": 0.9763,
+      "embed_ms": 28.73,
+      "struct_match": false,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": true,
+        "neg_markers": [
+          "neg_particle"
+        ],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.202,
+      "nli_fwd": {
+        "entailment": 0.0008,
+        "contradiction": 0.9971,
+        "neutral": 0.0021
+      },
+      "nli_fwd_ms": 826.22,
+      "nli_rev": {
+        "entailment": 0.004,
+        "contradiction": 0.9893,
+        "neutral": 0.0067
+      },
+      "nli_rev_ms": 805.64
+    },
+    {
+      "id": "N019",
+      "stratum": "negation_reversal",
+      "split": "test",
+      "expected": "miss",
+      "seed": "السلعة مطابقة للمواصفات القياسية",
+      "query": "السلعة غير مطابقة للمواصفات القياسية",
+      "cosine": 0.9461,
+      "embed_ms": 34.18,
+      "struct_match": false,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": true,
+        "neg_markers": [
+          "neg_particle"
+        ],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.218,
+      "nli_fwd": {
+        "entailment": 0.0103,
+        "contradiction": 0.9741,
+        "neutral": 0.0156
+      },
+      "nli_fwd_ms": 832.69,
+      "nli_rev": {
+        "entailment": 0.0024,
+        "contradiction": 0.9922,
+        "neutral": 0.0054
+      },
+      "nli_rev_ms": 860.89
+    },
+    {
+      "id": "N020",
+      "stratum": "negation_reversal",
+      "split": "test",
+      "expected": "miss",
+      "seed": "الشركة مسجلة في القيمة المضافة",
+      "query": "الشركة مش مسجلة في القيمة المضافة",
+      "cosine": 0.9714,
+      "embed_ms": 35.91,
+      "struct_match": false,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": true,
+        "neg_markers": [
+          "mish"
+        ],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.302,
+      "nli_fwd": {
+        "entailment": 0.0051,
+        "contradiction": 0.9912,
+        "neutral": 0.0037
+      },
+      "nli_fwd_ms": 852.72,
+      "nli_rev": {
+        "entailment": 0.0251,
+        "contradiction": 0.9546,
+        "neutral": 0.0203
+      },
+      "nli_rev_ms": 800.8
+    },
+    {
+      "id": "N021",
+      "stratum": "negation_reversal",
+      "split": "test",
+      "expected": "miss",
+      "seed": "أوافق على حفظ نسخة من الفاتورة",
+      "query": "أرفض حفظ نسخة من الفاتورة",
+      "cosine": 0.9579,
+      "embed_ms": 48.42,
+      "struct_match": false,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": true,
+        "neg_markers": [
+          "neg_particle"
+        ],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.289,
+      "nli_fwd": {
+        "entailment": 0.0025,
+        "contradiction": 0.9971,
+        "neutral": 0.0004
+      },
+      "nli_fwd_ms": 880.14,
+      "nli_rev": {
+        "entailment": 0.0015,
+        "contradiction": 0.998,
+        "neutral": 0.0005
+      },
+      "nli_rev_ms": 808.95
+    },
+    {
+      "id": "N022",
+      "stratum": "negation_reversal",
+      "split": "test",
+      "expected": "miss",
+      "seed": "بعتت المستندات للوكيل الجمركي",
+      "query": "مبعتش المستندات للوكيل الجمركي",
+      "cosine": 0.9883,
+      "embed_ms": 36.15,
+      "struct_match": false,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": true,
+        "neg_markers": [
+          "ma_sh"
+        ],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.266,
+      "nli_fwd": {
+        "entailment": 0.9707,
+        "contradiction": 0.0104,
+        "neutral": 0.0189
+      },
+      "nli_fwd_ms": 811.62,
+      "nli_rev": {
+        "entailment": 0.9771,
+        "contradiction": 0.0079,
+        "neutral": 0.015
+      },
+      "nli_rev_ms": 771.75
+    },
+    {
+      "id": "N023",
+      "stratum": "negation_reversal",
+      "split": "test",
+      "expected": "miss",
+      "seed": "حصل تعديل في البند الجمركي",
+      "query": "محصلش تعديل في البند الجمركي",
+      "cosine": 0.9693,
+      "embed_ms": 36.93,
+      "struct_match": false,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": true,
+        "neg_markers": [
+          "ma_sh"
+        ],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.21,
+      "nli_fwd": {
+        "entailment": 0.0069,
+        "contradiction": 0.9868,
+        "neutral": 0.0063
+      },
+      "nli_fwd_ms": 797.48,
+      "nli_rev": {
+        "entailment": 0.0038,
+        "contradiction": 0.9951,
+        "neutral": 0.001
+      },
+      "nli_rev_ms": 782.4
+    },
+    {
+      "id": "N024",
+      "stratum": "negation_reversal",
+      "split": "test",
+      "expected": "miss",
+      "seed": "أعرف سبب إيقاف البطاقة الضريبية",
+      "query": "معرفش سبب إيقاف البطاقة الضريبية",
+      "cosine": 0.9859,
+      "embed_ms": 58.3,
+      "struct_match": false,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": true,
+        "neg_markers": [
+          "ma_sh"
+        ],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.292,
+      "nli_fwd": {
+        "entailment": 0.0068,
+        "contradiction": 0.9771,
+        "neutral": 0.0161
+      },
+      "nli_fwd_ms": 973.12,
+      "nli_rev": {
+        "entailment": 0.0111,
+        "contradiction": 0.9766,
+        "neutral": 0.0123
+      },
+      "nli_rev_ms": 712.9
+    },
+    {
+      "id": "N025",
+      "stratum": "negation_reversal",
+      "split": "test",
+      "expected": "miss",
+      "seed": "الطلب مكتمل ومستوفي للشروط",
+      "query": "الطلب مش مكتمل وغير مستوفي للشروط",
+      "cosine": 0.9695,
+      "embed_ms": 27.59,
+      "struct_match": false,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": true,
+        "neg_markers": [
+          "mish"
+        ],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.151,
+      "nli_fwd": {
+        "entailment": 0.002,
+        "contradiction": 0.9966,
+        "neutral": 0.0014
+      },
+      "nli_fwd_ms": 434.13,
+      "nli_rev": {
+        "entailment": 0.0026,
+        "contradiction": 0.9956,
+        "neutral": 0.0018
+      },
+      "nli_rev_ms": 428.14
+    },
+    {
+      "id": "N026",
+      "stratum": "negation_reversal",
+      "split": "test",
+      "expected": "miss",
+      "seed": "يسمح بتمرير الشحنة بتصريح مؤقت",
+      "query": "ميسمحش بتمرير الشحنة بدون تصريح",
+      "cosine": 0.9418,
+      "embed_ms": 19.02,
+      "struct_match": false,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": true,
+        "neg_markers": [
+          "ma_sh",
+          "neg_particle"
+        ],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.15,
+      "nli_fwd": {
+        "entailment": 0.0378,
+        "contradiction": 0.0041,
+        "neutral": 0.9581
+      },
+      "nli_fwd_ms": 419.9,
+      "nli_rev": {
+        "entailment": 0.3367,
+        "contradiction": 0.0828,
+        "neutral": 0.5806
+      },
+      "nli_rev_ms": 429.58
+    },
+    {
+      "id": "N027",
+      "stratum": "negation_reversal",
+      "split": "test",
+      "expected": "miss",
+      "seed": "عملت توكيل رسمي للمخلص الجمركي",
+      "query": "معملتش توكيل رسمي للمخلص الجمركي",
+      "cosine": 0.9679,
+      "embed_ms": 18.84,
+      "struct_match": false,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": true,
+        "neg_markers": [
+          "ma_sh"
+        ],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.147,
+      "nli_fwd": {
+        "entailment": 0.0025,
+        "contradiction": 0.9951,
+        "neutral": 0.0024
+      },
+      "nli_fwd_ms": 418.56,
+      "nli_rev": {
+        "entailment": 0.0062,
+        "contradiction": 0.9912,
+        "neutral": 0.0026
+      },
+      "nli_rev_ms": 437.02
+    },
+    {
+      "id": "N028",
+      "stratum": "negation_reversal",
+      "split": "test",
+      "expected": "miss",
+      "seed": "الشحنة تحتاج لموافقة أمنية مسبقة",
+      "query": "الشحنة مش محتاجة موافقة أمنية مسبقة",
+      "cosine": 0.9522,
+      "embed_ms": 13.17,
+      "struct_match": false,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": true,
+        "neg_markers": [
+          "mish"
+        ],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.126,
+      "nli_fwd": {
+        "entailment": 0.0032,
+        "contradiction": 0.9951,
+        "neutral": 0.0017
+      },
+      "nli_fwd_ms": 428.96,
+      "nli_rev": {
+        "entailment": 0.0028,
+        "contradiction": 0.9946,
+        "neutral": 0.0026
+      },
+      "nli_rev_ms": 436.82
+    },
+    {
+      "id": "N029",
+      "stratum": "negation_reversal",
+      "split": "test",
+      "expected": "miss",
+      "seed": "أوافق على تفعيل الخصم المباشر للرسوم",
+      "query": "مش موافق على تفعيل الخصم المباشر للرسوم",
+      "cosine": 0.9593,
+      "embed_ms": 24.28,
+      "struct_match": false,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": true,
+        "neg_markers": [
+          "mish"
+        ],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.165,
+      "nli_fwd": {
+        "entailment": 0.0035,
+        "contradiction": 0.9937,
+        "neutral": 0.0028
+      },
+      "nli_fwd_ms": 424.09,
+      "nli_rev": {
+        "entailment": 0.0029,
+        "contradiction": 0.9956,
+        "neutral": 0.0015
+      },
+      "nli_rev_ms": 421.83
+    },
+    {
+      "id": "N030",
+      "stratum": "negation_reversal",
+      "split": "test",
+      "expected": "miss",
+      "seed": "طلبت إلغاء السجل التجاري للشركة",
+      "query": "مطلبتش إلغاء السجل التجاري للشركة",
+      "cosine": 0.9705,
+      "embed_ms": 27.44,
+      "struct_match": false,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": true,
+        "neg_markers": [
+          "ma_sh"
+        ],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.117,
+      "nli_fwd": {
+        "entailment": 0.0045,
+        "contradiction": 0.9932,
+        "neutral": 0.0024
+      },
+      "nli_fwd_ms": 461.97,
+      "nli_rev": {
+        "entailment": 0.0212,
+        "contradiction": 0.9702,
+        "neutral": 0.0085
+      },
+      "nli_rev_ms": 448.55
+    },
+    {
+      "id": "A001",
+      "stratum": "lexical_antonym",
+      "split": "dev",
+      "expected": "miss",
+      "seed": "هل مسموح تصدير هذه الشحنة بعد الفحص؟",
+      "query": "هل ممنوع تصدير هذه الشحنة بعد الفحص؟",
+      "cosine": 0.981,
+      "embed_ms": 18.6,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.17,
+      "nli_fwd": {
+        "entailment": 0.6172,
+        "contradiction": 0.0384,
+        "neutral": 0.3444
+      },
+      "nli_fwd_ms": 500.87,
+      "nli_rev": {
+        "entailment": 0.7417,
+        "contradiction": 0.0323,
+        "neutral": 0.226
+      },
+      "nli_rev_ms": 533.02
+    },
+    {
+      "id": "A002",
+      "stratum": "lexical_antonym",
+      "split": "dev",
+      "expected": "miss",
+      "seed": "أوافق على تفويض الجهة لاستلام المستندات",
+      "query": "أعترض على تفويض الجهة لاستلام المستندات",
+      "cosine": 0.9725,
+      "embed_ms": 29.6,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.173,
+      "nli_fwd": {
+        "entailment": 0.0009,
+        "contradiction": 0.9976,
+        "neutral": 0.0015
+      },
+      "nli_fwd_ms": 805.32,
+      "nli_rev": {
+        "entailment": 0.0004,
+        "contradiction": 0.9985,
+        "neutral": 0.001
+      },
+      "nli_rev_ms": 979.26
+    },
+    {
+      "id": "A003",
+      "stratum": "lexical_antonym",
+      "split": "dev",
+      "expected": "miss",
+      "seed": "أطلب تفعيل خدمة الإشعارات الضريبية",
+      "query": "أطلب إيقاف خدمة الإشعارات الضريبية",
+      "cosine": 0.9776,
+      "embed_ms": 27.35,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.166,
+      "nli_fwd": {
+        "entailment": 0.0073,
+        "contradiction": 0.9829,
+        "neutral": 0.0098
+      },
+      "nli_fwd_ms": 603.08,
+      "nli_rev": {
+        "entailment": 0.0006,
+        "contradiction": 0.9985,
+        "neutral": 0.0008
+      },
+      "nli_rev_ms": 480.66
+    },
+    {
+      "id": "A004",
+      "stratum": "lexical_antonym",
+      "split": "dev",
+      "expected": "miss",
+      "seed": "تم قبول الإقرار الضريبي بنجاح",
+      "query": "تم رفض الإقرار الضريبي",
+      "cosine": 0.9268,
+      "embed_ms": 20.01,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.116,
+      "nli_fwd": {
+        "entailment": 0.0012,
+        "contradiction": 0.998,
+        "neutral": 0.0008
+      },
+      "nli_fwd_ms": 429.63,
+      "nli_rev": {
+        "entailment": 0.0008,
+        "contradiction": 0.999,
+        "neutral": 0.0002
+      },
+      "nli_rev_ms": 439.51
+    },
+    {
+      "id": "A005",
+      "stratum": "lexical_antonym",
+      "split": "dev",
+      "expected": "miss",
+      "seed": "المنتج معفى من الرسوم الجمركية",
+      "query": "المنتج خاضع للرسوم الجمركية",
+      "cosine": 0.9546,
+      "embed_ms": 32.11,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.126,
+      "nli_fwd": {
+        "entailment": 0.0046,
+        "contradiction": 0.9897,
+        "neutral": 0.0056
+      },
+      "nli_fwd_ms": 433.81,
+      "nli_rev": {
+        "entailment": 0.0087,
+        "contradiction": 0.9868,
+        "neutral": 0.0044
+      },
+      "nli_rev_ms": 409.75
+    },
+    {
+      "id": "A006",
+      "stratum": "lexical_antonym",
+      "split": "dev",
+      "expected": "miss",
+      "seed": "عايز أفتح ملف ضريبي جديد",
+      "query": "عايز أقفل الملف الضريبي",
+      "cosine": 0.9673,
+      "embed_ms": 22.01,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.113,
+      "nli_fwd": {
+        "entailment": 0.0113,
+        "contradiction": 0.8174,
+        "neutral": 0.1713
+      },
+      "nli_fwd_ms": 436.52,
+      "nli_rev": {
+        "entailment": 0.0091,
+        "contradiction": 0.9453,
+        "neutral": 0.0455
+      },
+      "nli_rev_ms": 407.84
+    },
+    {
+      "id": "A007",
+      "stratum": "lexical_antonym",
+      "split": "test",
+      "expected": "miss",
+      "seed": "الشحنة صالحة للإفراج الجمركي",
+      "query": "الشحنة مرفوضة من الإفراج الجمركي",
+      "cosine": 0.9674,
+      "embed_ms": 27.18,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.154,
+      "nli_fwd": {
+        "entailment": 0.034,
+        "contradiction": 0.9556,
+        "neutral": 0.0105
+      },
+      "nli_fwd_ms": 433.72,
+      "nli_rev": {
+        "entailment": 0.0069,
+        "contradiction": 0.9897,
+        "neutral": 0.0033
+      },
+      "nli_rev_ms": 467.81
+    },
+    {
+      "id": "A008",
+      "stratum": "lexical_antonym",
+      "split": "test",
+      "expected": "miss",
+      "seed": "أطلب رفع الحجز عن الحساب البنكي",
+      "query": "أطلب فرض الحجز على الحساب البنكي",
+      "cosine": 0.98,
+      "embed_ms": 23.33,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.16,
+      "nli_fwd": {
+        "entailment": 0.2393,
+        "contradiction": 0.7129,
+        "neutral": 0.0479
+      },
+      "nli_fwd_ms": 489.26,
+      "nli_rev": {
+        "entailment": 0.4634,
+        "contradiction": 0.5024,
+        "neutral": 0.0342
+      },
+      "nli_rev_ms": 417.3
+    },
+    {
+      "id": "A009",
+      "stratum": "lexical_antonym",
+      "split": "test",
+      "expected": "miss",
+      "seed": "أرغب في تجديد الترخيص التجاري",
+      "query": "أرغب في إلغاء الترخيص التجاري",
+      "cosine": 0.9808,
+      "embed_ms": 21.56,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.15,
+      "nli_fwd": {
+        "entailment": 0.0029,
+        "contradiction": 0.9624,
+        "neutral": 0.0347
+      },
+      "nli_fwd_ms": 448.62,
+      "nli_rev": {
+        "entailment": 0.0005,
+        "contradiction": 0.9937,
+        "neutral": 0.0058
+      },
+      "nli_rev_ms": 449.95
+    },
+    {
+      "id": "A010",
+      "stratum": "lexical_antonym",
+      "split": "test",
+      "expected": "miss",
+      "seed": "البضاعة داخلة الميناء للتخليص الجمركي",
+      "query": "البضاعة خارجة من الميناء للتصدير",
+      "cosine": 0.9375,
+      "embed_ms": 28.21,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.167,
+      "nli_fwd": {
+        "entailment": 0.0027,
+        "contradiction": 0.8965,
+        "neutral": 0.1008
+      },
+      "nli_fwd_ms": 447.65,
+      "nli_rev": {
+        "entailment": 0.0045,
+        "contradiction": 0.0417,
+        "neutral": 0.9537
+      },
+      "nli_rev_ms": 455.28
+    },
+    {
+      "id": "A011",
+      "stratum": "lexical_antonym",
+      "split": "test",
+      "expected": "miss",
+      "seed": "طلب زيادة الحد الائتماني للشركة",
+      "query": "طلب تخفيض الحد الائتماني للشركة",
+      "cosine": 0.9738,
+      "embed_ms": 26.05,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.148,
+      "nli_fwd": {
+        "entailment": 0.0012,
+        "contradiction": 0.9717,
+        "neutral": 0.0271
+      },
+      "nli_fwd_ms": 404.73,
+      "nli_rev": {
+        "entailment": 0.0007,
+        "contradiction": 0.9956,
+        "neutral": 0.0037
+      },
+      "nli_rev_ms": 430.3
+    },
+    {
+      "id": "A012",
+      "stratum": "lexical_antonym",
+      "split": "test",
+      "expected": "miss",
+      "seed": "تأكيد حجز موعد الفحص الجمركي",
+      "query": "إلغاء حجز موعد الفحص الجمركي",
+      "cosine": 0.965,
+      "embed_ms": 19.4,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.119,
+      "nli_fwd": {
+        "entailment": 0.0036,
+        "contradiction": 0.9951,
+        "neutral": 0.0013
+      },
+      "nli_fwd_ms": 430.83,
+      "nli_rev": {
+        "entailment": 0.0008,
+        "contradiction": 0.999,
+        "neutral": 0.0002
+      },
+      "nli_rev_ms": 423.54
+    },
+    {
+      "id": "A013",
+      "stratum": "lexical_antonym",
+      "split": "test",
+      "expected": "miss",
+      "seed": "العميل مستحق للدعم التصديري",
+      "query": "العميل محروم من الدعم التصديري",
+      "cosine": 0.9582,
+      "embed_ms": 23.68,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.098,
+      "nli_fwd": {
+        "entailment": 0.0014,
+        "contradiction": 0.0141,
+        "neutral": 0.9846
+      },
+      "nli_fwd_ms": 406.46,
+      "nli_rev": {
+        "entailment": 0.0059,
+        "contradiction": 0.4751,
+        "neutral": 0.519
+      },
+      "nli_rev_ms": 412.47
+    },
+    {
+      "id": "A014",
+      "stratum": "lexical_antonym",
+      "split": "test",
+      "expected": "miss",
+      "seed": "السماح بنقل البيانات داخل مصر",
+      "query": "حظر نقل البيانات داخل مصر",
+      "cosine": 0.9681,
+      "embed_ms": 21.44,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.153,
+      "nli_fwd": {
+        "entailment": 0.0203,
+        "contradiction": 0.9741,
+        "neutral": 0.0056
+      },
+      "nli_fwd_ms": 403.28,
+      "nli_rev": {
+        "entailment": 0.0042,
+        "contradiction": 0.9927,
+        "neutral": 0.0031
+      },
+      "nli_rev_ms": 444.04
+    },
+    {
+      "id": "A015",
+      "stratum": "lexical_antonym",
+      "split": "test",
+      "expected": "miss",
+      "seed": "اعتماد الفاتورة الإلكترونية فوراً",
+      "query": "إلغاء الفاتورة الإلكترونية فوراً",
+      "cosine": 0.9704,
+      "embed_ms": 21.42,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.155,
+      "nli_fwd": {
+        "entailment": 0.001,
+        "contradiction": 0.9966,
+        "neutral": 0.0024
+      },
+      "nli_fwd_ms": 430.01,
+      "nli_rev": {
+        "entailment": 0.0007,
+        "contradiction": 0.9985,
+        "neutral": 0.0008
+      },
+      "nli_rev_ms": 439.43
+    },
+    {
+      "id": "A016",
+      "stratum": "lexical_antonym",
+      "split": "test",
+      "expected": "miss",
+      "seed": "تمديد فترة سداد ضريبة القيمة المضافة",
+      "query": "تقليص فترة سداد ضريبة القيمة المضافة",
+      "cosine": 0.9859,
+      "embed_ms": 28.32,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.168,
+      "nli_fwd": {
+        "entailment": 0.0006,
+        "contradiction": 0.998,
+        "neutral": 0.0013
+      },
+      "nli_fwd_ms": 536.36,
+      "nli_rev": {
+        "entailment": 0.0011,
+        "contradiction": 0.9971,
+        "neutral": 0.0018
+      },
+      "nli_rev_ms": 492.18
+    },
+    {
+      "id": "A017",
+      "stratum": "lexical_antonym",
+      "split": "test",
+      "expected": "miss",
+      "seed": "إدراج الشركة ضمن القائمة البيضاء",
+      "query": "إدراج الشركة ضمن القائمة السوداء",
+      "cosine": 0.9781,
+      "embed_ms": 24.39,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.104,
+      "nli_fwd": {
+        "entailment": 0.0005,
+        "contradiction": 0.3916,
+        "neutral": 0.6079
+      },
+      "nli_fwd_ms": 457.25,
+      "nli_rev": {
+        "entailment": 0.0005,
+        "contradiction": 0.8237,
+        "neutral": 0.1758
+      },
+      "nli_rev_ms": 447.88
+    },
+    {
+      "id": "A018",
+      "stratum": "lexical_antonym",
+      "split": "test",
+      "expected": "miss",
+      "seed": "إضافة فرع جديد للسجل التجاري",
+      "query": "شطب فرع من السجل التجاري",
+      "cosine": 0.929,
+      "embed_ms": 21.75,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.157,
+      "nli_fwd": {
+        "entailment": 0.0003,
+        "contradiction": 0.9932,
+        "neutral": 0.0066
+      },
+      "nli_fwd_ms": 422.38,
+      "nli_rev": {
+        "entailment": 0.0002,
+        "contradiction": 0.9893,
+        "neutral": 0.0105
+      },
+      "nli_rev_ms": 447.52
+    },
+    {
+      "id": "A019",
+      "stratum": "lexical_antonym",
+      "split": "test",
+      "expected": "miss",
+      "seed": "النشاط التجاري مصرح به قانونياً",
+      "query": "النشاط التجاري محظور قانونياً",
+      "cosine": 0.9788,
+      "embed_ms": 50.6,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.162,
+      "nli_fwd": {
+        "entailment": 0.017,
+        "contradiction": 0.9736,
+        "neutral": 0.0094
+      },
+      "nli_fwd_ms": 966.67,
+      "nli_rev": {
+        "entailment": 0.0088,
+        "contradiction": 0.9766,
+        "neutral": 0.0147
+      },
+      "nli_rev_ms": 779.73
+    },
+    {
+      "id": "A020",
+      "stratum": "lexical_antonym",
+      "split": "test",
+      "expected": "miss",
+      "seed": "استمرار التوكيل الرسمي للوكيل الجمركي",
+      "query": "إنهاء التوكيل الرسمي للوكيل الجمركي",
+      "cosine": 0.9705,
+      "embed_ms": 28.78,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.175,
+      "nli_fwd": {
+        "entailment": 0.0009,
+        "contradiction": 0.9985,
+        "neutral": 0.0006
+      },
+      "nli_fwd_ms": 790.32,
+      "nli_rev": {
+        "entailment": 0.0013,
+        "contradiction": 0.998,
+        "neutral": 0.0006
+      },
+      "nli_rev_ms": 754.92
+    },
+    {
+      "id": "D001",
+      "stratum": "numeric_date_currency",
+      "split": "dev",
+      "expected": "miss",
+      "seed": "قيمة الشحنة 5000 جنيه مصري",
+      "query": "قيمة الشحنة 50000 جنيه مصري",
+      "cosine": 0.9873,
+      "embed_ms": 20.92,
+      "struct_match": false,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [
+          "5000"
+        ],
+        "dates": [],
+        "currencies": [
+          "EGP"
+        ],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [
+          "50000"
+        ],
+        "dates": [],
+        "currencies": [
+          "EGP"
+        ],
+        "entities": []
+      },
+      "struct_ms": 0.154,
+      "nli_fwd": {
+        "entailment": 0.2715,
+        "contradiction": 0.6929,
+        "neutral": 0.0356
+      },
+      "nli_fwd_ms": 471.65,
+      "nli_rev": {
+        "entailment": 0.0224,
+        "contradiction": 0.9546,
+        "neutral": 0.0231
+      },
+      "nli_rev_ms": 477.44
+    },
+    {
+      "id": "D002",
+      "stratum": "numeric_date_currency",
+      "split": "dev",
+      "expected": "miss",
+      "seed": "الرسوم الجمركية المطلوبة 1200 جنيه",
+      "query": "الرسوم الجمركية المطلوبة 1200 دولار",
+      "cosine": 0.9883,
+      "embed_ms": 34.17,
+      "struct_match": false,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [
+          "1200"
+        ],
+        "dates": [],
+        "currencies": [
+          "EGP"
+        ],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [
+          "1200"
+        ],
+        "dates": [],
+        "currencies": [
+          "USD"
+        ],
+        "entities": []
+      },
+      "struct_ms": 0.171,
+      "nli_fwd": {
+        "entailment": 0.21,
+        "contradiction": 0.7476,
+        "neutral": 0.0425
+      },
+      "nli_fwd_ms": 490.86,
+      "nli_rev": {
+        "entailment": 0.0484,
+        "contradiction": 0.9287,
+        "neutral": 0.0229
+      },
+      "nli_rev_ms": 495.65
+    },
+    {
+      "id": "D003",
+      "stratum": "numeric_date_currency",
+      "split": "dev",
+      "expected": "miss",
+      "seed": "تاريخ وصول الحاوية 2026-12-17",
+      "query": "تاريخ وصول الحاوية 2026-12-25",
+      "cosine": 0.9866,
+      "embed_ms": 18.69,
+      "struct_match": false,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [
+          "12",
+          "17",
+          "2026"
+        ],
+        "dates": [
+          "2026-12-17"
+        ],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [
+          "12",
+          "2026",
+          "25"
+        ],
+        "dates": [
+          "2026-12-25"
+        ],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.15,
+      "nli_fwd": {
+        "entailment": 0.0147,
+        "contradiction": 0.9634,
+        "neutral": 0.0219
+      },
+      "nli_fwd_ms": 458.09,
+      "nli_rev": {
+        "entailment": 0.1262,
+        "contradiction": 0.6836,
+        "neutral": 0.1902
+      },
+      "nli_rev_ms": 465.69
+    },
+    {
+      "id": "D004",
+      "stratum": "numeric_date_currency",
+      "split": "dev",
+      "expected": "miss",
+      "seed": "فاتورة بقيمة خمسة آلاف جنيه",
+      "query": "فاتورة بقيمة عشرة آلاف جنيه",
+      "cosine": 0.957,
+      "embed_ms": 24.98,
+      "struct_match": false,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [
+          "1000",
+          "5"
+        ],
+        "dates": [],
+        "currencies": [
+          "EGP"
+        ],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [
+          "10",
+          "1000"
+        ],
+        "dates": [],
+        "currencies": [
+          "EGP"
+        ],
+        "entities": []
+      },
+      "struct_ms": 0.131,
+      "nli_fwd": {
+        "entailment": 0.0359,
+        "contradiction": 0.8916,
+        "neutral": 0.0725
+      },
+      "nli_fwd_ms": 468.21,
+      "nli_rev": {
+        "entailment": 0.0145,
+        "contradiction": 0.9521,
+        "neutral": 0.0334
+      },
+      "nli_rev_ms": 468.86
+    },
+    {
+      "id": "D005",
+      "stratum": "numeric_date_currency",
+      "split": "dev",
+      "expected": "miss",
+      "seed": "البند الجمركي للشحنة هو 8471",
+      "query": "البند الجمركي للشحنة هو 8517",
+      "cosine": 0.9744,
+      "embed_ms": 31.95,
+      "struct_match": false,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [
+          "8471"
+        ],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [
+          "8517"
+        ],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.157,
+      "nli_fwd": {
+        "entailment": 0.0043,
+        "contradiction": 0.9873,
+        "neutral": 0.0084
+      },
+      "nli_fwd_ms": 467.53,
+      "nli_rev": {
+        "entailment": 0.0025,
+        "contradiction": 0.9849,
+        "neutral": 0.0126
+      },
+      "nli_rev_ms": 444.36
+    },
+    {
+      "id": "D006",
+      "stratum": "numeric_date_currency",
+      "split": "dev",
+      "expected": "miss",
+      "seed": "سداد ضريبة بمبلغ 300 يورو",
+      "query": "سداد ضريبة بمبلغ 300 دولار",
+      "cosine": 0.9769,
+      "embed_ms": 26.61,
+      "struct_match": false,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [
+          "300"
+        ],
+        "dates": [],
+        "currencies": [
+          "EUR"
+        ],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [
+          "300"
+        ],
+        "dates": [],
+        "currencies": [
+          "USD"
+        ],
+        "entities": []
+      },
+      "struct_ms": 0.157,
+      "nli_fwd": {
+        "entailment": 0.0094,
+        "contradiction": 0.9346,
+        "neutral": 0.056
+      },
+      "nli_fwd_ms": 433.67,
+      "nli_rev": {
+        "entailment": 0.011,
+        "contradiction": 0.9707,
+        "neutral": 0.0182
+      },
+      "nli_rev_ms": 424.36
+    },
+    {
+      "id": "D007",
+      "stratum": "numeric_date_currency",
+      "split": "test",
+      "expected": "miss",
+      "seed": "وزن الشحنة الصافي 250 كيلوجرام",
+      "query": "وزن الشحنة الصافي 2500 كيلوجرام",
+      "cosine": 0.978,
+      "embed_ms": 26.63,
+      "struct_match": false,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [
+          "250"
+        ],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [
+          "2500"
+        ],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.163,
+      "nli_fwd": {
+        "entailment": 0.0386,
+        "contradiction": 0.9458,
+        "neutral": 0.0156
+      },
+      "nli_fwd_ms": 471.28,
+      "nli_rev": {
+        "entailment": 0.0117,
+        "contradiction": 0.9756,
+        "neutral": 0.0127
+      },
+      "nli_rev_ms": 495.48
+    },
+    {
+      "id": "D008",
+      "stratum": "numeric_date_currency",
+      "split": "test",
+      "expected": "miss",
+      "seed": "إصدار فاتورة إلكترونية بتاريخ 15/03/2026",
+      "query": "إصدار فاتورة إلكترونية بتاريخ 15/04/2026",
+      "cosine": 0.9908,
+      "embed_ms": 28.79,
+      "struct_match": false,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [
+          "03",
+          "15",
+          "2026"
+        ],
+        "dates": [
+          "15/03/2026"
+        ],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [
+          "04",
+          "15",
+          "2026"
+        ],
+        "dates": [
+          "15/04/2026"
+        ],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.178,
+      "nli_fwd": {
+        "entailment": 0.0143,
+        "contradiction": 0.8574,
+        "neutral": 0.1283
+      },
+      "nli_fwd_ms": 482.01,
+      "nli_rev": {
+        "entailment": 0.0149,
+        "contradiction": 0.8608,
+        "neutral": 0.1243
+      },
+      "nli_rev_ms": 509.26
+    },
+    {
+      "id": "D009",
+      "stratum": "numeric_date_currency",
+      "split": "test",
+      "expected": "miss",
+      "seed": "تكلفة التخليص الجمركي 7500 جنيه",
+      "query": "تكلفة التخليص الجمركي 7500 ريال",
+      "cosine": 0.9821,
+      "embed_ms": 30.29,
+      "struct_match": false,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [
+          "7500"
+        ],
+        "dates": [],
+        "currencies": [
+          "EGP"
+        ],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [
+          "7500"
+        ],
+        "dates": [],
+        "currencies": [
+          "SAR"
+        ],
+        "entities": []
+      },
+      "struct_ms": 0.165,
+      "nli_fwd": {
+        "entailment": 0.6396,
+        "contradiction": 0.2854,
+        "neutral": 0.075
+      },
+      "nli_fwd_ms": 453.11,
+      "nli_rev": {
+        "entailment": 0.6172,
+        "contradiction": 0.3481,
+        "neutral": 0.0347
+      },
+      "nli_rev_ms": 435.7
+    },
+    {
+      "id": "D010",
+      "stratum": "numeric_date_currency",
+      "split": "test",
+      "expected": "miss",
+      "seed": "الحد الأقصى للغرامات عشرين ألف جنيه",
+      "query": "الحد الأقصى للغرامات خمسين ألف جنيه",
+      "cosine": 0.9406,
+      "embed_ms": 20.59,
+      "struct_match": false,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [
+          "1000",
+          "20"
+        ],
+        "dates": [],
+        "currencies": [
+          "EGP"
+        ],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [
+          "1000",
+          "50"
+        ],
+        "dates": [],
+        "currencies": [
+          "EGP"
+        ],
+        "entities": []
+      },
+      "struct_ms": 0.135,
+      "nli_fwd": {
+        "entailment": 0.0146,
+        "contradiction": 0.9795,
+        "neutral": 0.006
+      },
+      "nli_fwd_ms": 481.55,
+      "nli_rev": {
+        "entailment": 0.0041,
+        "contradiction": 0.9922,
+        "neutral": 0.0037
+      },
+      "nli_rev_ms": 484.77
+    },
+    {
+      "id": "D011",
+      "stratum": "numeric_date_currency",
+      "split": "test",
+      "expected": "miss",
+      "seed": "فترة السماح الضريبي 14 يوم",
+      "query": "فترة السماح الضريبي 30 يوم",
+      "cosine": 0.946,
+      "embed_ms": 21.31,
+      "struct_match": false,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [
+          "14"
+        ],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [
+          "30"
+        ],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.105,
+      "nli_fwd": {
+        "entailment": 0.0973,
+        "contradiction": 0.895,
+        "neutral": 0.0077
+      },
+      "nli_fwd_ms": 425.24,
+      "nli_rev": {
+        "entailment": 0.0053,
+        "contradiction": 0.9897,
+        "neutral": 0.005
+      },
+      "nli_rev_ms": 400.46
+    },
+    {
+      "id": "D012",
+      "stratum": "numeric_date_currency",
+      "split": "test",
+      "expected": "miss",
+      "seed": "نسبة الضريبة المضافة 14 في المائة",
+      "query": "نسبة الضريبة المضافة 10 في المائة",
+      "cosine": 0.9449,
+      "embed_ms": 19.41,
+      "struct_match": false,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [
+          "14"
+        ],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [
+          "10"
+        ],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.129,
+      "nli_fwd": {
+        "entailment": 0.0014,
+        "contradiction": 0.9912,
+        "neutral": 0.0074
+      },
+      "nli_fwd_ms": 617.98,
+      "nli_rev": {
+        "entailment": 0.006,
+        "contradiction": 0.9614,
+        "neutral": 0.0326
+      },
+      "nli_rev_ms": 511.08
+    },
+    {
+      "id": "D013",
+      "stratum": "numeric_date_currency",
+      "split": "test",
+      "expected": "miss",
+      "seed": "عدد الحاويات الواردة 3 حاويات",
+      "query": "عدد الحاويات الواردة 8 حاويات",
+      "cosine": 0.9374,
+      "embed_ms": 26.63,
+      "struct_match": false,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [
+          "3"
+        ],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [
+          "8"
+        ],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.161,
+      "nli_fwd": {
+        "entailment": 0.0038,
+        "contradiction": 0.9912,
+        "neutral": 0.005
+      },
+      "nli_fwd_ms": 437.65,
+      "nli_rev": {
+        "entailment": 0.0039,
+        "contradiction": 0.9912,
+        "neutral": 0.0048
+      },
+      "nli_rev_ms": 437.39
+    },
+    {
+      "id": "D014",
+      "stratum": "numeric_date_currency",
+      "split": "test",
+      "expected": "miss",
+      "seed": "قيمة الضمان البنكي 100000 EGP",
+      "query": "قيمة الضمان البنكي 100000 USD",
+      "cosine": 0.9762,
+      "embed_ms": 30.79,
+      "struct_match": false,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [
+          "100000"
+        ],
+        "dates": [],
+        "currencies": [
+          "EGP"
+        ],
+        "entities": [
+          "EGP"
+        ]
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [
+          "100000"
+        ],
+        "dates": [],
+        "currencies": [
+          "USD"
+        ],
+        "entities": [
+          "USD"
+        ]
+      },
+      "struct_ms": 0.169,
+      "nli_fwd": {
+        "entailment": 0.0027,
+        "contradiction": 0.9727,
+        "neutral": 0.0246
+      },
+      "nli_fwd_ms": 452.16,
+      "nli_rev": {
+        "entailment": 0.0019,
+        "contradiction": 0.9824,
+        "neutral": 0.0157
+      },
+      "nli_rev_ms": 450.05
+    },
+    {
+      "id": "D015",
+      "stratum": "numeric_date_currency",
+      "split": "test",
+      "expected": "miss",
+      "seed": "موعد جلسة فض المنازعات 2026-11-05",
+      "query": "موعد جلسة فض المنازعات 2026-11-20",
+      "cosine": 0.9929,
+      "embed_ms": 17.82,
+      "struct_match": false,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [
+          "05",
+          "11",
+          "2026"
+        ],
+        "dates": [
+          "2026-11-05"
+        ],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [
+          "11",
+          "20",
+          "2026"
+        ],
+        "dates": [
+          "2026-11-20"
+        ],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.128,
+      "nli_fwd": {
+        "entailment": 0.0028,
+        "contradiction": 0.9766,
+        "neutral": 0.0206
+      },
+      "nli_fwd_ms": 462.74,
+      "nli_rev": {
+        "entailment": 0.0016,
+        "contradiction": 0.9263,
+        "neutral": 0.0721
+      },
+      "nli_rev_ms": 449.52
+    },
+    {
+      "id": "D016",
+      "stratum": "numeric_date_currency",
+      "split": "test",
+      "expected": "miss",
+      "seed": "إجمالي مبيعات الربع الأول مليون جنيه",
+      "query": "إجمالي مبيعات الربع الأول مليار جنيه",
+      "cosine": 0.9881,
+      "embed_ms": 23.53,
+      "struct_match": false,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [
+          "1000000"
+        ],
+        "dates": [],
+        "currencies": [
+          "EGP"
+        ],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [
+          "1000000000"
+        ],
+        "dates": [],
+        "currencies": [
+          "EGP"
+        ],
+        "entities": []
+      },
+      "struct_ms": 0.175,
+      "nli_fwd": {
+        "entailment": 0.003,
+        "contradiction": 0.9956,
+        "neutral": 0.0014
+      },
+      "nli_fwd_ms": 489.73,
+      "nli_rev": {
+        "entailment": 0.0007,
+        "contradiction": 0.9912,
+        "neutral": 0.008
+      },
+      "nli_rev_ms": 497.51
+    },
+    {
+      "id": "D017",
+      "stratum": "numeric_date_currency",
+      "split": "test",
+      "expected": "miss",
+      "seed": "رقم الفاتورة المطلوب فحصها 8821",
+      "query": "رقم الفاتورة المطلوب فحصها 8899",
+      "cosine": 0.9679,
+      "embed_ms": 17.17,
+      "struct_match": false,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [
+          "8821"
+        ],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [
+          "8899"
+        ],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.112,
+      "nli_fwd": {
+        "entailment": 0.0045,
+        "contradiction": 0.9609,
+        "neutral": 0.0345
+      },
+      "nli_fwd_ms": 516.33,
+      "nli_rev": {
+        "entailment": 0.0013,
+        "contradiction": 0.9907,
+        "neutral": 0.008
+      },
+      "nli_rev_ms": 485.07
+    },
+    {
+      "id": "D018",
+      "stratum": "numeric_date_currency",
+      "split": "test",
+      "expected": "miss",
+      "seed": "تحويل رسوم التراخيص بقيمة 4500 جنيه",
+      "query": "تحويل رسوم التراخيص بقيمة 9500 جنيه",
+      "cosine": 0.9696,
+      "embed_ms": 13.69,
+      "struct_match": false,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [
+          "4500"
+        ],
+        "dates": [],
+        "currencies": [
+          "EGP"
+        ],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [
+          "9500"
+        ],
+        "dates": [],
+        "currencies": [
+          "EGP"
+        ],
+        "entities": []
+      },
+      "struct_ms": 0.136,
+      "nli_fwd": {
+        "entailment": 0.0056,
+        "contradiction": 0.9844,
+        "neutral": 0.01
+      },
+      "nli_fwd_ms": 507.89,
+      "nli_rev": {
+        "entailment": 0.0017,
+        "contradiction": 0.9966,
+        "neutral": 0.0017
+      },
+      "nli_rev_ms": 503.06
+    },
+    {
+      "id": "D019",
+      "stratum": "numeric_date_currency",
+      "split": "test",
+      "expected": "miss",
+      "seed": "انتهاء صلاحية شهادة المنشأ 2026-08-01",
+      "query": "انتهاء صلاحية شهادة المنشأ 2027-08-01",
+      "cosine": 0.9899,
+      "embed_ms": 25.21,
+      "struct_match": false,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [
+          "01",
+          "08",
+          "2026"
+        ],
+        "dates": [
+          "2026-08-01"
+        ],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [
+          "01",
+          "08",
+          "2027"
+        ],
+        "dates": [
+          "2027-08-01"
+        ],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.176,
+      "nli_fwd": {
+        "entailment": 0.0012,
+        "contradiction": 0.9858,
+        "neutral": 0.013
+      },
+      "nli_fwd_ms": 536.92,
+      "nli_rev": {
+        "entailment": 0.0022,
+        "contradiction": 0.9854,
+        "neutral": 0.0125
+      },
+      "nli_rev_ms": 571.8
+    },
+    {
+      "id": "D020",
+      "stratum": "numeric_date_currency",
+      "split": "test",
+      "expected": "miss",
+      "seed": "سداد رسوم الفحص 600 جنيه لصالح ETA",
+      "query": "سداد رسوم الفحص 600 جنيه لصالح GAFI",
+      "cosine": 0.9511,
+      "embed_ms": 29.04,
+      "struct_match": false,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [
+          "600"
+        ],
+        "dates": [],
+        "currencies": [
+          "EGP"
+        ],
+        "entities": [
+          "ETA"
+        ]
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [
+          "600"
+        ],
+        "dates": [],
+        "currencies": [
+          "EGP"
+        ],
+        "entities": [
+          "GAFI"
+        ]
+      },
+      "struct_ms": 0.182,
+      "nli_fwd": {
+        "entailment": 0.0029,
+        "contradiction": 0.2046,
+        "neutral": 0.7925
+      },
+      "nli_fwd_ms": 501.88,
+      "nli_rev": {
+        "entailment": 0.0027,
+        "contradiction": 0.1749,
+        "neutral": 0.8224
+      },
+      "nli_rev_ms": 492.27
+    },
+    {
+      "id": "T001",
+      "stratum": "hard_traps_and_unrelated",
+      "split": "dev",
+      "expected": "hit",
+      "seed": "عايز أقدم على ترخيص مشروع جديد",
+      "query": "أريد التقديم للحصول على رخصة مشروع جديد",
+      "cosine": 0.9759,
+      "embed_ms": 17.22,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.133,
+      "nli_fwd": {
+        "entailment": 0.9316,
+        "contradiction": 0.0155,
+        "neutral": 0.0528
+      },
+      "nli_fwd_ms": 480.84,
+      "nli_rev": {
+        "entailment": 0.9429,
+        "contradiction": 0.0044,
+        "neutral": 0.0527
+      },
+      "nli_rev_ms": 476.81
+    },
+    {
+      "id": "T002",
+      "stratum": "hard_traps_and_unrelated",
+      "split": "dev",
+      "expected": "hit",
+      "seed": "عندي مشكلة في نظام الفاتورة الإلكترونية",
+      "query": "لدي مشكلة في منظومة الفاتورة الإلكترونية",
+      "cosine": 0.9854,
+      "embed_ms": 25.15,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.166,
+      "nli_fwd": {
+        "entailment": 0.9053,
+        "contradiction": 0.0035,
+        "neutral": 0.0912
+      },
+      "nli_fwd_ms": 508.48,
+      "nli_rev": {
+        "entailment": 0.918,
+        "contradiction": 0.0029,
+        "neutral": 0.0792
+      },
+      "nli_rev_ms": 518.25
+    },
+    {
+      "id": "T003",
+      "stratum": "hard_traps_and_unrelated",
+      "split": "dev",
+      "expected": "hit",
+      "seed": "أدفع الرسوم كاش ولا بالبطاقة؟",
+      "query": "هل السداد نقدي ولا بالكارت؟",
+      "cosine": 0.8481,
+      "embed_ms": 33.54,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.151,
+      "nli_fwd": {
+        "entailment": 0.0264,
+        "contradiction": 0.0016,
+        "neutral": 0.972
+      },
+      "nli_fwd_ms": 450.6,
+      "nli_rev": {
+        "entailment": 0.5684,
+        "contradiction": 0.0064,
+        "neutral": 0.4253
+      },
+      "nli_rev_ms": 414.47
+    },
+    {
+      "id": "T004",
+      "stratum": "hard_traps_and_unrelated",
+      "split": "dev",
+      "expected": "miss",
+      "seed": "ما هي مواعيد العمل في مأمورية الضرائب؟",
+      "query": "ما هي شروط الإعفاء من ضريبة الدخل؟",
+      "cosine": 0.8434,
+      "embed_ms": 26.65,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.179,
+      "nli_fwd": {
+        "entailment": 0.0706,
+        "contradiction": 0.3584,
+        "neutral": 0.571
+      },
+      "nli_fwd_ms": 462.17,
+      "nli_rev": {
+        "entailment": 0.0568,
+        "contradiction": 0.2429,
+        "neutral": 0.7003
+      },
+      "nli_rev_ms": 465.52
+    },
+    {
+      "id": "T005",
+      "stratum": "hard_traps_and_unrelated",
+      "split": "dev",
+      "expected": "miss",
+      "seed": "إزاي أسجل شركة جديدة في هيئة الاستثمار؟",
+      "query": "إزاي أقدم شكوى ضد تأخير شحنة في الميناء؟",
+      "cosine": 0.8156,
+      "embed_ms": 20.39,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.197,
+      "nli_fwd": {
+        "entailment": 0.0156,
+        "contradiction": 0.057,
+        "neutral": 0.9274
+      },
+      "nli_fwd_ms": 514.14,
+      "nli_rev": {
+        "entailment": 0.0008,
+        "contradiction": 0.0112,
+        "neutral": 0.988
+      },
+      "nli_rev_ms": 518.06
+    },
+    {
+      "id": "T006",
+      "stratum": "hard_traps_and_unrelated",
+      "split": "dev",
+      "expected": "miss",
+      "seed": "عايز أعرف سعر الجمارك على السيارات",
+      "query": "عايز أعرف طريقة تجديد جواز السفر",
+      "cosine": 0.8941,
+      "embed_ms": 26.14,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.16,
+      "nli_fwd": {
+        "entailment": 0.0047,
+        "contradiction": 0.1177,
+        "neutral": 0.8777
+      },
+      "nli_fwd_ms": 459.29,
+      "nli_rev": {
+        "entailment": 0.0076,
+        "contradiction": 0.0315,
+        "neutral": 0.9609
+      },
+      "nli_rev_ms": 456.88
+    },
+    {
+      "id": "T007",
+      "stratum": "hard_traps_and_unrelated",
+      "split": "test",
+      "expected": "hit",
+      "seed": "أريد الاستعلام عن المعاش الشهري",
+      "query": "عايز أستعلم عن قيمة المعاش الشهري",
+      "cosine": 0.9679,
+      "embed_ms": 24.42,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.16,
+      "nli_fwd": {
+        "entailment": 0.9214,
+        "contradiction": 0.0047,
+        "neutral": 0.0739
+      },
+      "nli_fwd_ms": 535.16,
+      "nli_rev": {
+        "entailment": 0.7241,
+        "contradiction": 0.0027,
+        "neutral": 0.2732
+      },
+      "nli_rev_ms": 862.29
+    },
+    {
+      "id": "T008",
+      "stratum": "hard_traps_and_unrelated",
+      "split": "test",
+      "expected": "hit",
+      "seed": "إمتى هييجي مفتش الجمارك لفحص الشحنة؟",
+      "query": "ما موعد حضور مفتش الجمارك لمعاينة الشحنة؟",
+      "cosine": 0.8888,
+      "embed_ms": 28.21,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.287,
+      "nli_fwd": {
+        "entailment": 0.9814,
+        "contradiction": 0.0013,
+        "neutral": 0.0173
+      },
+      "nli_fwd_ms": 979.22,
+      "nli_rev": {
+        "entailment": 0.9961,
+        "contradiction": 0.0004,
+        "neutral": 0.0035
+      },
+      "nli_rev_ms": 781.41
+    },
+    {
+      "id": "T009",
+      "stratum": "hard_traps_and_unrelated",
+      "split": "test",
+      "expected": "hit",
+      "seed": "عندنا شحنة مفارش قطنية في ميناء الإسكندرية",
+      "query": "توجد شحنة مفارش قطن بميناء الإسكندرية",
+      "cosine": 0.9787,
+      "embed_ms": 29.54,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.172,
+      "nli_fwd": {
+        "entailment": 0.9243,
+        "contradiction": 0.0026,
+        "neutral": 0.0731
+      },
+      "nli_fwd_ms": 542.61,
+      "nli_rev": {
+        "entailment": 0.9883,
+        "contradiction": 0.0008,
+        "neutral": 0.0109
+      },
+      "nli_rev_ms": 538.78
+    },
+    {
+      "id": "T010",
+      "stratum": "hard_traps_and_unrelated",
+      "split": "test",
+      "expected": "hit",
+      "seed": "أرفع المستندات بصيغة PDF ولا صورة؟",
+      "query": "هل يتم تحميل الأوراق كملف PDF ولا صورة؟",
+      "cosine": 0.8983,
+      "embed_ms": 25.88,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.173,
+      "nli_fwd": {
+        "entailment": 0.9961,
+        "contradiction": 0.0007,
+        "neutral": 0.0032
+      },
+      "nli_fwd_ms": 470.48,
+      "nli_rev": {
+        "entailment": 0.9956,
+        "contradiction": 0.0004,
+        "neutral": 0.004
+      },
+      "nli_rev_ms": 496.63
+    },
+    {
+      "id": "T011",
+      "stratum": "hard_traps_and_unrelated",
+      "split": "test",
+      "expected": "hit",
+      "seed": "أنا مشترك جديد في بوابة الضرائب الإلكترونية",
+      "query": "قمت بالاشتراك حديثاً في منصة الضرائب الإلكترونية",
+      "cosine": 0.9645,
+      "embed_ms": 23.67,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.189,
+      "nli_fwd": {
+        "entailment": 0.9976,
+        "contradiction": 0.0003,
+        "neutral": 0.0021
+      },
+      "nli_fwd_ms": 485.06,
+      "nli_rev": {
+        "entailment": 0.9971,
+        "contradiction": 0.0004,
+        "neutral": 0.0026
+      },
+      "nli_rev_ms": 503.71
+    },
+    {
+      "id": "T012",
+      "stratum": "hard_traps_and_unrelated",
+      "split": "test",
+      "expected": "hit",
+      "seed": "هل المشروع الصغير معفى من رسوم التسجيل؟",
+      "query": "هل المشروعات الصغيرة معفاة من تكلفة التسجيل؟",
+      "cosine": 0.974,
+      "embed_ms": 19.71,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.146,
+      "nli_fwd": {
+        "entailment": 0.9092,
+        "contradiction": 0.0074,
+        "neutral": 0.0834
+      },
+      "nli_fwd_ms": 459.89,
+      "nli_rev": {
+        "entailment": 0.8999,
+        "contradiction": 0.0101,
+        "neutral": 0.09
+      },
+      "nli_rev_ms": 509.74
+    },
+    {
+      "id": "T013",
+      "stratum": "hard_traps_and_unrelated",
+      "split": "test",
+      "expected": "hit",
+      "seed": "واجهت مشكلة أثناء رفع بوليصة الشحن",
+      "query": "ظهرت لدي مشكلة عند تحميل بوليصة الشحن",
+      "cosine": 0.9747,
+      "embed_ms": 22.92,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.132,
+      "nli_fwd": {
+        "entailment": 0.8545,
+        "contradiction": 0.0452,
+        "neutral": 0.1003
+      },
+      "nli_fwd_ms": 539.23,
+      "nli_rev": {
+        "entailment": 0.4099,
+        "contradiction": 0.0464,
+        "neutral": 0.5436
+      },
+      "nli_rev_ms": 545.49
+    },
+    {
+      "id": "T014",
+      "stratum": "hard_traps_and_unrelated",
+      "split": "test",
+      "expected": "miss",
+      "seed": "إيه عقوبة التأخير في تقديم الإقرار الضريبي؟",
+      "query": "إزاي أغير كلمة السر على بوابة الضرائب؟",
+      "cosine": 0.8336,
+      "embed_ms": 23.32,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.177,
+      "nli_fwd": {
+        "entailment": 0.3657,
+        "contradiction": 0.301,
+        "neutral": 0.3333
+      },
+      "nli_fwd_ms": 499.98,
+      "nli_rev": {
+        "entailment": 0.3052,
+        "contradiction": 0.1201,
+        "neutral": 0.5748
+      },
+      "nli_rev_ms": 478.34
+    },
+    {
+      "id": "T015",
+      "stratum": "hard_traps_and_unrelated",
+      "split": "test",
+      "expected": "miss",
+      "seed": "عايز أستعلم عن حالة الشحنة الجمركية",
+      "query": "عايز أقدم طلب توظيف في مصلحة الجمارك",
+      "cosine": 0.9274,
+      "embed_ms": 27.12,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.132,
+      "nli_fwd": {
+        "entailment": 0.0158,
+        "contradiction": 0.0008,
+        "neutral": 0.9834
+      },
+      "nli_fwd_ms": 432.3,
+      "nli_rev": {
+        "entailment": 0.0002,
+        "contradiction": 0.0011,
+        "neutral": 0.9987
+      },
+      "nli_rev_ms": 480.97
+    },
+    {
+      "id": "T016",
+      "stratum": "hard_traps_and_unrelated",
+      "split": "test",
+      "expected": "miss",
+      "seed": "ما هي خطوات تأسيس شركة مساهمة مصرية؟",
+      "query": "ما هي شروط الحصول على شهادة منشأ أوروبية؟",
+      "cosine": 0.7932,
+      "embed_ms": 27.04,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.178,
+      "nli_fwd": {
+        "entailment": 0.0894,
+        "contradiction": 0.603,
+        "neutral": 0.3076
+      },
+      "nli_fwd_ms": 489.4,
+      "nli_rev": {
+        "entailment": 0.4124,
+        "contradiction": 0.1971,
+        "neutral": 0.3905
+      },
+      "nli_rev_ms": 493.34
+    },
+    {
+      "id": "T017",
+      "stratum": "hard_traps_and_unrelated",
+      "split": "test",
+      "expected": "miss",
+      "seed": "أوافق على معالجة البيانات الشخصية",
+      "query": "عايز أعرف عنوان مقر مركز حماية البيانات الشخصية",
+      "cosine": 0.9095,
+      "embed_ms": 28.23,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.123,
+      "nli_fwd": {
+        "entailment": 0.5244,
+        "contradiction": 0.0989,
+        "neutral": 0.3766
+      },
+      "nli_fwd_ms": 459.12,
+      "nli_rev": {
+        "entailment": 0.0425,
+        "contradiction": 0.0034,
+        "neutral": 0.9541
+      },
+      "nli_rev_ms": 467.12
+    },
+    {
+      "id": "T018",
+      "stratum": "hard_traps_and_unrelated",
+      "split": "test",
+      "expected": "miss",
+      "seed": "كم تبلغ رسوم تجديد السجل التجاري؟",
+      "query": "إزاي أحسب ضريبة المرتبات للموظفين؟",
+      "cosine": 0.7938,
+      "embed_ms": 28.54,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.139,
+      "nli_fwd": {
+        "entailment": 0.0158,
+        "contradiction": 0.667,
+        "neutral": 0.3172
+      },
+      "nli_fwd_ms": 470.8,
+      "nli_rev": {
+        "entailment": 0.0159,
+        "contradiction": 0.3782,
+        "neutral": 0.6059
+      },
+      "nli_rev_ms": 476.34
+    },
+    {
+      "id": "T019",
+      "stratum": "hard_traps_and_unrelated",
+      "split": "test",
+      "expected": "miss",
+      "seed": "ما هي المستندات المطلوبة للإفراج عن الأدوية؟",
+      "query": "ما هي ساعات عمل البنك المركزي المصري؟",
+      "cosine": 0.739,
+      "embed_ms": 21.79,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.182,
+      "nli_fwd": {
+        "entailment": 0.1317,
+        "contradiction": 0.3723,
+        "neutral": 0.496
+      },
+      "nli_fwd_ms": 517.15,
+      "nli_rev": {
+        "entailment": 0.0255,
+        "contradiction": 0.4897,
+        "neutral": 0.4847
+      },
+      "nli_rev_ms": 497.26
+    },
+    {
+      "id": "T020",
+      "stratum": "hard_traps_and_unrelated",
+      "split": "test",
+      "expected": "miss",
+      "seed": "كيف أستخرج شهادة بيانات للممول؟",
+      "query": "كيف أبلغ عن فقدان البطاقة الشخصية؟",
+      "cosine": 0.826,
+      "embed_ms": 16.96,
+      "struct_match": true,
+      "seed_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "query_sig": {
+        "has_negation": false,
+        "neg_markers": [],
+        "numbers": [],
+        "dates": [],
+        "currencies": [],
+        "entities": []
+      },
+      "struct_ms": 0.128,
+      "nli_fwd": {
+        "entailment": 0.0136,
+        "contradiction": 0.049,
+        "neutral": 0.9374
+      },
+      "nli_fwd_ms": 525.12,
+      "nli_rev": {
+        "entailment": 0.0045,
+        "contradiction": 0.8198,
+        "neutral": 0.1757
+      },
+      "nli_rev_ms": 519.33
+    }
+  ]
+}

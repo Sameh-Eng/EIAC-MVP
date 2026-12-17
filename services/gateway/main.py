@@ -22,21 +22,45 @@ from typing import Literal, Optional
 import httpx
 import psycopg
 import redis
-from fastapi import Depends, FastAPI, Header, HTTPException
-from fastapi.responses import FileResponse
+from fastapi import Depends, FastAPI, File, Header, HTTPException, UploadFile
+from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, Field
 
 from cascade import CascadeClient
+from energy import get_pricing_config, joules_to_egypt_cost, project_savings_for_volume
 from masricache import MasriCache
 from privacy import extract_struct_sig, normalize_arabic, screen_input_pii
 
-app = FastAPI(title="EAIC Gateway MVP (Project P4)", version="0.2.0")
+app = FastAPI(title="EAIC Gateway MVP (Project P4)", version="0.3.0")
+
+C09_MAX_CHARS = int(os.getenv("C09_MAX_CHARS", "4000"))
+
+
+def problem_response(
+    *, status: int, code: str, title: str, detail: str, trace_id: str
+) -> JSONResponse:
+    """RFC 7807 application/problem+json error envelope."""
+    return JSONResponse(
+        status_code=status,
+        media_type="application/problem+json",
+        content={
+            "type": f"urn:eaic:error:{code.lower()}",
+            "title": title,
+            "status": status,
+            "error_code": code,
+            "detail": detail,
+            "trace_id": trace_id,
+        },
+    )
 
 EAIC_DEMO_MODE = os.getenv("EAIC_DEMO_MODE", "true").lower() == "true"
 DEFAULT_CACHE_MODE = os.getenv("DEFAULT_CACHE_MODE", "full")
 LLM_ENGINE_LABEL = os.getenv("LLM_ENGINE_LABEL", "ollama_gguf")
 DEFAULT_ADAPTER_ID = os.getenv("DEFAULT_ADAPTER_ID", "none")
 NLP_SERVICE_URL = os.getenv("NLP_SERVICE_URL", "http://nlp-service:8001").rstrip("/")
+EGYTALK_AURA_SPACE_URL = os.getenv(
+    "EGYTALK_AURA_SPACE_URL", "https://hugging-apps-egytalk-aura.hf.space"
+).rstrip("/")
 AUDIT_STREAM_KEY = os.getenv("AUDIT_STREAM_KEY", "eaic:audit:stream")
 AUDIT_STREAM_MAXLEN = int(os.getenv("AUDIT_STREAM_MAXLEN", "100000"))
 
@@ -173,8 +197,15 @@ class InferRequest(BaseModel):
 
 
 class C09NliRequest(BaseModel):
-    premise: str
-    hypothesis: str
+    premise: str = Field(..., min_length=1)
+    hypothesis: str = Field(..., min_length=1)
+    request_id: Optional[str] = Field(default=None)
+
+
+class C09EmbedRequest(BaseModel):
+    texts: list[str] = Field(..., min_length=1, max_length=32)
+    apply_prefix: bool = True
+    request_id: Optional[str] = Field(default=None)
 
 
 @app.get("/")
@@ -252,7 +283,16 @@ def get_audit_ledger(limit: int = 15) -> dict:
         total_c, hits_c, blocked_c, avg_llm_j = cur.fetchone()
 
     hit_rate = round((hits_c / total_c) * 100.0, 1) if total_c else 0.0
-    energy_saved = round(float(hits_c) * float(avg_llm_j or 0.0), 2)
+    avg_llm_j_f = float(avg_llm_j or 0.0)
+    energy_saved_j = round(float(hits_c) * avg_llm_j_f, 2)
+    pricing_cfg = get_pricing_config()
+    saved_cost = joules_to_egypt_cost(energy_saved_j, pricing_cfg)
+    projected_1m = project_savings_for_volume(
+        avg_llm_joules=avg_llm_j_f,
+        hit_rate_pct=hit_rate,
+        query_volume=1_000_000,
+        cfg=pricing_cfg,
+    )
     return {
         "rows": [
             {
@@ -268,6 +308,7 @@ def get_audit_ledger(limit: int = 15) -> dict:
                 "cold_start": r[9],
                 "latency_ms": round(float(r[10]), 1),
                 "energy_estimate_joules": round(float(r[11]), 2),
+                "energy_cost_usd": joules_to_egypt_cost(float(r[11]), pricing_cfg)["usd"],
                 "created_at": r[12].isoformat(),
                 "prev_hash": r[13],
                 "record_hash": r[14],
@@ -279,7 +320,13 @@ def get_audit_ledger(limit: int = 15) -> dict:
             "cache_hits": int(hits_c),
             "hit_rate_pct": hit_rate,
             "unsafe_blocked": int(blocked_c),
-            "energy_saved_joules": energy_saved,
+            "energy_saved_joules": energy_saved_j,
+            "energy_saved_kwh": saved_cost["kwh_facility"],
+            "energy_saved_egp": saved_cost["egp"],
+            "energy_saved_usd": saved_cost["usd"],
+            "avg_llm_joules": round(avg_llm_j_f, 2),
+            "projected_1m_queries": projected_1m,
+            "electricity_pricing": pricing_cfg,
         },
     }
 
@@ -364,15 +411,74 @@ def verify_audit_chain() -> dict:
     return {"valid": True, "detail": label, "rows": len(rows), "last_seq": last_seq, "anchor_matched": anchor_matched}
 
 
+@app.post("/v1/c09/embed")
+def c09_embed(
+    req: C09EmbedRequest,
+    tenant: dict = Depends(authenticate_tenant),
+    x_trace_id: Optional[str] = Header(default=None, alias="X-Trace-ID"),
+):
+    """Path B (Contract C-09): Dense sentence embeddings (Invariant 4 — zero cache/cascade)."""
+    t0 = time.perf_counter()
+    trace_id = req.request_id or x_trace_id or str(uuid.uuid4())
+    if any(len(t) > C09_MAX_CHARS for t in req.texts):
+        return problem_response(
+            status=422,
+            code="C09_INPUT_TOO_LONG",
+            title="Input segment exceeds configured character limit",
+            detail=f"Each text segment must be <= {C09_MAX_CHARS} characters (no silent truncation).",
+            trace_id=trace_id,
+        )
+    resp = httpx.post(
+        f"{NLP_SERVICE_URL}/embed",
+        json={"texts": req.texts, "apply_prefix": req.apply_prefix},
+        timeout=10.0,
+    )
+    resp.raise_for_status()
+    data = resp.json()
+    latency_ms = (time.perf_counter() - t0) * 1000.0
+    emit_audit_event(
+        trace_id=trace_id,
+        tenant_id=tenant["tenant_id"],
+        contract_id="C-09",
+        path="B",
+        task_type="embedding",
+        tier_used="shared_nlp",
+        cache_status="not_applicable",
+        engine_name="cpu_e5_small",
+        cold_start=False,
+        prompt_tokens=0,
+        completion_tokens=0,
+        latency_ms=latency_ms,
+        energy_estimate_joules=0.0,
+    )
+    return {
+        "trace_id": trace_id,
+        "request_id": trace_id,
+        "metric": "embedding",
+        "dim": data["dim"],
+        "embeddings": data["embeddings"],
+        "execution_profile": data.get("execution_profile"),
+        "latency_ms": round(latency_ms, 2),
+    }
+
+
 @app.post("/v1/c09/nli")
 def c09_nli(
     req: C09NliRequest,
     tenant: dict = Depends(authenticate_tenant),
     x_trace_id: Optional[str] = Header(default=None, alias="X-Trace-ID"),
-) -> dict:
+):
     """Path B (Contract C-09): Invariant 4 — never touches cache or cascade."""
     t0 = time.perf_counter()
-    trace_id = x_trace_id or str(uuid.uuid4())
+    trace_id = req.request_id or x_trace_id or str(uuid.uuid4())
+    if len(req.premise) > C09_MAX_CHARS or len(req.hypothesis) > C09_MAX_CHARS:
+        return problem_response(
+            status=422,
+            code="C09_INPUT_TOO_LONG",
+            title="Input segment exceeds configured character limit",
+            detail=f"Premise and hypothesis must each be <= {C09_MAX_CHARS} characters.",
+            trace_id=trace_id,
+        )
     resp = httpx.post(
         f"{NLP_SERVICE_URL}/nli/batch",
         json={"pairs": [{"premise": req.premise, "hypothesis": req.hypothesis}], "caller": "c09"},
@@ -396,7 +502,149 @@ def c09_nli(
         latency_ms=latency_ms,
         energy_estimate_joules=0.0,
     )
-    return {"trace_id": trace_id, "result": data["results"][0], "latency_ms": round(latency_ms, 2)}
+    return {
+        "trace_id": trace_id,
+        "request_id": trace_id,
+        "metric": "nli_entailment",
+        "result": data["results"][0],
+        "execution_profile": data.get("execution_profile"),
+        "latency_ms": round(latency_ms, 2),
+    }
+
+
+@app.post("/v1/audio/analyze")
+async def analyze_egyptian_audio(
+    file: UploadFile = File(...),
+    tenant: dict = Depends(authenticate_tenant),
+    x_trace_id: Optional[str] = Header(default=None, alias="X-Trace-ID"),
+) -> dict:
+    """Egyptian Arabic Audio Understanding via NAMAA-Space/EgyTalk-AURA-v1 (HF Space).
+
+    Accepts a speech clip (<=30s, WAV/MP3/WebM/OGG), forwards it to the official
+    EgyTalk-AURA-v1 Gradio Space, and returns structured JSON (verbatim transcript,
+    speaker attributes, emotion, noise, overlapping speech, and code-switching).
+    Zero raw audio/transcript is stored in the audit ledger.
+    """
+    t0 = time.perf_counter()
+    trace_id = x_trace_id or str(uuid.uuid4())
+    content = await file.read()
+    if not content:
+        raise HTTPException(status_code=400, detail="Uploaded audio file is empty")
+    if len(content) > 15 * 1024 * 1024:
+        raise HTTPException(status_code=413, detail="Audio clip exceeds 15 MB limit")
+
+    filename = file.filename or "clip.wav"
+    content_type = file.content_type or "audio/wav"
+
+    try:
+        async with httpx.AsyncClient(timeout=httpx.Timeout(120.0, connect=20.0)) as client:
+            # 1. Upload audio file to the Gradio Space
+            up_resp = await client.post(
+                f"{EGYTALK_AURA_SPACE_URL}/gradio_api/upload",
+                files={"files": (filename, content, content_type)},
+            )
+            up_resp.raise_for_status()
+            uploaded_paths = up_resp.json()
+            if not uploaded_paths or not isinstance(uploaded_paths, list):
+                raise HTTPException(status_code=502, detail="HF Space upload did not return a file path")
+            remote_path = uploaded_paths[0]
+
+            # 2. Trigger /annotate job
+            call_resp = await client.post(
+                f"{EGYTALK_AURA_SPACE_URL}/gradio_api/call/annotate",
+                json={
+                    "data": [
+                        {
+                            "path": remote_path,
+                            "orig_name": filename,
+                            "mime_type": content_type,
+                            "meta": {"_type": "gradio.FileData"},
+                        }
+                    ]
+                },
+            )
+            call_resp.raise_for_status()
+            event_id = call_resp.json().get("event_id")
+            if not event_id:
+                raise HTTPException(status_code=502, detail="HF Space did not return an event_id")
+
+            # 3. Read SSE stream until completion
+            current_event = None
+            result_payload = None
+            error_payload = None
+            async with client.stream(
+                "GET", f"{EGYTALK_AURA_SPACE_URL}/gradio_api/call/annotate/{event_id}"
+            ) as sse:
+                sse.raise_for_status()
+                async for line in sse.aiter_lines():
+                    if line.startswith("event:"):
+                        current_event = line.split(":", 1)[1].strip()
+                    elif line.startswith("data:"):
+                        data_str = line.split(":", 1)[1].strip()
+                        if current_event == "complete":
+                            result_payload = json.loads(data_str)
+                            break
+                        elif current_event == "error":
+                            error_payload = data_str
+                            break
+
+            if error_payload is not None:
+                raise HTTPException(status_code=502, detail=f"EgyTalk-AURA Space error: {error_payload}")
+            if not result_payload or not isinstance(result_payload, list):
+                raise HTTPException(status_code=502, detail="EgyTalk-AURA Space returned no annotation")
+
+    except HTTPException:
+        raise
+    except httpx.TimeoutException as exc:
+        raise HTTPException(status_code=504, detail=f"EgyTalk-AURA Space timed out: {exc}") from exc
+    except Exception as exc:
+        raise HTTPException(status_code=502, detail=f"EgyTalk-AURA Space request failed: {exc}") from exc
+
+    markdown_out = result_payload[0] if len(result_payload) > 0 else ""
+    raw_json_out = result_payload[1] if len(result_payload) > 1 else ""
+
+    parsed_annotation = None
+    if isinstance(raw_json_out, str) and raw_json_out.strip():
+        cleaned = raw_json_out.strip()
+        if cleaned.startswith("```"):
+            cleaned = cleaned.strip("`")
+            if cleaned.startswith("json"):
+                cleaned = cleaned[4:].strip()
+        try:
+            parsed_annotation = json.loads(cleaned)
+        except Exception:
+            parsed_annotation = None
+    elif isinstance(raw_json_out, dict):
+        parsed_annotation = raw_json_out
+        raw_json_out = json.dumps(raw_json_out, ensure_ascii=False, indent=2)
+
+    latency_ms = (time.perf_counter() - t0) * 1000.0
+    emit_audit_event(
+        trace_id=trace_id,
+        tenant_id=tenant["tenant_id"],
+        contract_id="C-09",
+        path="B",
+        task_type="audio_aura",
+        tier_used="hf_space",
+        cache_status="not_applicable",
+        engine_name="egytalk_aura_v1",
+        cold_start=False,
+        prompt_tokens=0,
+        completion_tokens=0,
+        latency_ms=latency_ms,
+        energy_estimate_joules=0.0,
+    )
+
+    return {
+        "trace_id": trace_id,
+        "tenant_id": tenant["tenant_id"],
+        "model": "NAMAA-Space/EgyTalk-AURA-v1",
+        "backend": "hf_space",
+        "latency_ms": round(latency_ms, 2),
+        "annotation": parsed_annotation,
+        "raw_json": raw_json_out,
+        "markdown": markdown_out,
+    }
 
 
 @app.post("/v1/c11/infer")
@@ -423,6 +671,12 @@ def infer_c11(
     nli_min_entailment = None
     candidate_struct_sig = None
     nli_detail = None
+    route = "direct_large" if task_type == "free_text" else "cascade"
+    tiers_tried: list[str] = []
+    confidence = None
+    confidence_source = None
+    cascade_failed = False
+    cascade_error_detail = None
 
     # Invariant 1: PII-bearing or non-allowlisted request NEVER reads or writes cache
     if not allowlisted or pii_result["pii_input"]:
@@ -430,9 +684,16 @@ def infer_c11(
         casc = cascade_client.infer(req.prompt, task_type)
         response_text = casc.response_text
         tier_used = casc.tier_used
+        route = casc.route
+        tiers_tried = casc.tiers_tried
+        confidence = casc.confidence
+        confidence_source = casc.confidence_source
         cold_start = casc.cold_start
         p_tok, c_tok = casc.prompt_tokens, casc.completion_tokens
         energy_j = casc.energy_estimate_joules
+        if not casc.response_valid:
+            cascade_failed = True
+            cascade_error_detail = casc.error_detail or "Final cascade tier returned invalid output"
     else:
         lookup = cache_engine.lookup(
             raw_prompt=req.prompt,
@@ -451,6 +712,8 @@ def infer_c11(
         if lookup.hit and lookup.response_payload is not None:
             response_text = lookup.response_payload
             tier_used = "cache"
+            route = "cache"
+            tiers_tried = []
             cold_start = False
             p_tok, c_tok = 0, 0
             energy_j = 0.0
@@ -458,23 +721,31 @@ def infer_c11(
             casc = cascade_client.infer(req.prompt, task_type)
             response_text = casc.response_text
             tier_used = casc.tier_used
+            route = casc.route
+            tiers_tried = casc.tiers_tried
+            confidence = casc.confidence
+            confidence_source = casc.confidence_source
             cold_start = casc.cold_start
             p_tok, c_tok = casc.prompt_tokens, casc.completion_tokens
             energy_j = casc.energy_estimate_joules
 
-            cache_written = cache_engine.write_guarded(
-                allowlisted=allowlisted,
-                pii_input=pii_result["pii_input"],
-                embedding=lookup.embedding,
-                canonical_query=lookup.canonical_query,
-                struct_sig=lookup.struct_sig or struct_sig,
-                response_payload=response_text,
-                response_valid=casc.response_valid,
-                tenant_id=tenant["tenant_id"],
-                task_type=task_type,
-                base_model=base_model,
-                adapter_id=DEFAULT_ADAPTER_ID,
-            )
+            if not casc.response_valid:
+                cascade_failed = True
+                cascade_error_detail = casc.error_detail or "Final cascade tier returned invalid output"
+            else:
+                cache_written = cache_engine.write_guarded(
+                    allowlisted=allowlisted,
+                    pii_input=pii_result["pii_input"],
+                    embedding=lookup.embedding,
+                    canonical_query=lookup.canonical_query,
+                    struct_sig=lookup.struct_sig or struct_sig,
+                    response_payload=response_text,
+                    response_valid=casc.response_valid,
+                    tenant_id=tenant["tenant_id"],
+                    task_type=task_type,
+                    base_model=base_model,
+                    adapter_id=DEFAULT_ADAPTER_ID,
+                )
 
     total_latency_ms = (time.perf_counter() - t0) * 1000.0
     emit_audit_event(
@@ -493,10 +764,24 @@ def infer_c11(
         energy_estimate_joules=energy_j,
     )
 
+    if cascade_failed:
+        return problem_response(
+            status=502,
+            code="INFERENCE_VALIDATION_FAILED",
+            title="Inference validation failed on final cascade tier",
+            detail=cascade_error_detail or "Model output failed validation",
+            trace_id=trace_id,
+        )
+
+    energy_cost = joules_to_egypt_cost(energy_j)
     return {
         "trace_id": trace_id,
         "tenant_id": tenant["tenant_id"],
         "task_type": task_type,
+        "route": route,
+        "tiers_tried": tiers_tried,
+        "confidence": confidence,
+        "confidence_source": confidence_source,
         "allowlisted": allowlisted,
         "cache_mode": effective_cache_mode,
         "cache_status": cache_status,
@@ -514,5 +799,7 @@ def infer_c11(
         "ttl_seconds": cache_engine.ttl_seconds,
         "latency_ms": round(total_latency_ms, 2),
         "energy_estimate_joules": round(energy_j, 4),
+        "energy_cost_egp": energy_cost["egp"],
+        "energy_cost_usd": energy_cost["usd"],
         "response": response_text,
     }

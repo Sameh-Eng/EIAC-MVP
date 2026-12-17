@@ -148,6 +148,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">science</span>
           <span data-design-text-token="label-md">Playground &amp; Inspector</span>
         </a>
+        <a href="#audio-aura" class="flex items-center justify-between gap-gutter-xs px-gutter-md py-gutter-sm rounded-full text-on-surface-variant hover:bg-neutral-hover hover:text-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+          <span class="flex items-center gap-gutter-sm min-w-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">graphic_eq</span>
+            <span class="truncate" data-design-text-token="label-md">Audio (AURA-v1)</span>
+          </span>
+          <span class="px-1.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-mono text-[10px] font-medium">NEW</span>
+        </a>
         <a href="#ablation" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full text-on-surface-variant hover:bg-neutral-hover hover:text-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true">compare_arrows</span>
           <span data-design-text-token="label-md">Ablation Comparison</span>
@@ -330,6 +337,85 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
         </section>
 
+        <!-- Egyptian Arabic Audio Understanding Card (EgyTalk-AURA-v1) -->
+        <section id="audio-aura" aria-label="Egyptian Arabic Audio Understanding" data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-outline rounded-md p-gutter-md flex flex-col gap-gutter-md">
+          <header class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">graphic_eq</span>
+              <div class="flex flex-col">
+                <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Egyptian Arabic Audio Understanding</h2>
+                <span class="font-mono text-mono-sm text-on-surface-variant">NAMAA-Space/EgyTalk-AURA-v1 · Gemma 4 E4B Audio Fusion · ≤ 30s</span>
+              </div>
+            </div>
+            <span id="audio-status-chip" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-surface-container text-on-surface-variant font-mono text-mono-sm">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">cloud</span>
+              <span id="audio-status-text">HF Space Ready</span>
+            </span>
+          </header>
+
+          <!-- Capture & Upload Controls -->
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button id="audio-record-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full border border-outline bg-surface text-on-surface font-label text-label-md hover:bg-neutral-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-state-change">
+              <span id="audio-record-icon" class="material-symbols-outlined text-[18px] text-error" aria-hidden="true">mic</span>
+              <span id="audio-record-label">Record Mic (≤30s)</span>
+            </button>
+
+            <label for="audio-file-input" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full border border-outline bg-surface text-on-surface font-label text-label-md hover:bg-neutral-hover cursor-pointer transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">upload_file</span>
+              <span>Upload Audio</span>
+              <input id="audio-file-input" type="file" accept="audio/*" class="sr-only">
+            </label>
+
+            <span id="audio-timer-badge" class="hidden inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-error-container text-on-error-container font-mono text-mono-sm tabular-nums">
+              <span class="w-2 h-2 rounded-full bg-error animate-pulse"></span>
+              <span id="audio-timer-text">00:00 / 00:30</span>
+            </span>
+
+            <span id="audio-file-label" class="font-mono text-mono-sm text-on-surface-variant truncate max-w-[220px]">No clip selected</span>
+
+            <button id="audio-analyze-btn" type="button" disabled class="ml-auto inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-primary text-on-primary font-label text-label-md hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed transition-opacity duration-state-change">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+              <span id="audio-analyze-label">Analyze Audio</span>
+            </button>
+          </div>
+
+          <!-- Audio Preview -->
+          <div id="audio-preview-wrap" class="hidden bg-surface-container-low border border-outline-variant rounded p-gutter-sm flex items-center gap-gutter-md">
+            <audio id="audio-preview-player" controls class="w-full h-9"></audio>
+          </div>
+
+          <!-- Structured Output -->
+          <div id="audio-result-wrap" class="hidden flex flex-col gap-gutter-md">
+            <!-- Verbatim Transcript -->
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-md text-on-surface">Verbatim Egyptian Arabic Transcript</span>
+                <button id="audio-send-to-prompt-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm hover:opacity-90 transition-opacity">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">north</span>
+                  <span>Use in MasriCache Prompt</span>
+                </button>
+              </div>
+              <div dir="rtl" lang="ar" class="bg-surface-container-low rounded p-gutter-md border border-outline-variant">
+                <p id="audio-transcript-text" class="font-arabic text-arabic-lg text-on-surface whitespace-pre-line">—</p>
+              </div>
+            </div>
+
+            <!-- Audio Analysis Badges -->
+            <div id="audio-badges-row" class="flex flex-wrap items-center gap-gutter-xs font-mono text-mono-sm"></div>
+
+            <!-- Per-Speaker Cards -->
+            <div id="audio-speakers-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-sm"></div>
+
+            <!-- Raw JSON -->
+            <details class="border border-outline-variant rounded bg-surface-container-low px-gutter-sm py-gutter-xs">
+              <summary class="cursor-pointer font-mono text-mono-sm text-on-surface-variant select-none">View Raw JSON Output</summary>
+              <pre id="audio-raw-json" class="mt-gutter-xs p-gutter-sm bg-surface border border-outline-variant rounded font-mono text-mono-sm text-on-surface overflow-x-auto max-h-64"></pre>
+            </details>
+          </div>
+
+          <p id="audio-error-msg" class="hidden font-body text-body-sm text-on-error-container bg-error-container rounded px-gutter-sm py-gutter-xs"></p>
+        </section>
+
         <!-- Compact Audit Ledger Table -->
         <section aria-label="Recent Audit Ledger" class="flex flex-col gap-gutter-sm">
           <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
@@ -496,6 +582,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span class="text-on-surface" data-design-text-token="mono-sm">numbers</span>
                 <span id="sig-q-nums" class="text-on-surface-variant" data-design-text-token="mono-sm">[]</span>
                 <span id="sig-c-nums" class="text-on-surface-variant" data-design-text-token="mono-sm">[]</span>
+
+                <span class="text-on-surface" data-design-text-token="mono-sm">dates</span>
+                <span id="sig-q-dates" class="text-on-surface-variant" data-design-text-token="mono-sm">[]</span>
+                <span id="sig-c-dates" class="text-on-surface-variant" data-design-text-token="mono-sm">[]</span>
+
+                <span class="text-on-surface" data-design-text-token="mono-sm">currencies</span>
+                <span id="sig-q-curr" class="text-on-surface-variant" data-design-text-token="mono-sm">[]</span>
+                <span id="sig-c-curr" class="text-on-surface-variant" data-design-text-token="mono-sm">[]</span>
               </div>
             </div>
 
@@ -549,8 +643,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         </div>
 
-        <!-- Section 3 — Session Summary (3 minimal metric tiles at bottom of drawer) -->
-        <section aria-label="Session Summary" class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-outline">
+        <!-- Section 3 — Session Summary & Egyptian Electricity Savings ($) -->
+        <section aria-label="Session Summary" class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline">
           <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Session Summary</span>
           <div class="grid grid-cols-3 gap-gutter-sm">
             <div class="bg-surface border border-outline rounded p-gutter-sm flex flex-col gap-gutter-xs">
@@ -565,6 +659,27 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Energy Saved</span>
               <span id="kpi-energy-saved" class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">0.0 J</span>
             </div>
+          </div>
+
+          <!-- Egyptian Electricity Cost Savings ($) Card -->
+          <div class="bg-success-container/50 border border-outline rounded p-gutter-sm flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span class="inline-flex items-center gap-1 font-label text-label-sm text-on-success-container">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">savings</span>
+                <span>Electricity Saved (Egypt Tariff)</span>
+              </span>
+              <span id="kpi-usd-saved" class="font-mono text-mono-md font-semibold text-on-success-container tabular-nums">$0.000000</span>
+            </div>
+            <div class="flex items-center justify-between font-mono text-mono-sm text-on-surface-variant tabular-nums">
+              <span id="kpi-egp-saved">0.0000 EGP · 0.000000 kWh</span>
+            </div>
+            <div class="pt-1 mt-1 border-t border-outline-variant flex items-center justify-between font-mono text-mono-sm tabular-nums">
+              <span class="text-on-surface-variant">Projected @ 1M queries:</span>
+              <span id="kpi-proj-1m-usd" class="font-medium text-on-surface">$0.00 (0.00 EGP)</span>
+            </div>
+            <span id="kpi-tariff-caption" class="font-mono text-[11px] text-on-surface-variant">
+              Egypt Tier 7 (&gt;1,000 kWh, Aug 2026): 2.89 EGP/kWh · PUE 1.5 · 54.15 EGP/$
+            </span>
           </div>
         </section>
 
@@ -648,11 +763,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         responseBody.textContent = data.response || '—';
 
         const coldTag = data.cold_start ? 'cold' : 'warm';
+        const usdStr = data.energy_cost_usd != null ? `$${Number(data.energy_cost_usd).toFixed(6)}` : '$0.000000';
         responseMeta.innerHTML =
           `<span>tier_used: <strong class="text-on-surface font-medium">${data.tier_used}</strong></span>` +
           `<span>engine: <strong class="text-on-surface font-medium">${data.engine_name || '—'}</strong></span>` +
           `<span>latency: <strong class="text-on-surface font-medium">${data.latency_ms} ms</strong></span>` +
-          `<span>energy: <strong class="text-on-surface font-medium">${data.energy_estimate_joules} J (proxy)</strong></span>` +
+          `<span>energy: <strong class="text-on-surface font-medium">${data.energy_estimate_joules} J (${usdStr})</strong></span>` +
           `<span class="px-gutter-sm py-0.5 rounded bg-surface-container text-on-surface font-mono text-mono-sm">${coldTag}</span>`;
 
         // Update 7-step pipeline stepper
@@ -732,6 +848,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         document.getElementById('sig-c-markers').textContent = cSig ? JSON.stringify(cSig.neg_markers || []) : '—';
         document.getElementById('sig-q-nums').textContent = JSON.stringify(qSig.numbers || []);
         document.getElementById('sig-c-nums').textContent = cSig ? JSON.stringify(cSig.numbers || []) : '—';
+        document.getElementById('sig-q-dates').textContent = JSON.stringify(qSig.dates || []);
+        document.getElementById('sig-c-dates').textContent = cSig ? JSON.stringify(cSig.dates || []) : '—';
+        document.getElementById('sig-q-curr').textContent = JSON.stringify(qSig.currencies || []);
+        document.getElementById('sig-c-curr').textContent = cSig ? JSON.stringify(cSig.currencies || []) : '—';
 
         // Bidirectional NLI Inspector
         const nli = data.nli_detail;
@@ -820,6 +940,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             document.getElementById('kpi-hit-rate').textContent = `${d.summary.hit_rate_pct}%`;
             document.getElementById('kpi-unsafe-blocked').textContent = `${d.summary.unsafe_blocked} blocked`;
             document.getElementById('kpi-energy-saved').textContent = `${d.summary.energy_saved_joules} J`;
+            const usdSaved = Number(d.summary.energy_saved_usd || 0);
+            const egpSaved = Number(d.summary.energy_saved_egp || 0);
+            const kwhSaved = Number(d.summary.energy_saved_kwh || 0);
+            document.getElementById('kpi-usd-saved').textContent = `$${usdSaved.toFixed(6)}`;
+            document.getElementById('kpi-egp-saved').textContent = `${egpSaved.toFixed(4)} EGP · ${kwhSaved.toFixed(6)} kWh`;
+            if (d.summary.projected_1m_queries) {
+              const p = d.summary.projected_1m_queries;
+              document.getElementById('kpi-proj-1m-usd').textContent =
+                `$${Number(p.usd).toFixed(2)} (${Number(p.egp).toFixed(1)} EGP · ${Number(p.kwh_facility).toFixed(1)} kWh)`;
+            }
+            if (d.summary.electricity_pricing) {
+              const ep = d.summary.electricity_pricing;
+              document.getElementById('kpi-tariff-caption').textContent =
+                `${ep.tariff_label}: ${ep.egp_per_kwh} EGP/kWh · PUE ${ep.pue} · ${ep.egp_per_usd} EGP/$`;
+            }
           }
         } catch (err) {
           console.error('Ledger fetch failed:', err);
@@ -920,6 +1055,242 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       promptInput.addEventListener('input', updateCounter);
       runBtn.addEventListener('click', runInference);
       verifyBtn.addEventListener('click', verifyHashChain);
+
+      // --- EgyTalk-AURA-v1 Live Mic + Upload Integration ---
+      const audioRecordBtn = document.getElementById('audio-record-btn');
+      const audioRecordIcon = document.getElementById('audio-record-icon');
+      const audioRecordLabel = document.getElementById('audio-record-label');
+      const audioFileInput = document.getElementById('audio-file-input');
+      const audioFileLabel = document.getElementById('audio-file-label');
+      const audioTimerBadge = document.getElementById('audio-timer-badge');
+      const audioTimerText = document.getElementById('audio-timer-text');
+      const audioAnalyzeBtn = document.getElementById('audio-analyze-btn');
+      const audioAnalyzeLabel = document.getElementById('audio-analyze-label');
+      const audioPreviewWrap = document.getElementById('audio-preview-wrap');
+      const audioPreviewPlayer = document.getElementById('audio-preview-player');
+      const audioResultWrap = document.getElementById('audio-result-wrap');
+      const audioTranscriptText = document.getElementById('audio-transcript-text');
+      const audioBadgesRow = document.getElementById('audio-badges-row');
+      const audioSpeakersGrid = document.getElementById('audio-speakers-grid');
+      const audioRawJson = document.getElementById('audio-raw-json');
+      const audioStatusChip = document.getElementById('audio-status-chip');
+      const audioStatusText = document.getElementById('audio-status-text');
+      const audioErrorMsg = document.getElementById('audio-error-msg');
+      const audioSendToPromptBtn = document.getElementById('audio-send-to-prompt-btn');
+
+      let selectedAudioBlob = null;
+      let selectedAudioName = 'recording.wav';
+      let mediaRecorder = null;
+      let recordedChunks = [];
+      let recordTimerInterval = null;
+      let recordStartTs = 0;
+      let activeMediaStream = null;
+      let lastCleanTranscript = '';
+
+      function setAudioError(msg) {
+        if (!msg) {
+          audioErrorMsg.classList.add('hidden');
+          audioErrorMsg.textContent = '';
+        } else {
+          audioErrorMsg.classList.remove('hidden');
+          audioErrorMsg.textContent = msg;
+        }
+      }
+
+      function setAudioPreview(blob, name) {
+        selectedAudioBlob = blob;
+        selectedAudioName = name;
+        audioFileLabel.textContent = `${name} (${(blob.size / 1024).toFixed(1)} KB)`;
+        audioPreviewPlayer.src = URL.createObjectURL(blob);
+        audioPreviewWrap.classList.remove('hidden');
+        audioAnalyzeBtn.disabled = false;
+        setAudioError('');
+      }
+
+      // Encode AudioBuffer to 16 kHz mono 16-bit PCM WAV for optimal Gemma 4 / EgyTalk-AURA compatibility
+      async function blobToWav16k(blob) {
+        const arrayBuf = await blob.arrayBuffer();
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const decoded = await audioCtx.decodeAudioData(arrayBuf);
+        const targetRate = 16000;
+        const duration = Math.min(decoded.duration, 30.0);
+        const offlineCtx = new OfflineAudioContext(1, Math.ceil(duration * targetRate), targetRate);
+        const src = offlineCtx.createBufferSource();
+        src.buffer = decoded;
+        src.connect(offlineCtx.destination);
+        src.start(0);
+        const rendered = await offlineCtx.startRendering();
+        audioCtx.close();
+
+        const samples = rendered.getChannelData(0);
+        const buffer = new ArrayBuffer(44 + samples.length * 2);
+        const view = new DataView(buffer);
+        const writeStr = (offset, s) => { for (let i = 0; i < s.length; i++) view.setUint8(offset + i, s.charCodeAt(i)); };
+        writeStr(0, 'RIFF');
+        view.setUint32(4, 36 + samples.length * 2, true);
+        writeStr(8, 'WAVE');
+        writeStr(12, 'fmt ');
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true);
+        view.setUint16(22, 1, true);
+        view.setUint32(24, targetRate, true);
+        view.setUint32(28, targetRate * 2, true);
+        view.setUint16(32, 2, true);
+        view.setUint16(34, 16, true);
+        writeStr(36, 'data');
+        view.setUint32(40, samples.length * 2, true);
+        let offset = 44;
+        for (let i = 0; i < samples.length; i++, offset += 2) {
+          const s = Math.max(-1, Math.min(1, samples[i]));
+          view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+        }
+        return new Blob([buffer], { type: 'audio/wav' });
+      }
+
+      function stopMicRecording() {
+        if (recordTimerInterval) {
+          clearInterval(recordTimerInterval);
+          recordTimerInterval = null;
+        }
+        if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+          mediaRecorder.stop();
+        }
+        if (activeMediaStream) {
+          activeMediaStream.getTracks().forEach((t) => t.stop());
+          activeMediaStream = null;
+        }
+        audioRecordIcon.textContent = 'mic';
+        audioRecordLabel.textContent = 'Record Mic (≤30s)';
+        audioTimerBadge.classList.add('hidden');
+      }
+
+      audioRecordBtn.addEventListener('click', async () => {
+        if (mediaRecorder && mediaRecorder.state === 'recording') {
+          stopMicRecording();
+          return;
+        }
+        setAudioError('');
+        try {
+          activeMediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          recordedChunks = [];
+          mediaRecorder = new MediaRecorder(activeMediaStream);
+          mediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) recordedChunks.push(e.data); };
+          mediaRecorder.onstop = async () => {
+            const rawBlob = new Blob(recordedChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
+            try {
+              const wavBlob = await blobToWav16k(rawBlob);
+              setAudioPreview(wavBlob, 'mic_egyptian_16k.wav');
+            } catch {
+              setAudioPreview(rawBlob, 'mic_recording.webm');
+            }
+          };
+          mediaRecorder.start();
+          recordStartTs = Date.now();
+          audioRecordIcon.textContent = 'stop_circle';
+          audioRecordLabel.textContent = 'Stop Recording';
+          audioTimerBadge.classList.remove('hidden');
+          audioTimerText.textContent = '00:00 / 00:30';
+          recordTimerInterval = setInterval(() => {
+            const sec = Math.floor((Date.now() - recordStartTs) / 1000);
+            audioTimerText.textContent = `00:${String(sec).padStart(2, '0')} / 00:30`;
+            if (sec >= 30) stopMicRecording();
+          }, 250);
+        } catch (err) {
+          setAudioError(`Microphone access failed: ${err.message}`);
+        }
+      });
+
+      audioFileInput.addEventListener('change', (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        setAudioPreview(f, f.name);
+      });
+
+      function renderAudioAnnotation(data) {
+        const ann = data.annotation || {};
+        const transText = (ann.transcription && ann.transcription.text) ? ann.transcription.text : (data.markdown || '—');
+        lastCleanTranscript = transText.replace(/^Speaker\s+\d+:\s*/gm, '').trim();
+        audioTranscriptText.textContent = transText;
+
+        const aa = ann.audio_analysis || {};
+        const badges = [];
+        badges.push(`<span class="px-gutter-sm py-0.5 rounded-full bg-primary-container text-on-primary-container">speakers: ${aa.speaker_count ?? '—'}</span>`);
+        const cs = Boolean(aa.code_switching);
+        badges.push(`<span class="px-gutter-sm py-0.5 rounded-full ${cs ? 'bg-warning-container text-on-warning-container' : 'bg-surface-container text-on-surface-variant'}">code_switching: ${cs}</span>`);
+        const ov = Boolean(aa.overlapping_speech);
+        badges.push(`<span class="px-gutter-sm py-0.5 rounded-full ${ov ? 'bg-warning-container text-on-warning-container' : 'bg-surface-container text-on-surface-variant'}">overlap: ${ov}</span>`);
+        const noiseList = Array.isArray(aa.noise) && aa.noise.length ? aa.noise.join(', ') : 'clean';
+        badges.push(`<span class="px-gutter-sm py-0.5 rounded-full bg-surface-container text-on-surface">noise: ${noiseList}</span>`);
+        badges.push(`<span class="px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container">latency: ${data.latency_ms} ms</span>`);
+        audioBadgesRow.innerHTML = badges.join('');
+
+        const speakers = Array.isArray(aa.speakers) ? aa.speakers : [];
+        if (speakers.length > 0) {
+          audioSpeakersGrid.innerHTML = speakers.map((sp) => `
+            <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-sm flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-mono-sm font-medium text-on-surface">${sp.speaker_id || 'speaker'}</span>
+                <span class="px-gutter-xs py-0.5 rounded-full bg-primary-container text-on-primary-container font-mono text-mono-sm">${sp.emotion || 'neutral'}</span>
+              </div>
+              <div class="grid grid-cols-3 gap-gutter-xs font-mono text-mono-sm text-on-surface-variant">
+                <span>gender: <strong class="text-on-surface">${sp.gender || '—'}</strong></span>
+                <span>age: <strong class="text-on-surface">${sp.age_group || '—'}</strong></span>
+                <span>rate: <strong class="text-on-surface">${sp.speaking_rate || '—'}</strong></span>
+              </div>
+            </div>
+          `).join('');
+        } else {
+          audioSpeakersGrid.innerHTML = '';
+        }
+
+        audioRawJson.textContent = typeof data.raw_json === 'string' && data.raw_json.trim()
+          ? data.raw_json
+          : JSON.stringify(ann, null, 2);
+        audioResultWrap.classList.remove('hidden');
+      }
+
+      audioAnalyzeBtn.addEventListener('click', async () => {
+        if (!selectedAudioBlob) return;
+        setAudioError('');
+        const tenant = tenantSelect.value;
+        const apiKey = TENANT_KEYS[tenant] || TENANT_KEYS.tenant_a;
+
+        audioAnalyzeBtn.disabled = true;
+        audioAnalyzeLabel.textContent = 'Analyzing…';
+        audioStatusChip.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-mono text-mono-sm';
+        audioStatusText.textContent = 'Calling EgyTalk-AURA-v1…';
+
+        try {
+          const fd = new FormData();
+          fd.append('file', selectedAudioBlob, selectedAudioName);
+          const resp = await fetch('/v1/audio/analyze', {
+            method: 'POST',
+            headers: { 'X-API-Key': apiKey },
+            body: fd,
+          });
+          const data = await resp.json();
+          if (!resp.ok) throw new Error(data.detail || `HTTP ${resp.status}`);
+          renderAudioAnnotation(data);
+          audioStatusChip.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-mono text-mono-sm';
+          audioStatusText.textContent = `Done · ${data.latency_ms} ms`;
+          setTimeout(refreshAuditLedger, 450);
+        } catch (err) {
+          setAudioError(`Audio analysis failed: ${err.message}`);
+          audioStatusChip.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-error-container text-on-error-container font-mono text-mono-sm';
+          audioStatusText.textContent = 'Error';
+        } finally {
+          audioAnalyzeBtn.disabled = false;
+          audioAnalyzeLabel.textContent = 'Analyze Audio';
+        }
+      });
+
+      audioSendToPromptBtn.addEventListener('click', () => {
+        if (!lastCleanTranscript) return;
+        promptInput.value = lastCleanTranscript;
+        updateCounter();
+        promptInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        promptInput.focus();
+      });
 
       // Initial load
       updateCounter();

@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Controlled Head-to-Head Comparison of Semantic Caching Strategies on Held-Out Egyptian Arabic Benchmark ($n = 84$ Pairs; Controlled Encoder: \texttt{multilingual-e5-small})}
+\label{tab:cache_benchmark_120}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}X r r r r r r r@{}}
+\toprule
+\textbf{Cache Strategy} & \textbf{FP} & \textbf{FAR (\%)} $\downarrow$ & \textbf{FRR (\%)} $\downarrow$ & \textbf{Prec. (\%)} & \textbf{Rec. (\%)} & \textbf{F1 (\%)} $\uparrow$ & \textbf{$p95$ (ms)} \\
+\midrule
+GPTCache (Default $\tau = 0.85$) & 51 & 91.1 & 3.6 & 34.6 & 96.4 & 50.9 & 58.2 \\
+GPTCache (Strict $\tau = 0.90$) & 51 & 91.1 & 17.9 & 31.1 & 82.1 & 45.1 & 58.2 \\
+MeanCache (Dev F1-Tuned $\tau = 0.82$) & 53 & 94.6 & 3.6 & 33.8 & 96.4 & 50.0 & 58.2 \\
+MeanCache-Safe (Dev Low-FAR $\tau = 0.99$) & 2 & 3.6 & 100.0 & 0.0 & 0.0 & 0.0 & 58.2 \\
+MasriCache Stage~1 ($\tau = 0.90$ + \texttt{struct\_sig}) & 16 & 28.6 & 17.9 & 59.0 & 82.1 & 68.7 & 58.5 \\
+\rowcolor{green!12} \textbf{MasriCache Full (Stage~1 + Bi-NLI)} & 0 & 0.0 & 46.4 & 100.0 & 53.6 & 69.8 & 2084.7 \\
+\bottomrule
+\end{tabularx}
+\end{table}
